@@ -1,0 +1,103 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>용어</h1>
+  <p class="doc-lead">화면에 나오는 말은 정해져 있습니다. 이미 쓰는 사람들이 익숙한 표기는 줄이거나 번역하지 않고 그대로 둡니다.</p>
+  <div class="doc-tags"><span class="doc-tag">표기 고정</span><span class="doc-tag">대소문자 그대로</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>기능 이름</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>화면 표기</th><th>뜻</th><th>나오는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>lanemode</code></td><td>차선을 기준으로 달림</td><td><a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
+        <tr><td><code>laneless</code></td><td>차선 대신 예측한 길을 기준으로 달림</td><td><a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
+        <tr><td><code>vturn</code></td><td>굽은 길이라 속도를 줄임</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td><code>cam</code></td><td>단속 카메라 때문에 속도를 줄임</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td><code>eco</code></td><td>연비 때문에 목표 속도를 조절함</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td><code>curve</code>, <code>ramp</code></td><td>굽은 길, 진출입로에 맞춘 속도</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td><code>TF</code></td><td>유지하려는 앞차와의 거리. 뒤 숫자는 미터</td><td><a href="../components/follow-line.html">TF</a></td></tr>
+        <tr><td><code>CARROT</code></td><td>당근 크루즈가 속도를 맡음</td><td><a href="../components/drive-mode.html">기어·주행모드</a>, <a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+        <tr><td><code>Signal Ready</code></td><td>신호 때문에 멈춰 기다리는 중</td><td><a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+        <tr><td><code>Signal slowing</code></td><td>신호에 맞춰 속도를 줄이는 중</td><td><a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+        <tr><td><code>Signal Error</code></td><td>멈춘 채 신호를 읽지 못함</td><td><a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+        <tr><td><code>AUTOHOLD</code></td><td>차량의 자동 정차 유지</td><td><a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+        <tr><td><code>SOFTHOLD</code></td><td>당근이 정차를 유지</td><td><a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="hold" data-only="phase-label lead-box speed" data-play>
+    <figcaption><code>AUTOHOLD</code> 와 <code>SOFTHOLD</code> 가 도로 가운데에 나오는 모습</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>연결과 기기</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>화면 표기</th><th>뜻</th><th>나오는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>GPS</code></td><td>위치를 잡음</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td><code>NAVI</code>, <code>vNAVI</code></td><td>내비 연결, 차량 내비 연결</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td><code>ROUTE</code></td><td>따라갈 경로가 있음</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td><code>APM</code></td><td>당근맨 앱과 연결됨</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td><code>APN</code></td><td>연결된 앱의 내비 정보까지 쓰는 중</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td><code>eGPU</code>, <code>jetSON</code></td><td>바깥에 단 연산 장치</td><td><a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
+        <tr><td><code>SR</code>, <code>CPU</code>, <code>MEM</code>, <code>DISK</code>, <code>VOLT</code></td><td>조향비, 처리 장치 온도, 메모리, 저장 공간, 전압</td><td><a href="../components/device-status.html">기기 상태</a></td></tr>
+        <tr><td><code>CAM</code></td><td>표지판의 숫자가 단속 카메라 기준임</td><td><a href="../components/speed-limit.html">제한속도</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>운전자 감시</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>화면 표기</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td><code>DM FACE</code></td><td>얼굴을 보고 있음. 찾는 중일 때도 같은 말이며 그림이 다릅니다.</td></tr>
+        <tr><td><code>DM ALERT</code></td><td>앞을 보지 않음</td></tr>
+        <tr><td><code>DM HANDS</code></td><td>핸들을 잡아 달라는 상태</td></tr>
+        <tr><td><code>DM CHECK</code></td><td>확인 준비 중</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>C4에서는 글자 없이 그림만 나옵니다. <a href="../components/driver-monitor.html">DM</a> 참고.</p>
+</section>
+
+<section class="doc-section">
+  <h2>문서에서 쓰는 말</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>쓰는 말</th><th>쓰지 않는 말</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>조향</td><td>lat, 스티어링</td><td>운전자가 바로 압니다.</td></tr>
+        <tr><td>크루즈</td><td>long, 롱컨</td><td>차에서 쓰는 이름입니다.</td></tr>
+        <tr><td>차간</td><td>gap, TF 단계</td><td><code>TF</code> 는 미터로 나오는 다른 값입니다.</td></tr>
+        <tr><td>설정속도, 현재속도</td><td>set speed, cluster speed</td><td>두 속도를 헷갈리지 않게 합니다.</td></tr>
+        <tr><td>운전자 개입</td><td>override</td><td>고장이 아니라 운전자가 잡은 상태입니다.</td></tr>
+        <tr><td>앞차, 앞앞차</td><td>lead, lead2</td><td>도로에서 쓰는 말입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>같은 뜻에 두 가지 말을 쓰지 않습니다.</li>
+    <li>화면에 개발용 이름이나 메시지를 내보내지 않습니다.</li>
+    <li><code>lanemode</code> 를 <code>LaneMode</code> 나 <code>차선 모드</code> 로 바꾸지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>연결 줄에서는 <code>vNAVI</code>, 회전 안내의 마지막 줄에서는 <code>V-NAVI</code> 로 표기가 다릅니다. 어느 쪽으로 맞출지 정하지 않았습니다.</li>
+    <li><code>E2E주행중</code> 과 <code>신호 감속 준비</code> 는 한국어만 있습니다. <a href="../guidelines/language.html">언어</a> 참고.</li>
+  </ul>
+  <div class="doc-links"><a href="../guidelines/language.html">언어</a><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a><a href="../components/phase-label.html">주행 상태 문구</a></div>
+</section>

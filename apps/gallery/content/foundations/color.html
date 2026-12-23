@@ -1,0 +1,98 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>색</h1>
+  <p class="doc-lead">화면의 기본은 아이보리입니다. 색이 있으면 무언가를 뜻합니다. 색은 네 가지이고 각각 맡은 뜻이 하나씩 있습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">엠버 = 당근이 운전 중</span><span class="doc-tag">앰버 = 주의</span><span class="doc-tag">크림슨 = 위험</span><span class="doc-tag">세이지 = 신호·방향지시등</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>색과 뜻</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>색</th><th>뜻</th><th>쓰는 곳</th><th>쓰지 않는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>{{swatch.color.status.engaged}}</td><td>당근이 운전 중</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/state-glow.html">조향·크루즈 빛</a>, lanemode 의 차선 안쪽 빛</td><td>경고, 강조, 장식</td></tr>
+        <tr><td>{{swatch.color.road.path}}</td><td>당근이 달리는 길. 영상 위에서 보이도록 엠버를 조금 밝게 한 값</td><td><a href="../components/path.html">경로</a></td><td>글자</td></tr>
+        <tr><td>{{swatch.color.status.caution}}</td><td>주의. 곧 살펴볼 것</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/blindspot.html">BSD</a>, <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/alert.html">경고</a></td><td>켜짐 표시</td></tr>
+        <tr><td>{{swatch.color.status.danger}}</td><td>위험. 지금 행동할 것</td><td><a href="../components/alert.html">경고</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/blindspot.html">BSD</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, 브레이크 중인 경로 가장자리</td><td>꺼짐 표시, 장식</td></tr>
+        <tr><td>{{swatch.color.status.go}}</td><td>신호등 초록과 방향지시등</td><td><a href="../components/traffic-light.html">신호등</a>, <a href="../components/side-light.html">옆빛</a>, <a href="../components/auto-signal.html">자동 방향지시등</a> 의 점등 확인</td><td>"정상"이라는 표시</td></tr>
+        <tr><td>{{swatch.color.text.primary}}</td><td>나머지 전부. 운전자가 개입한 상태도 아이보리입니다.</td><td><a href="../components/speed.html">현재속도</a>, <a href="../components/clock.html">시각·날짜</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/turn-guide.html">회전 안내</a></td><td>없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-crop="0 380 1200 700">
+    <figure data-patch='{}'><figcaption>당근이 운전 중. 설정속도, 차간 막대, 경로가 엠버입니다.</figcaption></figure>
+    <figure data-patch='{"state":"override","steeringPressed":true}'><figcaption>운전자가 개입 중. 설정속도와 막대가 아이보리로 바뀝니다.</figcaption></figure>
+    <figure data-patch='{"brakeLights":true}'><figcaption>브레이크. 경로 가장자리 선만 빨강입니다.</figcaption></figure>
+    <figure data-patch='{"state":"disengaged","engaged":false,"latActive":false,"longActive":false}'><figcaption>꺼짐. 경로가 회색으로 남습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>아이보리의 단계</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>토큰</th><th>뜻</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>{{swatch.color.text.primary}}</td><td>값과 핵심 글자</td><td>현재속도, 앞차 거리</td></tr>
+        <tr><td>{{swatch.color.text.secondary}}</td><td>이름표와 보조 글자</td><td><code>CPU</code>, <code>MEM</code>, 도착까지 남은 시간</td></tr>
+        <tr><td>{{swatch.color.text.dim}}</td><td>값이 없을 때</td><td>설정속도 <code>--</code></td></tr>
+        <tr><td>{{swatch.color.sign.off}}</td><td>갈 수 없는 차로</td><td><a href="../components/lane-guide.html">차로 안내</a></td></tr>
+        <tr><td>{{swatch.color.road.pathOff}}</td><td>꺼진 경로</td><td><a href="../components/path.html">경로</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>바탕과 표지판</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>토큰</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>{{swatch.color.canvas}}</td><td>카메라가 없을 때 바탕</td></tr>
+        <tr><td>{{swatch.color.scrim}}</td><td>외곽선과 위아래 음영</td></tr>
+        <tr><td>{{swatch.color.sign.face}}</td><td>제한속도 표지판의 흰 판</td></tr>
+        <tr><td>{{swatch.color.sign.ring}}</td><td>표지판 테두리. 경고의 크림슨보다 어두워 평소에 경고처럼 보이지 않습니다.</td></tr>
+        <tr><td>{{swatch.color.sign.ink}}</td><td>표지판 숫자, 갈 차로의 화살표</td></tr>
+        <tr><td>{{swatch.color.road.laneYellow}}</td><td>노란 차선. 실제 도로의 색을 따릅니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>뜻이 겹치는 예외</h2>
+  <p>아래는 규칙과 다르게 쓰인 곳입니다. 새 부품에서 따라 하지 않습니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>곳</th><th>실제 색</th><th>남겨 둔 이유</th></tr></thead>
+      <tbody>
+        <tr><td>C4의 <a href="../components/carrot-mark.html">당근</a></td><td>조향이 켜지면 세이지, 조향 힘이 한계에 가까우면 엠버</td><td>원본 C4 핸들 표시의 색 구분을 이어받았습니다.</td></tr>
+        <tr><td>운전자 개입 중인 <a href="../components/path.html">경로</a></td><td>아이보리가 아니라 옅은 엠버 {{swatch.color.road.pathOverride}}</td><td>당근이 아직 길을 잡고 있어 완전히 끈 상태와 구분합니다.</td></tr>
+        <tr><td>노란 차선과 정지 콘</td><td>주의와 같은 앰버</td><td>실제 도로의 색과 물건 색입니다. 위치가 도로 위라서 경고와 구분됩니다.</td></tr>
+        <tr><td><a href="../components/clock.html">시각·날짜</a> 옆 녹화 점</td><td>위험과 같은 크림슨</td><td>녹화 장치에서 빨간 점은 이미 녹화를 뜻합니다. 글자 없이 작은 점으로만 씁니다.</td></tr>
+        <tr><td><a href="../components/side-column.html">C4 오른쪽 열</a></td><td>원본의 빨강, 초록, 주황</td><td>원본을 그대로 보존합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>파랑, 보라, 분홍을 쓰지 않습니다. 맡은 뜻이 없습니다.</li>
+    <li>꺼짐을 빨강으로 알리지 않습니다. 꺼진 것은 위험이 아닙니다.</li>
+    <li>주행 모드 이름(연비, 안전, 일반, 고속)에 색을 입히지 않습니다.</li>
+    <li>숫자를 색으로만 구분하지 않습니다. <a href="../guidelines/accessibility.html">접근성</a> 참고.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>실제 패널에서 엠버와 앰버가 얼마나 뚜렷이 구분되는지 재지 않았습니다. 두 색의 밝기 비율은 <a href="../guidelines/contrast.html">대비</a> 에 계산값이 있습니다.</li>
+    <li>편광 선글라스를 쓴 상태에서 색이 어떻게 보이는지 확인하지 않았습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../guidelines/human-factors.html">인문·인간공학</a><a href="../guidelines/contrast.html">대비</a><a href="../guidelines/accessibility.html">접근성</a><a href="states.html">상태</a></div>
+</section>

@@ -1,0 +1,93 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>글자</h1>
+  <p class="doc-lead">글꼴은 Pretendard 한 벌입니다. 크기는 기기마다 정해진 단계만 쓰고, 굵기는 세 가지입니다. 숫자는 값이 바뀌어도 옆 글자를 밀지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">Pretendard Variable</span><span class="doc-tag">C3 여섯 단계</span><span class="doc-tag">숫자 칸 폭 고정</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>크기 단계</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>단계</th><th>C3</th><th>C4</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>가장 큼</td><td>{{value.font.c3.hero}}px</td><td>{{value.font.c4.hero}}px 두 자리, {{value.font.c4.heroWide}}px 세 자리</td><td><a href="../components/speed.html">현재속도</a></td></tr>
+        <tr><td>설정</td><td>{{value.font.c3.set}}px</td><td>{{value.font.c4.set}}px</td><td><a href="../components/set-speed.html">설정속도</a></td></tr>
+        <tr><td>제목</td><td>{{value.font.c3.title}}px</td><td>{{value.font.c4.title}}px</td><td><a href="../components/clock.html">시각·날짜</a>, <a href="../components/turn-guide.html">회전 안내</a> 의 거리, <a href="../components/alert.html">경고</a> 중간 단계</td></tr>
+        <tr><td>본문</td><td>{{value.font.c3.body}}px</td><td>{{value.font.c4.body}}px</td><td><a href="../components/alert.html">경고</a> 문구, <a href="../components/lead-box.html">앞차 박스</a> 의 거리, 도로 이름</td></tr>
+        <tr><td>보조</td><td>{{value.font.c3.sub}}px</td><td>{{value.font.c4.sub}}px</td><td>날짜, <a href="../components/device-status.html">기기 상태</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/drive-mode.html">기어·주행모드</a></td></tr>
+        <tr><td>가장 작음</td><td>{{value.font.c3.tag}}px</td><td>{{value.font.c4.tag}}px</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a>, 이름표</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>"쓰는 곳"은 C3 기준입니다. C4의 제목 단계 {{value.font.c4.title}}px 는 정해 두었지만 지금 쓰는 부품이 없습니다. C3에서는 이 가장 작은 단계보다 작은 글자를 쓰지 않습니다. 각 크기가 눈에 얼마나 크게 보이는지는 <a href="../guidelines/measurement.html">크기와 시야각</a> 에 있습니다.</p>
+  <h3>단계 밖의 크기</h3>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>곳</th><th>크기</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>C3 전체 화면 <a href="../components/alert.html">경고</a></td><td>{{value.alert.c3.fullSize}}px</td><td>다른 정보가 모두 사라진 자리라 제목 단계보다 키웁니다.</td></tr>
+        <tr><td>C4 <a href="../components/clock.html">시각·날짜</a></td><td>{{value.clock.c4.size}}px, 날짜 없이 {{value.clock.c4.sizeAlone}}px</td><td>폭이 좁아 날짜가 함께 있을 때와 시각만 있을 때를 나눕니다.</td></tr>
+        <tr><td>C4 <a href="../components/drive-mode.html">기어·주행모드</a></td><td>{{value.drive-mode.c4.size}}px</td><td>기어, 모드, 막대가 한 줄에 들어갑니다.</td></tr>
+        <tr><td>C4 <a href="../components/speed-reason.html">속도 이유</a></td><td>{{value.speed-reason.c4.size}}px</td><td>설정속도 옆에 붙습니다.</td></tr>
+        <tr><td>C4 <a href="../components/turn-guide.html">회전 안내</a></td><td>{{value.turn-guide.c4.distanceSize}}px</td><td>거리 하나만 보이므로 본문보다 큽니다.</td></tr>
+        <tr><td>C3 <a href="../components/lead-box.html">앞차 박스</a> 거리</td><td>{{value.lead-box.c3.digitMin}}px 에서 {{value.lead-box.c3.digitMax}}px 사이</td><td>앞차가 멀어 박스가 작아지면 숫자도 줄입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>굵기</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>토큰</th><th>값</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>font.weight.label</code></td><td>{{value.font.weight.label}}</td><td>이름표, 날짜, 도로 이름</td></tr>
+        <tr><td><code>font.weight.text</code></td><td>{{value.font.weight.text}}</td><td>경고 문구, 상태 글자</td></tr>
+        <tr><td><code>font.weight.value</code></td><td>{{value.font.weight.value}}</td><td>현재속도, 설정속도, 표지판 숫자</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>얇은 굵기는 없습니다. 카메라 영상은 밝기와 무늬가 계속 바뀌어 가는 획이 먼저 사라지기 때문입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>숫자</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="fast" data-only="speed set-speed gap-bar" data-crop="0 480 1100 600" data-play>
+    <figcaption>96에서 128까지 오르내리는 속도. 숫자마다 같은 폭의 칸을 써서 흔들리지 않습니다.</figcaption>
+  </figure>
+  <ul>
+    <li>숫자 한 칸의 폭은 0부터 9까지 가운데 가장 넓은 숫자에 맞춥니다. 1은 좁지만 칸은 똑같습니다.</li>
+    <li>전압이나 <code>APM</code>, <code>vNAVI</code> 처럼 길이가 바뀌는 값은 가장 긴 값의 자리를 미리 비워 둡니다.</li>
+    <li>큰 속도 숫자는 자간을 좁힙니다. C3 {{value.speed.c3.tracking}}px, C4 {{value.speed.c4.tracking}}px 입니다. 자릿수가 서로 떨어져 보이지 않게 합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>단위</h2>
+  <p>숫자 바로 뒤에 단위를 붙이고 띄우지 않습니다. <code>52m</code>, <code>1.2km</code>, <code>13.8V</code> 처럼 씁니다. 현재속도, 설정속도, 제한속도에는 단위를 쓰지 않습니다. 자리와 크기로 이미 구분되기 때문입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>글꼴이 없는 글자</h2>
+  <p>Pretendard에는 중국어 한자가 없습니다. 중국어 화면의 한자는 <code>Noto Sans SC</code> 로 나옵니다. 숫자와 영문은 그대로 Pretendard입니다. 문구 길이는 <a href="../guidelines/language.html">언어</a> 에서 다룹니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>기울임, 밑줄, 글자 사이를 넓힌 대문자를 쓰지 않습니다.</li>
+    <li>한 화면에 다른 글꼴을 섞지 않습니다.</li>
+    <li>자리에 맞추려고 임의의 크기를 새로 만들지 않습니다. 먼저 줄일 수 있는 다음 단계로 내리고, 그래도 길면 두 줄로 나누거나 덜 중요한 말부터 뺍니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>실제 기기에 <code>Noto Sans SC</code> 가 설치되어 있는지는 이 저장소에서 확인하지 않습니다. 이 사이트에서는 브라우저가 가진 글꼴로 나올 수 있습니다.</li>
+    <li>기기의 글자 그리기 방식에 따라 획 굵기가 브라우저와 다를 수 있습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../guidelines/readability.html">가독성</a><a href="../guidelines/measurement.html">크기와 시야각</a><a href="legibility.html">외곽선과 음영</a></div>
+</section>

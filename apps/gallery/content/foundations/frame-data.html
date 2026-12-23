@@ -1,0 +1,143 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>화면 데이터</h1>
+  <p class="doc-lead">화면은 1초에 스무 번 바뀌는 값 묶음 하나를 받아 그립니다. 이 묶음을 프레임이라고 부릅니다. 컴포넌트는 프레임 말고 다른 곳에서 값을 가져오지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">프레임 간격 {{value.motion.step}}ms</span><span class="doc-tag">단위 고정</span><span class="doc-tag">없는 값은 null</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>주행 상태</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이름</th><th>단위·값</th><th>읽는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>t</code></td><td>초</td><td>모든 움직임의 기준 시간</td></tr>
+        <tr><td><code>started</code>, <code>ignition</code></td><td>참·거짓</td><td><a href="../components/standby.html">시동 대기</a></td></tr>
+        <tr><td><code>state</code></td><td><code>engaged</code> <code>override</code> <code>disengaged</code></td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/path.html">경로</a>, <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
+        <tr><td><code>latActive</code>, <code>longActive</code></td><td>참·거짓. 조향, 크루즈</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a>, <a href="../components/path.html">경로</a></td></tr>
+        <tr><td><code>speedKph</code>, <code>vEgoMps</code></td><td>km/h, m/s</td><td><a href="../components/speed.html">현재속도</a>, <a href="../components/speed-limit.html">제한속도</a>, <a href="../components/radar-target.html">레이더 표시</a></td></tr>
+        <tr><td><code>setSpeedKph</code></td><td>km/h. 없으면 null</td><td><a href="../components/set-speed.html">설정속도</a></td></tr>
+        <tr><td><code>gear</code>, <code>drivingMode</code>, <code>carrotCruise</code></td><td>글자, <code>eco</code> <code>safe</code> <code>norm</code> <code>high</code>, 참·거짓</td><td><a href="../components/drive-mode.html">기어·주행모드</a></td></tr>
+        <tr><td><code>gap</code></td><td>1~4</td><td><a href="../components/gap-bar.html">차간 막대</a></td></tr>
+        <tr><td><code>steeringPressed</code></td><td>참·거짓. 운전자가 핸들을 잡음</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a>, <a href="../components/path.html">경로</a></td></tr>
+        <tr><td><code>steeringAngleDeg</code></td><td>도</td><td>C4 <a href="../components/carrot-mark.html">당근</a> 의 회전</td></tr>
+        <tr><td><code>torque</code>, <code>curvature</code>, <code>desiredCurvature</code>, <code>lateralState</code>, <code>roll</code></td><td>조향 계산에 쓰는 값</td><td>C4 <a href="../components/carrot-mark.html">당근</a> 의 힘 한계 표시</td></tr>
+        <tr><td><code>brakeLights</code></td><td>참·거짓</td><td><a href="../components/path.html">경로</a> 가장자리</td></tr>
+        <tr><td><code>brakeHoldActive</code>, <code>softHoldActive</code></td><td>참·거짓</td><td><a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+        <tr><td><code>leftBlinker</code>, <code>rightBlinker</code></td><td>참·거짓</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>도로 모양</h2>
+  <p>좌표는 <code>[x, y, z]</code> 이고 단위는 미터입니다. x는 앞, y는 오른쪽이 양수입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이름</th><th>값</th><th>읽는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>path</code></td><td>달릴 길의 점들</td><td><a href="../components/path.html">경로</a>, <a href="../components/tire-trajectory.html">타이어 궤적</a></td></tr>
+        <tr><td><code>laneLines</code></td><td>선 네 개. 왼쪽 바깥, 내 차로 왼쪽, 내 차로 오른쪽, 오른쪽 바깥</td><td><a href="../components/lane-line.html">차선</a>, <a href="../components/blindspot.html">BSD</a></td></tr>
+        <tr><td><code>laneLineProbs</code></td><td>선마다 0~1</td><td>확신이 낮은 선은 그리지 않음</td></tr>
+        <tr><td><code>leftLaneLine</code>, <code>rightLaneLine</code></td><td>차선 종류 번호. 20 이상은 노란색, 10으로 나눈 나머지가 0이면 점선, 4면 왼쪽 겹선</td><td><a href="../components/lane-line.html">차선</a></td></tr>
+        <tr><td><code>roadEdges</code>, <code>roadEdgeStds</code></td><td>선 두 개와 흔들림 폭</td><td><a href="../components/road-edge.html">도로 경계</a></td></tr>
+        <tr><td><code>activeLaneLine</code></td><td>참이면 lanemode</td><td><a href="../components/lane-mode.html">lanemode·laneless</a>, <a href="../components/path.html">경로</a></td></tr>
+        <tr><td><code>tireTrajectory</code></td><td>참이면 바퀴 자국으로 표시</td><td><a href="../components/tire-trajectory.html">타이어 궤적</a></td></tr>
+        <tr><td><code>calib</code></td><td>카메라가 달린 각도</td><td>도로 위 그림을 영상에 맞춤</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="lane" data-only="path lane-line lane-mode" data-play>
+    <figcaption>같은 도로에서 <code>activeLaneLine</code> 하나만 바뀌면 경로의 모양이 바뀝니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>앞차와 장애물</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이름</th><th>값</th><th>읽는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>leadOne</code>, <code>leadTwo</code></td><td><code>dRel</code> 거리 m, <code>yRel</code> 옆 위치 m(왼쪽이 양수), <code>vRel</code> 속도 차 m/s, <code>radar</code> 레이더 여부</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/second-lead.html">앞앞차</a></td></tr>
+        <tr><td><code>radarLeads</code></td><td>위와 같은 묶음의 목록. <code>vLead</code> 는 그 차의 속도 m/s</td><td><a href="../components/radar-target.html">레이더 표시</a></td></tr>
+        <tr><td><code>showRadarInfo</code></td><td>0 끔, 1 속도, 2 속도와 거리, 3 멈춘 물체까지</td><td><a href="../components/radar-target.html">레이더 표시</a></td></tr>
+        <tr><td><code>tFollowM</code></td><td>m</td><td><a href="../components/follow-line.html">TF</a></td></tr>
+        <tr><td><code>stopObject</code></td><td><code>visible</code>, <code>dRel</code></td><td><a href="../components/stop-cone.html">정지 콘</a></td></tr>
+        <tr><td><code>blindspot</code></td><td><code>left</code> 와 <code>right</code> 마다 <code>oem</code> 차량 센서, <code>vision</code> 카메라</td><td><a href="../components/blindspot.html">BSD</a>, <a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td><code>xState</code></td><td>주행 단계 번호</td><td><a href="../components/phase-label.html">주행 상태 문구</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-callout"><strong>주의.</strong> <code>yRel</code> 은 왼쪽이 양수이고 <code>path</code> 의 y는 오른쪽이 양수입니다. 원본 기록의 방향을 그대로 따른 것입니다.</div>
+</section>
+
+<section class="doc-section">
+  <h2>안내와 경고</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이름</th><th>값</th><th>읽는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>alert</code></td><td><code>text1</code>, <code>text2</code>, <code>size</code> 1 작음 2 중간 3 전체, <code>status</code> 0 안내 1 주의 2 위험</td><td><a href="../components/alert.html">경고</a></td></tr>
+        <tr><td><code>override</code></td><td><code>active</code>, <code>speedKph</code>, <code>label</code>, <code>colorMode</code></td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td><code>curveSpeedKph</code>, <code>curveIsRamp</code></td><td>km/h, 참·거짓</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td><code>speedLimit</code></td><td><code>roadKph</code> 도로 제한, <code>camKph</code> 단속 제한, <code>signType</code></td><td><a href="../components/speed-limit.html">제한속도</a></td></tr>
+        <tr><td><code>trafficState</code>, <code>trafficStateCarrot</code></td><td>1 빨강, 2 초록</td><td><a href="../components/traffic-light.html">신호등</a></td></tr>
+        <tr><td><code>signalAssist</code>, <code>signalDetectionPaused</code></td><td>판단한 색과 행동, 참·거짓</td><td><a href="../components/traffic-light.html">신호등</a></td></tr>
+        <tr><td><code>tbt</code></td><td><code>xTurnInfo</code> 회전 종류, <code>xDistToTurn</code> m, <code>nGoPosDist</code> m, <code>nGoPosTime</code> 초, <code>atcType</code>, <code>roadName</code></td><td><a href="../components/turn-guide.html">회전 안내</a></td></tr>
+        <tr><td><code>laneInfo</code></td><td><code>count</code>, 차로마다 <code>turnInfo</code> <code>available</code> <code>etcInfo</code></td><td><a href="../components/lane-guide.html">차로 안내</a></td></tr>
+        <tr><td><code>indicator</code></td><td><code>text1</code>, <code>text2</code>, <code>status</code> <code>prepare</code> <code>request</code> <code>confirmed</code> <code>ended</code></td><td><a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
+        <tr><td><code>junctionBadge</code></td><td>글자</td><td><a href="../components/junction-badge.html">분기 배지</a></td></tr>
+        <tr><td><code>dm</code></td><td><code>state</code> <code>tracking</code> <code>warning</code> <code>wheel</code> <code>waiting</code> <code>searching</code> <code>none</code></td><td><a href="../components/driver-monitor.html">DM</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>차로 화살표 번호</h3>
+  <p><code>turnInfo</code> 와 <code>available</code> 은 아래 숫자를 더한 값입니다. 직진과 우회전이 함께면 8 + 32 = 40입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>유턴</th><th>좌회전</th><th>왼쪽 방향</th><th>직진</th><th>오른쪽 방향</th><th>우회전</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>기기와 연결</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이름</th><th>값</th><th>읽는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>gpsHasFix</code>, <code>routeActive</code>, <code>navi</code>, <code>vehicleNaviAvailable</code></td><td>참·거짓 또는 글자</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td><code>activeCarrot</code></td><td>0 없음, 1 <code>APM</code>, 2 <code>APN</code></td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td><code>device</code></td><td><code>cpuTempC</code>, <code>memoryPct</code>, <code>freeSpacePct</code>, <code>voltage</code></td><td><a href="../components/device-status.html">기기 상태</a></td></tr>
+        <tr><td><code>tpms</code></td><td><code>fl</code> <code>fr</code> <code>rl</code> <code>rr</code>, psi</td><td><a href="../components/tire-pressure.html">타이어 공기압</a></td></tr>
+        <tr><td><code>egpu</code>, <code>egpuState</code></td><td>이름, 상태</td><td><a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
+        <tr><td><code>borderInfo</code></td><td><code>steerRatio</code> 조향비</td><td><a href="../components/device-status.html">기기 상태</a> 의 <code>SR</code></td></tr>
+        <tr><td><code>disengageProbs</code></td><td><code>brake</code>, <code>steerOverride</code> 0~1. 운전자가 넘겨받을 가능성</td><td><a href="../components/side-column.html">C4 오른쪽 열</a> 의 신뢰도 공</td></tr>
+        <tr><td><code>recording</code></td><td>참·거짓</td><td><a href="../components/clock.html">시각·날짜</a> 옆 빨간 점</td></tr>
+        <tr><td><code>showDateTime</code></td><td>1 둘 다, 2 시각, 3 날짜</td><td><a href="../components/clock.html">시각·날짜</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>값이 없으면 null입니다. 0으로 채우지 않습니다.</li>
+    <li>이름 앞에 부품 이름을 붙이지 않습니다. 여러 부품이 같은 값을 읽습니다.</li>
+    <li>주행 기록에 있던 도로 이름은 공개 장면에 넣지 않습니다. 위치를 짐작할 수 있기 때문입니다. 회전 안내 장면의 길 이름은 지어 넣은 예시입니다.</li>
+    <li>이 저장소의 값 이름 목록은 <code>packages/scenes/src/frame-fields.js</code> 에 있습니다. 목록에 없는 이름은 장면을 만들 때 버립니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>이 이름들은 주행 기록에서 장면을 만들 때 쓰는 이름입니다. 기기 안에서 이 묶음을 만드는 코드는 이 저장소에 없습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../templates/scenes.html">샘플 장면</a><a href="states.html">상태</a><a href="../resources.html">자료</a></div>
+</section>

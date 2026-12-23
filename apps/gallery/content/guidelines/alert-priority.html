@@ -1,0 +1,103 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>경고 우선순위</h1>
+  <p class="doc-lead">경고의 문구와 등급은 차량이 정합니다. 화면은 그 등급에 맞는 크기로 보여 주고, 등급이 높을수록 다른 정보를 더 많이 치웁니다.</p>
+  <div class="doc-tags"><span class="doc-tag">작음</span><span class="doc-tag">중간</span><span class="doc-tag">전체 화면</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>세 단계</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>단계</th><th>C3 글자</th><th>C4 글자</th><th>나머지 화면</th></tr></thead>
+      <tbody>
+        <tr><td>작음 (<code>size</code> 1)</td><td>{{value.alert.c3.smallSize}}px 한 줄</td><td>{{value.alert.c4.smallSize}}px</td><td>C3는 그대로. C4는 아래쪽 정보를 숨김</td></tr>
+        <tr><td>중간 (<code>size</code> 2)</td><td>{{value.alert.c3.midSize}}px, 둘째 줄 {{value.alert.c3.subSize}}px</td><td>{{value.alert.c4.smallSize}}px, 둘째 줄 {{value.alert.c4.subSize}}px</td><td>위와 같음</td></tr>
+        <tr><td>전체 화면 (<code>size</code> 3)</td><td>{{value.alert.c3.fullSize}}px, 둘째 줄 {{value.alert.c3.subSize}}px</td><td>{{value.alert.c4.fullSize}}px 에서 {{value.alert.c4.fullMinSize}}px 까지, 둘째 줄 {{value.alert.c4.subSize}}px</td><td>카메라와 경로, 차선, BSD만 남기고 모두 숨김</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base">
+    <figure data-patch='{"alert":{"text1":"차선을 벗어났습니다","text2":"","size":1,"status":1,"visual":0,"type":""}}'><figcaption>작음. 다른 정보는 그대로입니다.</figcaption></figure>
+    <figure data-patch='{"alert":{"text1":"핸들을 잡아주세요","text2":"운전자의 조작이 필요합니다","size":2,"status":1,"visual":0,"type":""}}'><figcaption>중간. 할 일과 설명 두 줄입니다.</figcaption></figure>
+    <figure data-patch='{"alert":{"text1":"핸들을 즉시 잡아주세요","text2":"조향을 할 수 없습니다","size":3,"status":2,"visual":1,"type":"steerRequired"}}'><figcaption>전체 화면. 문구와 테두리, 경로와 차선만 남습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>등급과 색</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>등급 (<code>status</code>)</th><th>문구 색</th><th>전체 화면 테두리</th></tr></thead>
+      <tbody>
+        <tr><td>0 안내</td><td>{{swatch.alert.common.info}}</td><td>같은 색</td></tr>
+        <tr><td>1 주의</td><td>{{swatch.alert.common.caution}}</td><td>같은 색</td></tr>
+        <tr><td>2 위험</td><td>{{swatch.alert.common.danger}}</td><td>같은 색</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>전체 화면에서는 색을 테두리가 맡고 문구는 아이보리로 씁니다. 가장 급한 글자를 가장 잘 읽히는 색으로 쓰기 위해서입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>무엇을 숨기고 무엇을 남기나</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부품</th><th>C3 작음·중간</th><th>C3 전체</th><th>C4 작음·중간</th><th>C4 전체</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../components/camera.html">카메라</a></td><td>남김</td><td>남김</td><td>남김</td><td>남김</td></tr>
+        <tr><td><a href="../components/path.html">경로</a>, <a href="../components/lane-line.html">차선</a></td><td>남김</td><td>남김. 문구 뒤는 옅게</td><td>남김</td><td>남김. 문구 뒤는 옅게</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/radar-target.html">레이더 표시</a></td><td>남김</td><td>숨김</td><td>숨김</td><td>숨김</td></tr>
+        <tr><td><a href="../components/speed.html">현재속도</a>, <a href="../components/set-speed.html">설정속도</a></td><td>남김</td><td>숨김</td><td>숨김</td><td>숨김</td></tr>
+        <tr><td><a href="../components/speed-limit.html">제한속도</a>, <a href="../components/turn-guide.html">회전 안내</a></td><td>남김</td><td>숨김</td><td>숨김</td><td>숨김</td></tr>
+        <tr><td><a href="../components/clock.html">시각·날짜</a>, <a href="../components/carrot-mark.html">당근</a></td><td>남김</td><td>숨김</td><td>남김</td><td>숨김</td></tr>
+        <tr><td><a href="../components/side-light.html">옆빛</a></td><td>남김</td><td>숨김</td><td>남김</td><td>숨김</td></tr>
+        <tr><td><a href="../components/driver-monitor.html">DM</a></td><td>숨김</td><td>숨김</td><td>숨김</td><td>숨김</td></tr>
+        <tr><td><a href="../components/auto-signal.html">자동 방향지시등</a></td><td>경고 아래로 내림</td><td>숨김</td><td>숨김</td><td>숨김</td></tr>
+        <tr><td><a href="../components/side-column.html">C4 오른쪽 열</a></td><td>없음</td><td>없음</td><td>남김</td><td>남김</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>전체 화면 경고에서도 카메라를 까맣게 덮지 않습니다. 핸들을 넘겨받는 순간에 도로가 보여야 합니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>나타나고 사라질 때</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>기준</th><th>값</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>나타남</td><td>첫 장면부터 완전히 보임</td><td>경고를 읽는 데 기다림이 없습니다.</td></tr>
+        <tr><td>사라짐, C3 작음과 중간</td><td>{{value.motion.hide}}ms</td><td>읽던 글이 갑자기 없어지지 않습니다.</td></tr>
+        <tr><td>사라짐, 전체 화면과 C4</td><td>바로</td><td>숨긴 정보를 빨리 돌려줍니다.</td></tr>
+        <tr><td>테두리 두께</td><td>C3 {{value.alert.c3.frame}}px, C4 {{value.alert.c4.frame}}px</td><td>색을 못 봐도 네 변의 굵은 선으로 압니다.</td></tr>
+        <tr><td>안쪽 번짐</td><td>C3 {{value.alert.c3.reach}}px, C4 {{value.alert.c4.reach}}px</td><td>테두리가 문구까지 이어져 하나로 보입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>경고가 아닌 알림</h2>
+  <p>앞차가 가까움, 옆차, 제한속도 초과, 낮은 공기압은 <code>alert</code> 가 아닙니다. 각 부품이 자기 자리에서 색과 모양으로 알리고, 가운데 문구를 띄우지 않습니다. 차량이 같은 일로 경고를 보내면 그때 문구가 함께 나옵니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>화면이 경고의 순서를 다시 정하지 않습니다. 한 번에 하나, 차량이 고른 것만 보여 줍니다.</li>
+    <li>문구를 줄이거나 바꾸지 않습니다.</li>
+    <li>경고 문구나 테두리를 깜빡이지 않습니다.</li>
+    <li>안내 등급에 앰버나 크림슨을 쓰지 않습니다.</li>
+    <li>경고 뒤에 어두운 판을 깔지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>경고음과 화면이 나오는 시간의 차이를 재지 않았습니다. 소리는 이 저장소의 범위가 아닙니다.</li>
+    <li>C4 문구가 바깥 크기 기준보다 작은 점은 <a href="measurement.html">크기와 시야각</a> 에 적었습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../components/alert.html">경고</a><a href="../components/auto-signal.html">자동 방향지시등</a><a href="attention.html">시선과 주의</a></div>
+</section>

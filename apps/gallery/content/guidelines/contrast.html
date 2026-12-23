@@ -1,0 +1,107 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>대비</h1>
+  <p class="doc-lead">대비는 글자와 바로 뒤 색의 밝기 비율입니다. 카메라 영상은 색이 정해져 있지 않아서, 글자는 영상이 아니라 자기 외곽선과의 대비로 버팁니다. 아래 숫자는 모두 색 토큰으로 계산했습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">계산값</span><span class="doc-tag">WCAG 밝기 비율</span><span class="doc-tag">최악은 하얀 하늘</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>무엇을 계산했나</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이름</th><th>뒤에 놓인 색</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>외곽선</td><td>하얀 하늘 위에 {{value.outline.alpha}} 진하기로 그린 외곽선</td><td>가장 밝은 영상에서 글자 가장자리가 만나는 색</td></tr>
+        <tr><td>하얀 하늘</td><td>흰색 그대로</td><td>외곽선이 없다면 겪을 상황</td></tr>
+        <tr><td>어두운 바탕</td><td>{{swatch.color.canvas}}</td><td>밤이나 터널</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>비율은 웹 접근성 지침의 계산식을 썼습니다. 그 지침은 보통 글자에 4.5:1, 큰 글자와 그림에 3:1을 요구합니다. <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2<span class="sr-only"> (새 창)</span></a> 웹 문서를 위한 기준이라 이 화면에서는 비교하는 눈금으로만 씁니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>글자 색</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>색</th><th>외곽선과</th><th>하얀 하늘과</th><th>어두운 바탕과</th></tr></thead>
+      <tbody>
+        <tr><td>{{swatch.color.text.primary}}</td><td>10.95</td><td>1.09</td><td>18.49</td></tr>
+        <tr><td>{{swatch.color.text.secondary}}</td><td>9.22</td><td>1.29</td><td>15.57</td></tr>
+        <tr><td>{{swatch.color.status.caution}}</td><td>7.52</td><td>1.59</td><td>12.69</td></tr>
+        <tr><td>{{swatch.color.status.go}}</td><td>5.27</td><td>2.26</td><td>8.90</td></tr>
+        <tr><td>{{swatch.color.status.engaged}}</td><td>4.52</td><td>2.64</td><td>7.63</td></tr>
+        <tr><td>{{swatch.color.text.dim}}</td><td>3.96</td><td>3.01</td><td>6.68</td></tr>
+        <tr><td>{{swatch.color.status.danger}}</td><td>3.05</td><td>3.90</td><td>5.16</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>외곽선이 없으면 아이보리 글자는 하얀 하늘에서 거의 사라집니다. 외곽선과의 대비가 가장 낮은 색은 크림슨입니다. 그래서 전체 화면 경고의 제목은 크림슨이 아니라 아이보리로 쓰고, 크림슨은 테두리가 맡습니다. 앞차 거리 숫자도 위험할 때 아이보리로 둡니다.</p>
+  <div class="hmi-states" data-device="c3" data-scene="white" data-crop="380 0 1400 520">
+    <figure data-patch='{"alert":{"text1":"핸들을 잡아주세요","text2":"","size":1,"status":1,"visual":0,"type":""}}'><figcaption>하얀 하늘 앞의 주의 문구. 앰버는 외곽선이 있어야 보입니다.</figcaption></figure>
+    <figure data-patch='{"alert":{"text1":"핸들을 잡아주세요","text2":"","size":1,"status":2,"visual":0,"type":""}}'><figcaption>같은 자리의 위험 문구.</figcaption></figure>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="tunnel" data-crop="0 380 1200 700" data-play>
+    <figcaption>영상 밝기가 바뀌어도 글자와 외곽선 사이의 대비는 같습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>외곽선과 영상</h2>
+  <p>하얀 하늘 위의 외곽선과 하늘 사이는 11.92:1 입니다. 글자는 밝고 외곽선은 어두우니, 하얀 영상에서는 외곽선이 글자 모양을 그리고 어두운 영상에서는 글자가 모양을 그립니다. 중간 밝기에서도 둘 중 하나는 영상과 차이가 납니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>표지판과 차로 칸</h2>
+  <p>이 둘은 자기 바탕이 있어 영상과 상관없이 계산됩니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>짝</th><th>비율</th><th>부품</th></tr></thead>
+      <tbody>
+        <tr><td>흰 판 위 검은 숫자</td><td>17.16</td><td><a href="../components/speed-limit.html">제한속도</a> 평소</td></tr>
+        <tr><td>빨간 판 위 흰 숫자</td><td>6.84</td><td><a href="../components/speed-limit.html">제한속도</a> 초과</td></tr>
+        <tr><td>흰 칸 위 검은 화살표</td><td>17.33</td><td><a href="../components/lane-guide.html">차로 안내</a> 갈 차로</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>갈 수 없는 차로의 화살표 {{swatch.color.sign.off}} 는 하얀 하늘 위 외곽선과 2.22:1 로 일부러 낮습니다. 눈에 덜 띄어야 하는 정보입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>색끼리의 밝기 차이</h2>
+  <p>색을 구분하기 어려운 사람에게는 밝기 차이만 남습니다. 1에 가까울수록 밝기로는 구분되지 않습니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>짝</th><th>비율</th></tr></thead>
+      <tbody>
+        <tr><td>엠버와 세이지</td><td>1.17</td></tr>
+        <tr><td>앰버와 세이지</td><td>1.43</td></tr>
+        <tr><td>엠버와 크림슨</td><td>1.48</td></tr>
+        <tr><td>엠버와 앰버</td><td>1.66</td></tr>
+        <tr><td>앰버와 크림슨</td><td>2.46</td></tr>
+        <tr><td>아이보리와 엠버</td><td>2.42</td></tr>
+        <tr><td>아이보리와 크림슨</td><td>3.59</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>어느 짝도 색만으로 충분하지 않습니다. 대신하는 단서는 <a href="accessibility.html">접근성</a> 에 있습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>대비를 높이려고 글자 뒤에 판을 깔지 않습니다.</li>
+    <li>작은 크림슨 글자를 더 늘리지 않습니다. 지금 C3에서 가장 작은 것은 <code>DM ALERT</code> 와 연산 장치 오류로 {{value.font.c3.tag}}px 입니다.</li>
+    <li>하얀 하늘 숫자만 보고 색을 바꾸지 않습니다. 외곽선까지 합쳐서 봅니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>화면 밝기, 유리 반사, 햇빛은 계산에 없습니다. 실제 대비는 이보다 낮을 수 있습니다.</li>
+    <li>C4의 크림슨 글자는 {{value.device-status.c4.size}}px 까지 작아집니다. 이 크기에서 읽히는지 확인하지 않았습니다.</li>
+    <li>그림자가 더하는 효과는 계산에 넣지 않았습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../foundations/legibility.html">외곽선과 음영</a><a href="accessibility.html">접근성</a><a href="camera-visibility.html">카메라 영상 가리지 않기</a></div>
+</section>

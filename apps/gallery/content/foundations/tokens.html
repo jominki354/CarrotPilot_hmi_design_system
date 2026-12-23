@@ -1,0 +1,88 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>토큰</h1>
+  <p class="doc-lead">색, 크기, 시간, 거리는 모두 토큰이라는 이름표를 달고 한곳에 있습니다. 코드는 숫자 대신 이름을 부르고, 이 문서의 숫자도 같은 토큰에서 자동으로 채워집니다.</p>
+  <div class="doc-tags"><span class="doc-tag">원시값</span><span class="doc-tag">의미</span><span class="doc-tag">컴포넌트</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>세 층</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>층</th><th>하는 일</th><th>예</th><th>바꾸면</th></tr></thead>
+      <tbody>
+        <tr><td>원시값</td><td>색의 재료. 뜻이 없습니다.</td><td><code>palette.ember.500</code> {{swatch.palette.ember.500}}</td><td>이 색을 쓰는 모든 곳이 바뀝니다.</td></tr>
+        <tr><td>의미</td><td>재료에 뜻을 붙입니다.</td><td><code>color.status.engaged</code> {{swatch.color.status.engaged}}</td><td>같은 뜻을 가진 곳이 함께 바뀝니다.</td></tr>
+        <tr><td>컴포넌트</td><td>한 부품만 쓰는 값입니다.</td><td><code>set-speed.common.on</code> {{swatch.set-speed.common.on}}</td><td>그 부품만 바뀝니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>컴포넌트 토큰은 의미 토큰을, 의미 토큰은 원시값을 가리킵니다. 부품이 원시값을 바로 부르지 않습니다. 그래서 "당근이 운전 중"의 색을 바꾸면 경로, 설정속도, 차간 막대가 같이 바뀝니다.</p>
+  <figure class="hmi-demo" data-device="c3" data-scene="onoff" data-at="3" data-crop="0 380 1200 700">
+    <figcaption>설정속도와 차간 막대는 같은 의미 토큰 <code>color.status.engaged</code> 를 씁니다. 경로는 조금 밝은 <code>color.road.path</code> 를 씁니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>이름 짓는 법</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>자리</th><th>규칙</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>첫 자리</td><td>컴포넌트 이름. 문서 주소와 같습니다.</td><td><code>lead-box</code></td></tr>
+        <tr><td>둘째 자리</td><td><code>common</code> 은 두 기기 공통, <code>c3</code> 와 <code>c4</code> 는 기기별 값</td><td><code>lead-box.c3.stroke</code></td></tr>
+        <tr><td>셋째 자리</td><td>무엇에 쓰는 값인지. 색 이름이나 숫자를 넣지 않습니다.</td><td><code>strokeDanger</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>CSS 변수는 앞에 <code>--hmi-</code> 를 붙이고 점을 줄표로 바꿉니다. <code>color.status.engaged</code> 는 <code>{{css.color.status.engaged}}</code> 입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>단위</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>종류</th><th>단위</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>글자와 화면 부품</td><td>기기 화소. C3는 2160×1080, C4는 536×240 기준</td><td>화면 크기가 정해져 있어 비율로 늘이지 않습니다.</td></tr>
+        <tr><td>도로 위 그림의 폭과 거리</td><td>미터</td><td>카메라 투영을 거쳐 멀수록 저절로 작아집니다. 차선 폭, 바퀴 자국, 앞차 박스가 여기에 듭니다.</td></tr>
+        <tr><td>시간</td><td>밀리초, {{value.motion.step}}ms 의 배수</td><td>화면이 이 간격으로 갱신됩니다.</td></tr>
+        <tr><td>빛의 넓이</td><td>화면 크기 대비 비율 또는 화소</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a> 의 폭은 비율, 높이는 화소입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>한 부품의 토큰 표</h2>
+  <p>컴포넌트 문서마다 아래 같은 표가 있습니다. 공통 값과 기기별 값이 나란히 나옵니다.</p>
+  <p>{{tokens:set-speed}}</p>
+</section>
+
+<section class="doc-section">
+  <h2>값을 바꾸는 순서</h2>
+  <ol class="doc-steps">
+    <li>같은 뜻을 가진 의미 토큰이 있는지 먼저 찾습니다.</li>
+    <li>있으면 그 토큰을 가리키고, 그 부품에만 필요한 값이면 컴포넌트 토큰을 만듭니다.</li>
+    <li>원본은 <code>packages/tokens/src</code> 의 JSON 파일입니다. <code>dist</code> 폴더는 자동으로 만들어지므로 고치지 않습니다.</li>
+    <li><code>pnpm tokens:build</code> 로 다시 만들고 두 기기의 장면을 모두 봅니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>부품 코드에 색 코드나 화소 숫자를 바로 쓰지 않습니다.</li>
+    <li>색 이름으로 뜻을 부르지 않습니다. <code>orange</code> 가 아니라 <code>engaged</code> 입니다.</li>
+    <li>C3 값을 나누어 C4 값을 만들지 않습니다. 두 기기의 값은 따로 정합니다. 이유는 <a href="../guidelines/device-differences.html">C3와 C4 차이</a> 에 있습니다.</li>
+    <li><a href="../components/side-column.html">C4 오른쪽 열</a> 은 예외입니다. 원본을 그대로 보존하려고 원본 색을 그 부품 안에만 따로 둡니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>이 토큰을 기기의 실제 주행 화면 코드가 직접 읽는 단계는 아직 아닙니다. 지금 토큰을 쓰는 것은 이 저장소의 캔버스 컴포넌트입니다.</li>
+  </ul>
+  <div class="doc-links"><a href="color.html">색</a><a href="typography.html">글자</a><a href="../resources.html">자료</a></div>
+</section>

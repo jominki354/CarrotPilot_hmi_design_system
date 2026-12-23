@@ -1,0 +1,81 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>빛</h1>
+  <p class="doc-lead">빛은 눈을 돌리지 않아도 보이는 신호입니다. 화면 가장자리에서만 번지고, 어디에서 나오는지가 곧 뜻입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">위 = 조향</span><span class="doc-tag">아래 = 크루즈</span><span class="doc-tag">옆 = 방향지시등·BSD</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>자리와 뜻</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>자리</th><th>뜻</th><th>색</th><th>기기</th><th>부품</th></tr></thead>
+      <tbody>
+        <tr><td>위</td><td>조향이 켜짐</td><td>{{swatch.state-glow.common.on}} 개입 중에는 {{swatch.state-glow.common.override}}</td><td>C3</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
+        <tr><td>아래</td><td>크루즈가 켜짐</td><td>위와 같음</td><td>C3</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
+        <tr><td>왼쪽, 오른쪽</td><td>그쪽 방향지시등</td><td>{{swatch.side-light.common.blinker}}</td><td>C3, C4</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td>왼쪽, 오른쪽</td><td>그쪽에 차가 있음</td><td>{{swatch.side-light.common.caution}} 또는 {{swatch.side-light.common.danger}}</td><td>C3, C4</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td>차선 위</td><td>옆 차로의 차</td><td>위와 같음</td><td>C3, C4</td><td><a href="../components/blindspot.html">BSD</a></td></tr>
+        <tr><td>네 변 전부</td><td>전체 화면 경고</td><td>경고 단계의 색</td><td>C3, C4</td><td><a href="../components/alert.html">경고</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="onoff" data-only="state-glow" data-play>
+    <figcaption>크루즈만 켜면 아래, 조향까지 켜면 위에도 빛이 들어옵니다. 개입 중에는 아이보리입니다.</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c3" data-scene="bsd" data-only="blindspot side-light lane-line" data-play>
+    <figcaption>한쪽에서만 잡으면 앰버, 차량 센서와 카메라가 함께 잡으면 크림슨입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>모양</h2>
+  <p>모든 빛은 같은 식으로 줄어듭니다. 가운데가 밝고 끝이 완전히 사라져 경계가 보이지 않습니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>기준</th><th>값</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>위아래 넓은 번짐</td><td>진하기 {{value.state-glow.common.wideAlpha}}, 깊이 {{value.state-glow.c3.wideY}}px</td><td>주변 시야에서 색을 느낄 만큼만 넓힙니다.</td></tr>
+        <tr><td>위아래 가장자리의 밝은 결</td><td>진하기 {{value.state-glow.common.rimAlpha}}, 깊이 {{value.state-glow.c3.rimY}}px</td><td>하얀 하늘 앞에서도 가장자리가 남습니다.</td></tr>
+        <tr><td>개입 중 세기</td><td>{{value.state-glow.common.overrideStrength}}배</td><td>아이보리는 밝아서 같은 진하기면 더 세게 보입니다.</td></tr>
+        <tr><td>옆빛 깊이</td><td>C3 {{value.side-light.c3.reach}}px, C4 {{value.side-light.c4.reach}}px</td><td>도로 가운데에 닿지 않습니다.</td></tr>
+        <tr><td>방향지시등 세기</td><td>{{value.side-light.common.blinkerAlpha}}</td><td>하루에 여러 번 켜지는 신호입니다.</td></tr>
+        <tr><td>BSD 세기</td><td>{{value.side-light.common.blindspotAlpha}}</td><td>차선 위 빛이 함께 있어 옆빛은 보조입니다.</td></tr>
+        <tr><td>전체 화면 경고의 안쪽 번짐</td><td>진하기 {{value.alert.common.frameNear}}, 폭 C3 {{value.alert.c3.reach}}px, C4 {{value.alert.c4.reach}}px</td><td>테두리에서 시작해 문구 앞에서 사라집니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>켜지고 꺼질 때</h2>
+  <ul>
+    <li>켜질 때 가운데에서 양 끝으로 빛이 한 번 흐릅니다. 꺼질 때는 양 끝에서 가운데로 모입니다. 방향만 보아도 켜짐과 꺼짐을 구분합니다.</li>
+    <li>흐른 뒤에는 가만히 있습니다. 시간은 <a href="motion.html">움직임</a> 에 있습니다.</li>
+    <li>값이 바뀐 순간에 나는 짧은 빛은 설정속도, 연결 상태, lanemode, 신호등에만 있습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>글자 위에 빛을 얹지 않습니다. 빛은 글자 아래에 그려 글자 색이 그대로입니다.</li>
+    <li>도로 가운데에 빛을 놓지 않습니다.</li>
+    <li>켜져 있는 동안 숨 쉬듯 밝기를 바꾸지 않습니다.</li>
+    <li>같은 쪽에 두 가지 옆빛을 겹치지 않습니다. BSD가 있으면 방향지시등 옆빛 대신 BSD만 보입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>C4에 위아래 빛이 없는 이유</h2>
+  <p>C4는 높이가 {{value.layout.c4.height}}px 이라 위아래에 빛을 두면 글자 자리와 겹칩니다. 대신 <a href="../components/carrot-mark.html">당근</a> 의 색과 설정속도, 경로의 색이 켜짐을 알립니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>밤에 이 빛이 앞유리에 비치는지, 눈부신지 확인하지 않았습니다.</li>
+    <li>주변 시야로 실제 알아채는 시간을 재지 않았습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="motion.html">움직임</a><a href="../guidelines/attention.html">시선과 주의</a><a href="../components/state-glow.html">조향·크루즈 빛</a><a href="../components/side-light.html">옆빛</a></div>
+</section>

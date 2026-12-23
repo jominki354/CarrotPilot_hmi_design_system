@@ -1,0 +1,132 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>점검표</h1>
+  <p class="doc-lead">부품을 더하거나 바꿀 때 위에서부터 답합니다. "아니요"가 하나라도 있으면 고치거나, 왜 예외인지 그 부품 문서에 적습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">예·아니요</span><span class="doc-tag">C3와 C4 모두</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>시작하기 전</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>물음</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>운전자의 어떤 질문에 답하는지 한 문장으로 말할 수 있나</td><td><a href="ux.html">UX</a></td></tr>
+        <tr><td>이미 같은 질문에 답하는 부품이 없나</td><td><a href="../templates/c3.html">C3 화면</a>, <a href="../templates/c4.html">C4 화면</a></td></tr>
+        <tr><td>달리는 동안 필요한 정보인가</td><td><a href="../foundations/principles.html">원칙</a></td></tr>
+        <tr><td>값이 프레임에 있나, 없으면 무엇으로 보이나</td><td><a href="../foundations/frame-data.html">화면 데이터</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>색과 모양</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>물음</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>엠버를 "당근이 운전 중"에만 썼나</td><td><a href="../foundations/color.html">색</a></td></tr>
+        <tr><td>앰버와 크림슨으로 바뀌는 기준이 숫자로 적혀 있나</td><td><a href="../foundations/states.html">상태</a></td></tr>
+        <tr><td>색을 지워도 뜻이 남나</td><td><a href="accessibility.html">접근성</a></td></tr>
+        <tr><td>색과 크기를 모두 토큰으로 썼나</td><td><a href="../foundations/tokens.html">토큰</a></td></tr>
+        <tr><td>같은 뜻을 가진 다른 부품과 모양이 같나</td><td><a href="consistency.html">일관성</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>자리와 영상</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>물음</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>켜지고 꺼져도 옆 부품이 움직이지 않나</td><td><a href="../foundations/layout.html">배치</a></td></tr>
+        <tr><td>글자 뒤에 판을 깔지 않았나</td><td><a href="../foundations/legibility.html">외곽선과 음영</a></td></tr>
+        <tr><td>앞차, 차선, 신호등을 가리지 않나</td><td><a href="camera-visibility.html">카메라 영상 가리지 않기</a></td></tr>
+        <tr><td>가장 긴 값과 <code>--</code> 를 넣어도 자리가 맞나</td><td><a href="readability.html">가독성</a></td></tr>
+        <tr><td>세 자리 속도, 차로 여덟 개, 긴 도로 이름과 함께 켜 보았나</td><td><a href="../templates/scenes.html">샘플 장면</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>글자</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>물음</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>정해진 크기 단계 안에 있나</td><td><a href="../foundations/typography.html">글자</a></td></tr>
+        <tr><td>급한 정보라면 20분각을 넘나</td><td><a href="measurement.html">크기와 시야각</a></td></tr>
+        <tr><td>하얀 하늘과 터널 장면에서 읽히나</td><td><a href="contrast.html">대비</a></td></tr>
+        <tr><td>화면 표기가 용어 목록과 같나</td><td><a href="../foundations/terminology.html">용어</a></td></tr>
+        <tr><td>한국어, 영어, 중국어를 모두 넣어 보았나</td><td><a href="language.html">언어</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>움직임과 경고</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>물음</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>한 번 움직이고 멈추나</td><td><a href="motion-behavior.html">움직임 사용</a></td></tr>
+        <tr><td>첫 장면부터 읽히나</td><td><a href="../foundations/motion.html">움직임</a></td></tr>
+        <tr><td>시간이 모두 토큰이고 {{value.motion.step}}ms 의 배수인가</td><td><a href="../foundations/motion.html">움직임</a></td></tr>
+        <tr><td>기준값 근처에서 켜졌다 꺼졌다 하지 않나</td><td><a href="../foundations/states.html">상태</a></td></tr>
+        <tr><td>경고가 떴을 때 숨길지 남길지 정했나</td><td><a href="alert-priority.html">경고 우선순위</a></td></tr>
+        <tr><td>이미 켜진 부품보다 눈길을 더 끌 이유가 있나</td><td><a href="attention.html">시선과 주의</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="motion" data-play>
+    <figcaption>마지막 확인은 이 장면으로 합니다. 거의 모든 상태를 차례로 지나갑니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>두 기기</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>물음</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>C4에서 따로 자리를 정했나, 아니면 뺐다고 적었나</td><td><a href="device-differences.html">C3와 C4 차이</a></td></tr>
+        <tr><td>C4 오른쪽 열을 건드리지 않았나</td><td><a href="../components/side-column.html">C4 오른쪽 열</a></td></tr>
+        <tr><td>두 기기에서 뜻과 기준 숫자가 같나</td><td><a href="consistency.html">일관성</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>올리기 전</h2>
+  <ol class="doc-steps">
+    <li>컴포넌트 문서에 기준, 값, 이유, 하지 않는 것을 적습니다.</li>
+    <li>확인하지 않은 것을 따로 적습니다. 컴퓨터에서 본 것과 기기에서 본 것을 구분합니다.</li>
+    <li>공개 저장소에 올리면 안 되는 것이 없는지 봅니다. 위치, 도로 이름, 차 이름, 기기 번호, 주소가 여기에 듭니다.</li>
+    <li><code>pnpm build</code> 가 문제없이 끝나는지 봅니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>"나중에 맞추자"로 토큰 밖의 값을 남기지 않습니다.</li>
+    <li>멈춘 그림 한 장만 보고 끝내지 않습니다. 켜짐, 꺼짐, 값 바뀜을 재생해서 봅니다.</li>
+    <li>확인하지 않은 것을 확인한 것처럼 적지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <p>이 점검표는 브라우저에서 보는 것까지만 다룹니다.</p>
+  <ul>
+    <li>실제 햇빛, 밤, 진동 속에서 읽히는지는 차에서 보아야 합니다.</li>
+    <li>기기에서 그리는 데 걸리는 시간은 브라우저로 알 수 없습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="ux.html">UX</a><a href="consistency.html">일관성</a><a href="../resources.html">자료</a></div>
+</section>

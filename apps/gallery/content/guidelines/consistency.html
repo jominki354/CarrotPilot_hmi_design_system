@@ -1,0 +1,90 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>일관성</h1>
+  <p class="doc-lead">같은 뜻은 언제나 같은 색, 같은 자리, 같은 말로 나옵니다. 한 번 익히면 다른 상황과 다른 기기에서도 그대로 통해야 합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">색</span><span class="doc-tag">자리</span><span class="doc-tag">말</span><span class="doc-tag">모양</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>같은 뜻은 같게</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>뜻</th><th>늘 같은 것</th><th>나오는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>당근이 운전 중</td><td>엠버</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/path.html">경로</a>, C3 <a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
+        <tr><td>운전자가 개입함</td><td>아이보리</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, C3 <a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
+        <tr><td>옆 차로에 차가 있음</td><td>한쪽 감지는 앰버, 양쪽 감지는 크림슨</td><td><a href="../components/blindspot.html">BSD</a> 과 <a href="../components/side-light.html">옆빛</a> 가 함께 바뀜</td></tr>
+        <tr><td>값이 없음</td><td><code>--</code></td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/tire-pressure.html">타이어 공기압</a></td></tr>
+        <tr><td>추천</td><td>하얀 바탕에 어두운 그림</td><td><a href="../components/lane-guide.html">차로 안내</a> 의 갈 차로</td></tr>
+        <tr><td>거리</td><td>숫자 바로 뒤에 <code>m</code> 이나 <code>km</code></td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/radar-target.html">레이더 표시</a></td></tr>
+        <tr><td>차를 감싼 박스</td><td>네 변이 모두 있는 둥근 사각형</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/second-lead.html">앞앞차</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="bsd" data-play>
+    <figcaption>차선 위 빛과 옆빛은 늘 같은 색입니다. 하나만 앰버이고 하나만 크림슨인 순간은 없습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>한 값에서 나온다</h2>
+  <p>일관성은 눈으로 맞추지 않고 코드로 지킵니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>방법</th><th>지키는 것</th></tr></thead>
+      <tbody>
+        <tr><td>상태 판단을 한 파일에서만 한다 (<code>packages/hmi/src/core/state.js</code>)</td><td>켜짐, 개입, 꺼짐, 옆차, 신호의 기준이 부품마다 달라지지 않습니다.</td></tr>
+        <tr><td>뜻 토큰을 함께 쓴다</td><td>색을 바꾸면 같은 뜻을 가진 곳이 모두 바뀝니다.</td></tr>
+        <tr><td>글자와 빛을 그리는 함수가 하나다</td><td>외곽선과 번짐의 모양이 어디서나 같습니다.</td></tr>
+        <tr><td>화면 문구를 한 파일에 둔다</td><td>같은 말이 다르게 적히지 않습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>C3와 C4 사이</h2>
+  <p>두 기기는 크기와 자리가 달라도 색의 뜻, 화면 표기, 주의와 위험으로 바뀌는 기준이 같습니다. 달라지는 것은 <a href="device-differences.html">C3와 C4 차이</a> 에 모았습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>시간이 지나도 같게</h2>
+  <ul>
+    <li>앞차가 나타났다 사라져도 속도 묶음은 움직이지 않습니다.</li>
+    <li>두 자리 속도에서 세 자리로 넘어가도 왼쪽 끝은 그대로입니다. 오른쪽의 차간 막대만 비켜납니다.</li>
+    <li>낮과 밤에 색이나 배치를 바꾸지 않습니다. 따로 있는 밤 화면이 없습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>지금 어긋난 곳</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>곳</th><th>어긋난 점</th></tr></thead>
+      <tbody>
+        <tr><td>C4 <a href="../components/carrot-mark.html">당근</a></td><td>조향 켜짐이 세이지입니다. 다른 곳의 켜짐은 엠버입니다.</td></tr>
+        <tr><td>개입 중인 <a href="../components/path.html">경로</a></td><td>아이보리가 아니라 옅은 엠버입니다.</td></tr>
+        <tr><td>내비 표기</td><td>연결 줄은 <code>vNAVI</code>, 회전 안내는 <code>V-NAVI</code> 입니다.</td></tr>
+        <tr><td>C4 경고</td><td>경고가 끝나면 바로 사라집니다. C3의 작은 경고와 중간 경고는 {{value.motion.hide}}ms 동안 옅어집니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>어긋난 곳은 숨기지 않고 여기에 적습니다. 고치면 이 표에서 지웁니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>한 부품만 더 돋보이게 하려고 새 색을 만들지 않습니다.</li>
+    <li>기기마다 다른 말을 쓰지 않습니다. 자리가 없으면 말을 바꾸지 않고 뺍니다.</li>
+    <li>같은 값을 두 곳에서 다른 정확도로 보여 주지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>C3와 C4를 번갈아 쓰는 운전자가 실제로 헷갈리지 않는지 확인하지 않았습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../foundations/color.html">색</a><a href="../foundations/terminology.html">용어</a><a href="device-differences.html">C3와 C4 차이</a></div>
+</section>

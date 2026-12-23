@@ -1,0 +1,108 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>언어</h1>
+  <p class="doc-lead">화면의 말은 세 가지입니다. 기능 이름은 어느 언어에서나 같고, 단위와 요일 같은 일상 말만 언어를 따라 바뀝니다.</p>
+  <div class="doc-tags"><span class="doc-tag">한국어</span><span class="doc-tag">영어</span><span class="doc-tag">중국어 간체</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>바뀌는 말과 바뀌지 않는 말</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>종류</th><th>예</th><th>처리</th></tr></thead>
+      <tbody>
+        <tr><td>기능 이름</td><td><code>lanemode</code> <code>vturn</code> <code>TF</code> <code>AUTOHOLD</code> <code>DM FACE</code></td><td>번역하지 않음. 뜻은 <a href="../foundations/terminology.html">용어</a></td></tr>
+        <tr><td>주행 모드</td><td>연비, 안전, 일반, 고속</td><td>언어를 따름</td></tr>
+        <tr><td>요일, 남은 시간, 도착</td><td>수, 1시간 5분</td><td>언어를 따름</td></tr>
+        <tr><td>시동 대기 문구</td><td>시동 대기</td><td>언어를 따름</td></tr>
+        <tr><td>경고 문구</td><td>차량이 보낸 그대로</td><td>화면이 번역하지 않음. 기기의 언어 설정을 따름</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>언어별 말</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>뜻</th><th>한국어</th><th>영어</th><th>중국어</th></tr></thead>
+      <tbody>
+        <tr><td>연비 모드</td><td>연비</td><td>Eco</td><td>节能</td></tr>
+        <tr><td>안전 모드</td><td>안전</td><td>Safe</td><td>安全</td></tr>
+        <tr><td>일반 모드</td><td>일반</td><td>Norm</td><td>标准</td></tr>
+        <tr><td>고속 모드</td><td>고속</td><td>High</td><td>高速</td></tr>
+        <tr><td>도착지</td><td>도착</td><td>DEST</td><td>到达</td></tr>
+        <tr><td>1시간 5분</td><td>1시간 5분</td><td>1h 5m</td><td>1时5分</td></tr>
+        <tr><td>수요일</td><td>(수)</td><td>(Wed)</td><td>(三)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>모드 이름은 세 언어 모두 짧은 말을 골랐습니다. 아랫줄에서 기어 옆에 붙기 때문입니다. 영어 <code>Norm</code> 은 <code>Normal</code> 을 줄인 말입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>문구를 쓰는 기준</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>기준</th><th>이유</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>할 일을 먼저</td><td>첫 줄만 읽고 움직입니다.</td><td>"핸들을 잡아주세요"</td></tr>
+        <tr><td>한 줄에 한 뜻</td><td>두 뜻이면 두 번 읽습니다.</td><td>이유는 둘째 줄로</td></tr>
+        <tr><td>이유는 한 단어</td><td>속도 옆 자리가 좁습니다.</td><td><code>cam</code>, <code>curve</code></td></tr>
+        <tr><td>사람을 탓하지 않는다</td><td>운전자의 개입은 잘못이 아닙니다.</td><td>"개입 오류"라고 쓰지 않음</td></tr>
+        <tr><td>짐작을 사실처럼 쓰지 않는다</td><td>기계가 틀릴 수 있습니다.</td><td>준비 중인 일은 "준비"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>글자의 모양</h2>
+  <ul>
+    <li>한국어, 영어, 숫자는 Pretendard로 나옵니다. 중국어 한자만 <code>Noto Sans SC</code> 로 바뀝니다.</li>
+    <li>중국어 간체 글꼴을 따로 둡니다. 같은 한자도 나라마다 획이 달라 다른 나라 글꼴로 나오면 어색합니다.</li>
+    <li>한자는 획이 많아 같은 크기에서 더 빽빽합니다. 한자가 들어가는 말 가운데 늘 보이는 것은 주행 모드이고 크기는 C3 {{value.drive-mode.c3.size}}px, C4 {{value.drive-mode.c4.size}}px 입니다.</li>
+    <li>띄어 쓰지 않는 중국어는 낱말 사이에서 줄을 나눌 수 없습니다. C4의 시동 대기 문구는 줄 나눌 곳을 문구에 미리 적어 둡니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>길이가 달라질 때</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>자리</th><th>처리</th></tr></thead>
+      <tbody>
+        <tr><td>기어와 모드 줄</td><td>말의 실제 폭을 재고 다음 부품을 놓습니다. C3의 DM 그림이 말 길이만큼 옮겨집니다.</td></tr>
+        <tr><td>회전 안내 마지막 줄</td><td>글자를 줄이고, 그래도 길면 도착 시각부터 뺍니다.</td></tr>
+        <tr><td>C4 경고</td><td>글자를 줄이고, 그래도 길면 두 줄로 나눕니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>기능 이름을 번역한 말과 함께 쓰지 않습니다. <code>lanemode(차선 모드)</code> 처럼 쓰지 않습니다.</li>
+    <li>존댓말의 높이를 섞지 않습니다. 한국어 화면 문구는 "~하세요", "~합니다"입니다.</li>
+    <li>마침표, 느낌표, 그림 문자를 화면 문구에 붙이지 않습니다.</li>
+    <li>글자를 그림으로 굳혀 넣지 않습니다. 번역할 수 없게 됩니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 번역하지 않은 것</h2>
+  <ul>
+    <li><code>ATC 준비</code>, <code>ATC 작동</code>, <code>ATC 취소</code>, <code>E2E주행중</code>, <code>신호 감속 준비</code> 는 어느 언어에서나 한국어로 나옵니다.</li>
+    <li>자동 방향지시등 문구는 기록에 있는 말을 그대로 보여 줍니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>영어와 중국어 문구를 그 언어를 쓰는 운전자에게 보여 주지 않았습니다.</li>
+    <li>중국어 번체, 일본어처럼 다른 언어의 문구는 없습니다. 그 언어를 고르면 한국어로 나옵니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../foundations/terminology.html">용어</a><a href="../foundations/typography.html">글자</a><a href="../components/drive-mode.html">기어·주행모드</a></div>
+</section>

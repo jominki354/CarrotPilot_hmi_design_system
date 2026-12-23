@@ -1,0 +1,115 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>배치</h1>
+  <p class="doc-lead">화면은 가장자리에 정보를 두고 가운데를 도로에 비웁니다. 부품마다 정해진 자리가 있고, 다른 정보가 생기거나 사라져도 옮기지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">C3 2160×1080</span><span class="doc-tag">C4 536×240</span><span class="doc-tag">자리 고정</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>C3의 자리</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="base">
+    <figcaption>C3 전체 화면. 글자는 네 모서리와 아래 가운데에 있고, 가운데에는 도로 위 그림만 있습니다.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>자리</th><th>부품</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>왼쪽 위</td><td><a href="../components/clock.html">시각·날짜</a></td><td>자주 보지 않지만 늘 같은 곳에서 찾습니다.</td></tr>
+        <tr><td>가운데 위</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, 그 아래 <a href="../components/alert.html">경고</a> 와 <a href="../components/auto-signal.html">자동 방향지시등</a></td><td>경고는 도로를 보던 눈에서 가까운 쪽에 둡니다.</td></tr>
+        <tr><td>오른쪽 위</td><td><a href="../components/device-status.html">기기 상태</a>, <a href="../components/carrot-mark.html">당근</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a></td><td>기기 상태를 한곳에 모읍니다.</td></tr>
+        <tr><td>왼쪽 아래</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/drive-mode.html">기어·주행모드</a>, <a href="../components/driver-monitor.html">DM</a></td><td>속도에 관한 것은 모두 여기 있습니다.</td></tr>
+        <tr><td>가운데 아래</td><td><a href="../components/lane-guide.html">차로 안내</a>, 바로 위에 <a href="../components/lane-mode.html">lanemode·laneless</a></td><td>내 차가 놓인 차로 바로 아래라 화살표와 실제 차로가 이어집니다.</td></tr>
+        <tr><td>오른쪽 아래</td><td><a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a></td><td>길 안내와 표지판을 묶습니다.</td></tr>
+        <tr><td>도로 위</td><td><a href="../components/path.html">경로</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/blindspot.html">BSD</a></td><td>실제 도로 자리에 겹쳐 그립니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>C4의 자리</h2>
+  <figure class="hmi-demo" data-device="c4" data-scene="base">
+    <figcaption>C4 전체 화면. 왼쪽 본문과 원본 오른쪽 열로 나뉩니다.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>자리</th><th>부품</th></tr></thead>
+      <tbody>
+        <tr><td>왼쪽 위</td><td><a href="../components/carrot-mark.html">당근</a>, <a href="../components/clock.html">시각·날짜</a>, 그 옆에 <a href="../components/compute-badge.html">eGPU·Jetson</a> 와 내비 표시</td></tr>
+        <tr><td>왼쪽 아래</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>, <a href="../components/drive-mode.html">기어·주행모드</a>, <a href="../components/gap-bar.html">차간 막대</a></td></tr>
+        <tr><td>오른쪽 위에서 아래로</td><td><a href="../components/speed-limit.html">제한속도</a>, <a href="../components/driver-monitor.html">DM</a>, <a href="../components/turn-guide.html">회전 안내</a></td></tr>
+        <tr><td>오른쪽 끝 열</td><td><a href="../components/side-column.html">C4 오른쪽 열</a>. 폭 {{value.layout.c4.railWidth}}px, 원본 그대로</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>여백과 기준선</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>기준</th><th>값</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>C3 좌우 여백</td><td>{{value.layout.c3.padX}}px</td><td>왼쪽 위 시각과 왼쪽 아래 속도의 왼쪽 끝이 한 줄로 맞습니다.</td></tr>
+        <tr><td>C3 위 여백</td><td>{{value.layout.c3.padY}}px</td><td>위쪽 음영 안에 글자가 들어갑니다.</td></tr>
+        <tr><td>C3 아래 기준선</td><td>{{value.layout.c3.bottom}}px, 속도 묶음은 {{value.layout.c3.speedBottom}}px</td><td>글자 아래쪽이 음영의 진한 곳에 놓입니다.</td></tr>
+        <tr><td>차로 안내 아래 간격</td><td>{{value.lane-guide.c3.bottom}}px</td><td>화면 아래에 붙여 도로를 덜 가립니다.</td></tr>
+        <tr><td>C4 속도 묶음 여백</td><td>왼쪽 {{value.speed-block.c4.x}}px, 아래 {{value.speed-block.c4.bottom}}px</td><td>좁은 화면에서도 숫자가 모서리에 닿지 않습니다.</td></tr>
+        <tr><td>C3 카메라와 도로 그림</td><td>{{value.layout.c3.viewWidth}}px×{{value.layout.c3.viewHeight}}px 를 화면 가득 확대</td><td>검은 띠가 없고 도로 그림과 영상이 같은 비율로 커집니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>자리를 지키는 법</h2>
+  <ul>
+    <li>값이 없어도 자리를 비워 둡니다. 설정속도가 없으면 같은 자리에 <code>--</code> 가 남습니다.</li>
+    <li><code>GPS</code>, <code>NAVI</code>, <code>ROUTE</code>, <code>APN</code> 은 꺼져 있어도 흐리게 보입니다. 켜졌을 때 옆 글자가 밀리지 않습니다.</li>
+    <li>앞차 거리는 앞차를 따라 움직이지만 늘 박스 아래쪽 선에 붙습니다. C3에서 박스가 넓으면 선 한가운데, 좁으면 선 바로 아래입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>자리가 모자랄 때</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상황</th><th>먼저 하는 일</th><th>그래도 모자라면</th></tr></thead>
+      <tbody>
+        <tr><td>회전 안내의 마지막 줄이 김</td><td>글자를 {{value.turn-guide.c3.etaSize}}px 에서 {{value.turn-guide.c3.etaMin}}px 으로 줄임</td><td>도착 시각부터 뺍니다.</td></tr>
+        <tr><td>차로가 많아 표지판과 가까워짐</td><td>신호등을 표지판 위로 올림</td><td>차로 칸을 좁힙니다.</td></tr>
+        <tr><td>세 자리 속도와 차간 막대</td><td>막대를 오른쪽으로 옮김</td><td>옮길 때와 돌아올 때의 기준 속도를 다르게 두어 100 근처에서 왔다 갔다 하지 않습니다.</td></tr>
+        <tr><td>C4 경고 문구가 김</td><td>글자를 줄임</td><td>두 줄로 나눕니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>그리는 순서</h2>
+  <p>아래에서 위로 쌓입니다. 빛은 글자보다 아래에 있어 글자 색을 물들이지 않습니다.</p>
+  <ol class="doc-steps">
+    <li>카메라 영상, 위아래 음영</li>
+    <li>도로 위 그림. 글자와 겹치는 곳은 미리 옅게 덜어냅니다.</li>
+    <li>위아래 조향·크루즈 빛, 옆빛</li>
+    <li>시각, 상태, 속도, 차로, 회전, 표지판, 신호등</li>
+    <li>경고와 자동 방향지시등</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>가운데 도로 위에 고정된 글자를 두지 않습니다. 주행 상태 문구처럼 도로와 관련된 글자만 잠깐 나옵니다.</li>
+    <li>정보가 생겼다고 옆 정보를 밀어내지 않습니다.</li>
+    <li>상자나 구분선으로 구역을 나누지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>설치한 높이와 각도에 따라 핸들이나 와이퍼가 화면의 어느 부분을 가리는지는 확인하지 않았습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../templates/c3.html">C3 화면</a><a href="../templates/c4.html">C4 화면</a><a href="../guidelines/device-differences.html">C3와 C4 차이</a></div>
+</section>

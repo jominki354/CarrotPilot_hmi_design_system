@@ -1,0 +1,127 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>크기와 시야각</h1>
+  <p class="doc-lead">화소 수가 같아도 화면이 작거나 멀면 작게 보입니다. 그래서 글자 크기는 눈에서 본 각도로 비교합니다. 이 페이지의 숫자는 모두 토큰으로 계산한 값이며 기기에서 잰 값이 아닙니다.</p>
+  <div class="doc-tags"><span class="doc-tag">계산값</span><span class="doc-tag">보는 거리 600mm 가정</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>계산하는 법</h2>
+  <ol class="doc-steps">
+    <li>글자 크기에 {{value.metric.capRatio}} 를 곱해 숫자와 대문자의 실제 높이를 구합니다.</li>
+    <li>화소 하나의 크기를 곱해 mm로 바꿉니다. C3는 {{value.metric.c3.mmPerPx}}mm, C4는 {{value.metric.c4.mmPerPx}}mm 입니다.</li>
+    <li>눈에서 화면까지의 거리 {{value.metric.viewDistance}}mm 로 나누어 각도를 구합니다.</li>
+  </ol>
+  <p>식으로 쓰면 <code>arctan(크기 × 0.707 × 화소 mm ÷ 600)</code> 입니다. 단위는 분각이고, 1도가 60분각입니다. 화소 크기로 계산한 화면은 C3 약 136×68mm, C4 약 45×20mm 입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>C3 글자</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>단계</th><th>화소</th><th>높이 mm</th><th>분각</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>현재속도</td><td>{{value.font.c3.hero}}px</td><td>10.3</td><td>59.3</td><td><a href="../components/speed.html">현재속도</a></td></tr>
+        <tr><td>전체 화면 경고</td><td>{{value.alert.c3.fullSize}}px</td><td>6.0</td><td>34.5</td><td><a href="../components/alert.html">경고</a></td></tr>
+        <tr><td>설정속도</td><td>{{value.font.c3.set}}px</td><td>5.7</td><td>32.7</td><td><a href="../components/set-speed.html">설정속도</a></td></tr>
+        <tr><td>제목</td><td>{{value.font.c3.title}}px</td><td>4.8</td><td>27.6</td><td><a href="../components/clock.html">시각·날짜</a>, <a href="../components/turn-guide.html">회전 안내</a></td></tr>
+        <tr><td>본문</td><td>{{value.font.c3.body}}px</td><td>3.4</td><td>19.4</td><td><a href="../components/alert.html">경고</a> 작은 단계, <a href="../components/lead-box.html">앞차 박스</a></td></tr>
+        <tr><td>보조</td><td>{{value.font.c3.sub}}px</td><td>2.7</td><td>15.3</td><td><a href="../components/device-status.html">기기 상태</a>, <a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td>가장 작음</td><td>{{value.font.c3.tag}}px</td><td>2.1</td><td>12.3</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>C4 글자</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>단계</th><th>화소</th><th>높이 mm</th><th>분각</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>현재속도 두 자리</td><td>{{value.font.c4.hero}}px</td><td>6.0</td><td>34.3</td><td><a href="../components/speed.html">현재속도</a></td></tr>
+        <tr><td>현재속도 세 자리</td><td>{{value.font.c4.heroWide}}px</td><td>5.3</td><td>30.2</td><td><a href="../components/speed.html">현재속도</a></td></tr>
+        <tr><td>설정속도, 전체 화면 경고</td><td>{{value.font.c4.set}}px</td><td>3.0</td><td>17.2</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/alert.html">경고</a></td></tr>
+        <tr><td>회전 거리</td><td>{{value.turn-guide.c4.distanceSize}}px</td><td>2.6</td><td>15.1</td><td><a href="../components/turn-guide.html">회전 안내</a></td></tr>
+        <tr><td>경고 문구</td><td>{{value.font.c4.body}}px</td><td>2.5</td><td>14.4</td><td><a href="../components/alert.html">경고</a></td></tr>
+        <tr><td>앞차 거리</td><td>{{value.lead-box.c4.digitMax}}px</td><td>2.3</td><td>13.0</td><td><a href="../components/lead-box.html">앞차 박스</a></td></tr>
+        <tr><td>시각</td><td>{{value.clock.c4.size}}px</td><td>2.2</td><td>12.4</td><td><a href="../components/clock.html">시각·날짜</a></td></tr>
+        <tr><td>경고 둘째 줄</td><td>{{value.font.c4.sub}}px</td><td>1.7</td><td>9.6</td><td><a href="../components/alert.html">경고</a></td></tr>
+        <tr><td>기어, 주행모드</td><td>{{value.drive-mode.c4.size}}px</td><td>1.5</td><td>8.6</td><td><a href="../components/drive-mode.html">기어·주행모드</a></td></tr>
+        <tr><td>속도 이유</td><td>{{value.speed-reason.c4.size}}px</td><td>1.4</td><td>7.9</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td>상태 글자</td><td>{{value.font.c4.tag}}px</td><td>1.1</td><td>6.2</td><td><a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>그림과 선</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부품</th><th>C3 mm</th><th>C3 분각</th><th>C4 mm</th><th>C4 분각</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../components/speed-limit.html">제한속도</a> 지름</td><td>11.1</td><td>63.6</td><td>4.9</td><td>28.1</td></tr>
+        <tr><td><a href="../components/lane-guide.html">차로 안내</a> 칸 높이</td><td>9.3</td><td>53.5</td><td>없음</td><td>없음</td></tr>
+        <tr><td><a href="../components/carrot-mark.html">당근</a></td><td>7.2</td><td>41.2</td><td>3.9</td><td>22.3</td></tr>
+        <tr><td><a href="../components/turn-guide.html">회전 안내</a> 화살표</td><td>5.8</td><td>33.3</td><td>3.7</td><td>21.4</td></tr>
+        <tr><td><a href="../components/driver-monitor.html">DM</a> 지름</td><td>4.3</td><td>24.6</td><td>2.5</td><td>14.6</td></tr>
+        <tr><td><a href="../components/path.html">경로</a> 가장자리 선</td><td>0.8</td><td>4.6</td><td>0.4</td><td>2.4</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a> 위험 선</td><td>0.6</td><td>3.5</td><td>0.3</td><td>1.9</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a> 평소 선</td><td>0.4</td><td>2.3</td><td>0.2</td><td>1.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>바깥 기준과 비교</h2>
+  <p>미국 도로청의 차량 표시 지침은 급한 기호는 20분각 이상, 약 18분각 아래에서 읽기가 떨어지기 시작하고, 16분각보다 작은 것은 피하라고 정리합니다. 글자 이름표는 24분각을 권하고 16분각을 가장 작은 값으로 둡니다. <a href="https://www.fhwa.dot.gov/publications/research/safety/03065/index.cfm" target="_blank" rel="noopener">FHWA-RD-03-065<span class="sr-only"> (새 창)</span></a></p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>비교</th><th>C3</th><th>C4</th></tr></thead>
+      <tbody>
+        <tr><td>20분각 이상</td><td>현재속도, 설정속도, 제목, 전체 화면 경고</td><td>현재속도</td></tr>
+        <tr><td>16~20분각</td><td>본문</td><td>설정속도, 전체 화면 경고</td></tr>
+        <tr><td>16분각 미만</td><td>보조, 가장 작음</td><td>나머지 전부</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>C3의 보조 글자와 가장 작은 글자, C4의 대부분은 이 기준보다 작습니다. 상태를 확인하는 정보라 자리를 아끼는 쪽을 택했습니다. 급한 정보는 이보다 크게 쓰는 것이 맞지만 C4의 경고 문구와 C3의 <code>DM ALERT</code> 는 이 기준에 못 미칩니다.</p>
+  <div class="doc-callout"><strong>필요한 크기.</strong> 600mm에서 20분각이 되려면 C3는 79px, C4는 59px 이상이어야 합니다. 16분각은 C3 63px, C4 47px 입니다. 계산값입니다.</div>
+</section>
+
+<section class="doc-section">
+  <h2>거리가 달라지면</h2>
+  <p>같은 글자도 멀어지면 작아집니다. 아래는 분각 계산값입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>거리</th><th>C3 현재속도</th><th>C3 본문</th><th>C3 가장 작음</th><th>C4 현재속도</th><th>C4 경고 문구</th></tr></thead>
+      <tbody>
+        <tr><td>500mm</td><td>71.2</td><td>23.3</td><td>14.7</td><td>41.2</td><td>17.3</td></tr>
+        <tr><td>600mm</td><td>59.3</td><td>19.4</td><td>12.3</td><td>34.3</td><td>14.4</td></tr>
+        <tr><td>700mm</td><td>50.8</td><td>16.7</td><td>10.5</td><td>29.4</td><td>12.4</td></tr>
+        <tr><td>800mm</td><td>44.5</td><td>14.6</td><td>9.2</td><td>25.7</td><td>10.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>컴퓨터 모니터에서 크게 띄운 화면을 보고 크기가 충분하다고 판단하지 않습니다.</li>
+    <li>C3 화소 수를 C4에 그대로 옮기지 않습니다. 화소 하나의 크기가 다릅니다.</li>
+    <li>이 표를 기기에서 잰 결과로 인용하지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>실제 차에서 눈과 화면 사이의 거리를 재지 않았습니다. 600mm는 가정입니다.</li>
+    <li>화면이 비스듬하면 더 작아 보입니다. 이 계산에는 각도를 넣지 않았습니다.</li>
+    <li>화소 하나의 크기는 토큰에 적힌 값이고 자로 확인하지 않았습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="readability.html">가독성</a><a href="../foundations/typography.html">글자</a><a href="device-differences.html">C3와 C4 차이</a></div>
+</section>

@@ -1,0 +1,81 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>카메라 영상 가리지 않기</h1>
+  <p class="doc-lead">카메라 영상은 배경이 아니라 정보입니다. 위에 그리는 것마다 얼마나 가리는지 정해 두고, 도로 가운데는 되도록 비웁니다.</p>
+  <div class="doc-tags"><span class="doc-tag">어두운 판 없음</span><span class="doc-tag">가운데 비우기</span><span class="doc-tag">박스 안 비우기</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>영상을 덮는 것</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부품</th><th>덮는 방법</th><th>값</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../components/scrim.html">위아래 음영</a></td><td>위아래만 옅은 어둠</td><td>가장 진한 곳 {{value.scrim.common.strength}}. 위 {{value.scrim.common.topReach}}, 아래 {{value.scrim.common.bottomReach}}. 가운데 0.36은 손대지 않음</td><td>글자가 모인 곳만 눌러 줍니다.</td></tr>
+        <tr><td><a href="../components/path.html">경로</a></td><td>색 유리처럼 비치는 면</td><td>가까운 곳 {{value.path.common.fillOnNear}}, 먼 곳 {{value.path.common.fillOnFar}}</td><td>노면의 물체가 비쳐 보입니다.</td></tr>
+        <tr><td><a href="../components/lane-line.html">차선</a></td><td>차선 위에 겹친 선</td><td>{{value.lane-line.common.strength}}</td><td>실제 차선이 있는 자리만 덮습니다.</td></tr>
+        <tr><td><a href="../components/blindspot.html">BSD</a></td><td>차선에서 올라가는 빛</td><td>한 겹 {{value.blindspot.common.veilAlpha}}, 높이 {{value.blindspot.common.rise}}m</td><td>옆차가 비쳐 보입니다.</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a></td><td>테두리만</td><td>안쪽 색은 아래에서 {{value.lead-box.common.tintNear}}</td><td>앞차의 브레이크등이 보여야 합니다.</td></tr>
+        <tr><td><a href="../components/lane-guide.html">차로 안내</a></td><td>어두운 칸</td><td>{{value.lane-guide.common.cellAlpha}}</td><td>유일하게 바탕을 까는 곳입니다. 화면 맨 아래 보닛 쪽에 붙입니다.</td></tr>
+        <tr><td><a href="../components/speed-limit.html">제한속도</a></td><td>불투명한 원판</td><td>반지름 C3 {{value.speed-limit.c3.radius}}px, C4 {{value.speed-limit.c4.radius}}px</td><td>실제 표지판과 같게 합니다. 오른쪽 아래와 위에 둡니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="bsd" data-at="8" data-crop="0 380 2160 700" data-only="blindspot lane-line path road-edge">
+    <figcaption>도로 위 그림을 모두 켠 화면. 차선과 노면, 옆차가 그대로 비칩니다.</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c3" data-scene="base" data-hide="path lane-line road-edge lead-box follow-line lane-mode">
+    <figcaption>도로 위 그림을 끈 화면. 글자 뒤에 판이 없습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>앞차 박스 안을 비우는 이유</h2>
+  <p>앞차가 있으면 박스 안쪽의 경로, 차선, 도로 경계를 {{value.road-layer.common.holeStrength}} 만큼 덜어냅니다. 경로도 앞차보다 {{value.path.common.leadGap}}m 앞에서 끝납니다. 앞차 뒤에 그림이 겹치지 않아 차체와 브레이크등이 그대로 보입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>영상 자체를 바꾸는 것</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>기기</th><th>바꾸는 것</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><td>C3</td><td>어두운 곳을 밝게 폄</td><td>감마 {{value.camera.common.gamma}}</td></tr>
+        <tr><td>C4 주행 중</td><td>색을 줄이고 대비를 올림</td><td>색 {{value.camera.c4.saturation}}, 대비 {{value.camera.c4.contrast}}</td></tr>
+        <tr><td>C4 꺼짐</td><td>조금 어둡게</td><td>밝기 {{value.camera.c4.idleBrightness}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>C4는 화면이 작아 영상의 색이 많으면 위에 그린 색이 묻힙니다. 그래서 원본처럼 주행 중 영상의 색을 줄입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>새 그림을 도로에 더할 때</h2>
+  <ol class="doc-steps">
+    <li>실제 도로에 있는 물건이면 그 자리에 놓습니다. 없는 물건이면 가장자리에 놓습니다.</li>
+    <li>면보다 선을 먼저 고릅니다.</li>
+    <li>면이 필요하면 가까운 곳을 진하게, 먼 곳을 옅게 합니다.</li>
+    <li>앞차, 사람, 신호등이 있을 만한 높이에 불투명한 것을 두지 않습니다.</li>
+    <li>글자가 있으면 외곽선으로 읽히게 하고 판을 깔지 않습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>영상을 흐리게 하거나 화면 전체를 어둡게 하지 않습니다.</li>
+    <li>BSD를 도로를 덮는 벽처럼 그리지 않습니다. 차선 높이의 빛으로 그칩니다.</li>
+    <li>전체 화면 경고에서도 영상을 까맣게 덮지 않습니다.</li>
+    <li>앞차 박스를 채우지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>밤에 옅은 어둠이 어두운 옷을 입은 보행자를 더 안 보이게 하는지 확인하지 않았습니다.</li>
+    <li>가린 넓이를 장면마다 세지 않았습니다. 위의 값은 진하기와 범위의 토큰입니다.</li>
+    <li>카메라가 더럽거나 비가 올 때는 장면이 없어 확인하지 않았습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../foundations/legibility.html">외곽선과 음영</a><a href="../components/camera.html">카메라</a><a href="../components/path.html">경로</a></div>
+</section>

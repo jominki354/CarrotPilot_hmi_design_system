@@ -1,0 +1,88 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>접근성</h1>
+  <p class="doc-lead">색을 보지 못해도 같은 뜻을 알 수 있어야 합니다. 그래서 급한 정보는 색 말고도 굵기, 모양, 자리, 말 가운데 하나 이상을 함께 바꿉니다.</p>
+  <div class="doc-tags"><span class="doc-tag">색 + 굵기</span><span class="doc-tag">색 + 모양</span><span class="doc-tag">색 + 자리</span><span class="doc-tag">색 + 말</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>색 말고 다른 단서</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>뜻</th><th>색</th><th>함께 바뀌는 것</th><th>부품</th></tr></thead>
+      <tbody>
+        <tr><td>앞차 위험</td><td>크림슨</td><td>테두리 굵기 {{value.lead-box.c3.stroke}}px 에서 {{value.lead-box.c3.strokeDanger}}px 로</td><td><a href="../components/lead-box.html">앞차 박스</a></td></tr>
+        <tr><td>제한속도 초과</td><td>빨간 판</td><td>흰 판이 통째로 차고 숫자가 {{value.speed-limit.common.overScale}}배로 커짐</td><td><a href="../components/speed-limit.html">제한속도</a></td></tr>
+        <tr><td>옆차</td><td>앰버, 크림슨</td><td>그쪽 차선 위와 그쪽 화면 끝에 빛이 생김</td><td><a href="../components/blindspot.html">BSD</a>, <a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td>방향지시등</td><td>세이지</td><td>그쪽 화면 끝에서 되풀이</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td>신호등</td><td>빨강, 초록</td><td>위 칸인지 아래 칸인지</td><td><a href="../components/traffic-light.html">신호등</a></td></tr>
+        <tr><td>운전자를 보고 있음, 앞을 안 봄, 핸들</td><td>아이보리, 크림슨, 앰버</td><td>뜬 눈, 감은 눈, 핸들 그림. C3는 글자까지</td><td><a href="../components/driver-monitor.html">DM</a></td></tr>
+        <tr><td>갈 차로</td><td>없음</td><td>하얗게 찬 칸</td><td><a href="../components/lane-guide.html">차로 안내</a></td></tr>
+        <tr><td>조향, 크루즈</td><td>엠버</td><td>위쪽 빛, 아래쪽 빛</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
+        <tr><td>감속하는 이유</td><td>앰버</td><td><code>cam</code>, <code>vturn</code> 글자</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td>연산 장치 상태</td><td>앰버, 크림슨</td><td>찬 점, 빈 고리, 끊어진 고리</td><td><a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
+        <tr><td>전체 화면 경고</td><td>앰버, 크림슨</td><td>네 변의 굵은 테두리와 큰 글자</td><td><a href="../components/alert.html">경고</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="driver-monitor" data-crop="0 900 1100 180">
+    <figure data-patch='{"dm":{"state":"tracking"}}'><figcaption>보고 있음. 뜬 눈</figcaption></figure>
+    <figure data-patch='{"dm":{"state":"warning"}}'><figcaption>앞을 보지 않음. 감은 눈</figcaption></figure>
+    <figure data-patch='{"dm":{"state":"wheel"}}'><figcaption>핸들을 잡아 달라는 상태. 핸들 그림</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="speed-limit" data-crop="1500 640 660 440">
+    <figure data-patch='{"speedKph":58,"speedLimit":{"roadKph":60,"camKph":0,"signType":0}}'><figcaption>60 구간에서 58. 흰 판</figcaption></figure>
+    <figure data-patch='{"speedKph":66,"speedLimit":{"roadKph":60,"camKph":0,"signType":0}}'><figcaption>60 구간에서 66. 판이 차고 숫자가 커집니다.</figcaption></figure>
+  </div>
+  <p>웹 접근성 지침도 색만으로 정보를 전하지 말라고 정합니다. <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2, 1.4.1<span class="sr-only"> (새 창)</span></a> 빨강과 초록을 구분하기 어려운 사람을 위한 색 고르기는 Okabe와 Ito의 글이 자세합니다. <a href="https://jfly.uni-koeln.de/color/" target="_blank" rel="noopener">Color Universal Design<span class="sr-only"> (새 창)</span></a></p>
+</section>
+
+<section class="doc-section">
+  <h2>색만 남는 곳</h2>
+  <p>아래는 색 말고 다른 단서가 약하거나 없습니다. 고칠 때 먼저 볼 곳입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부품</th><th>색으로만 구분되는 것</th><th>지금 기댈 수 있는 것</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../components/blindspot.html">BSD</a></td><td>한쪽 감지(앰버)와 양쪽 감지(크림슨)</td><td>없음. 옆에 차가 있다는 사실은 빛 자체로 압니다.</td></tr>
+        <tr><td><a href="../components/set-speed.html">설정속도</a></td><td>켜짐(엠버)과 개입(아이보리)</td><td>C3는 위아래 빛의 세기</td></tr>
+        <tr><td><a href="../components/path.html">경로</a></td><td>브레이크 중인 가장자리(빨강)</td><td>없음. 앞차 거리와 현재속도로 짐작합니다.</td></tr>
+        <tr><td><a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/device-status.html">기기 상태</a></td><td>기준을 벗어난 값(크림슨)</td><td>숫자 자체</td></tr>
+        <tr><td><a href="../components/carrot-mark.html">당근</a> C4</td><td>조향 켜짐(세이지)과 꺼짐(아이보리)</td><td>없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>색끼리의 밝기 차이는 <a href="contrast.html">대비</a> 에 계산값으로 있습니다. 엠버와 세이지는 밝기가 거의 같아 서로 다른 자리에만 둡니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>깜빡임과 움직임</h2>
+  <p>빠르게 번쩍이는 것이 없습니다. 되풀이되는 빛은 방향지시등 하나이고 1초에 {{value.motion.blinkerHz}}번입니다. 전체 화면 경고에서는 모든 움직임이 멈춥니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>이 문서 사이트에서</h2>
+  <ul>
+    <li>움직이는 예시는 멈출 수 있고, 컴퓨터에서 움직임을 줄이도록 설정하면 멈춘 채 시작합니다.</li>
+    <li>예시마다 무엇을 보아야 하는지 설명을 글로 붙입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>색만 다른 두 상태를 새로 만들지 않습니다.</li>
+    <li>"정상은 초록, 이상은 빨강"처럼 구분하기 가장 어려운 짝에 기대지 않습니다.</li>
+    <li>소리에만 기대지 않습니다. 화면만 보아도 할 일을 알 수 있게 합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>색각이 다른 사람에게 직접 보여 주고 확인하지 않았습니다. 이 페이지는 규칙과 계산입니다.</li>
+    <li>화면을 소리로 읽어 주는 기능은 없습니다. 이 저장소는 그리기만 다룹니다.</li>
+    <li>글자를 키우는 설정이 없습니다. 작은 글자의 크기는 <a href="measurement.html">크기와 시야각</a> 에 있습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="contrast.html">대비</a><a href="human-factors.html">인문·인간공학</a><a href="../foundations/states.html">상태</a></div>
+</section>

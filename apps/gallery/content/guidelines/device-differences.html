@@ -1,0 +1,105 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>C3와 C4 차이</h1>
+  <p class="doc-lead">C4는 C3를 줄인 화면이 아닙니다. 화면 넓이가 훨씬 작아서 같은 비율로 줄이면 아무것도 읽을 수 없습니다. 뜻은 같게 두고 정보를 골라냅니다.</p>
+  <div class="doc-tags"><span class="doc-tag">C3 2160×1080</span><span class="doc-tag">C4 536×240</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>화면</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>항목</th><th>C3</th><th>C4</th></tr></thead>
+      <tbody>
+        <tr><td>화소</td><td>{{value.layout.c3.width}}px × {{value.layout.c3.height}}px</td><td>{{value.layout.c4.width}}px × {{value.layout.c4.height}}px</td></tr>
+        <tr><td>계산한 크기</td><td>약 136 × 68mm</td><td>약 45 × 20mm</td></tr>
+        <tr><td>화소 하나</td><td>{{value.metric.c3.mmPerPx}}mm</td><td>{{value.metric.c4.mmPerPx}}mm</td></tr>
+        <tr><td>쓸 수 있는 폭</td><td>전체</td><td>{{value.layout.c4.contentWidth}}px. 나머지 {{value.layout.c4.railWidth}}px 은 원본 열</td></tr>
+        <tr><td>영상 처리</td><td>어두운 곳을 밝게 폄</td><td>주행 중 색을 줄임</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="turn" data-at="3">
+    <figcaption>C3에서 회전 안내가 있는 화면</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c4" data-scene="turn" data-at="3">
+    <figcaption>같은 순간의 C4. 회전 안내는 화살표와 거리만 남습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>같은 것</h2>
+  <ul>
+    <li>색의 뜻과 색 값</li>
+    <li>주의와 위험으로 바뀌는 기준 숫자</li>
+    <li>화면 표기. <code>GPS</code>, <code>vturn</code>, <code>AUTOHOLD</code> 는 어느 기기에서나 같습니다.</li>
+    <li>나타나고 사라지는 시간</li>
+    <li>경고 문구와 등급</li>
+    <li>왼쪽 아래의 순서. 설정속도와 이유가 위, 현재속도가 가운데, 기어와 모드가 아래</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>다르게 그리는 것</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부품</th><th>C3</th><th>C4</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../components/speed.html">현재속도</a></td><td>{{value.speed.c3.size}}px 고정</td><td>두 자리 {{value.speed.c4.size}}px, 세 자리 {{value.speed.c4.sizeWide}}px</td><td>세 자리 숫자가 가운데 도로를 덮지 않게 합니다.</td></tr>
+        <tr><td><a href="../components/gap-bar.html">차간 막대</a></td><td>속도 오른쪽 세로 네 칸</td><td>아랫줄의 가로 네 칸</td><td>속도 옆에 세울 자리가 없습니다.</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a> 거리</td><td>박스가 넓으면 아래쪽 선 가운데, 좁으면 선 아래</td><td>늘 박스 아래</td><td>박스가 작아 선 안에 숫자가 들어가지 않습니다.</td></tr>
+        <tr><td><a href="../components/driver-monitor.html">DM</a></td><td>그림과 글자</td><td>그림만</td><td>폭이 모자랍니다.</td></tr>
+        <tr><td><a href="../components/speed-limit.html">제한속도</a></td><td>오른쪽 아래, 단속이면 위에 <code>CAM</code></td><td>오른쪽 위, <code>CAM</code> 글자 없음</td><td>아래는 회전 안내가 씁니다.</td></tr>
+        <tr><td><a href="../components/turn-guide.html">회전 안내</a></td><td>화살표, 거리, 도로 이름, 도착 정보</td><td>화살표와 거리</td><td>지금 돌아야 하는지만 답합니다.</td></tr>
+        <tr><td><a href="../components/traffic-light.html">신호등</a></td><td>세로 세 칸 신호등</td><td><a href="../components/side-column.html">C4 오른쪽 열</a> 의 원본 신호등</td><td>원본 열을 그대로 둡니다.</td></tr>
+        <tr><td><a href="../components/carrot-mark.html">당근</a></td><td>오른쪽 위 고정 그림</td><td>왼쪽 위, 핸들 각도만큼 돌아감</td><td>원본 C4의 핸들 표시를 잇습니다.</td></tr>
+        <tr><td><a href="../components/tire-trajectory.html">타이어 궤적</a></td><td>바퀴 무늬, 쏠림 글자와 눈금</td><td>자국만</td><td>작은 화면에서 무늬가 뭉개집니다.</td></tr>
+        <tr><td><a href="../components/phase-label.html">주행 상태 문구</a></td><td>모든 단계 문구</td><td><code>AUTOHOLD</code>, <code>SOFTHOLD</code> 만</td><td>멈춰 있을 때만 가운데를 씁니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>C4에 없는 것</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부품</th><th>대신 볼 수 있는 것</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../components/state-glow.html">조향·크루즈 빛</a></td><td>당근, 설정속도, 경로의 색</td></tr>
+        <tr><td><a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/lane-mode.html">lanemode·laneless</a></td><td>경로의 모양. lanemode면 차선까지 채워집니다.</td></tr>
+        <tr><td><a href="../components/follow-line.html">TF</a>, <a href="../components/second-lead.html">앞앞차</a></td><td><a href="../components/lead-box.html">앞차 박스</a> 하나</td></tr>
+        <tr><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a> 네 칸</td><td>내비 이름이 시각 옆에 나옵니다.</td></tr>
+        <tr><td><a href="../components/device-status.html">기기 상태</a></td><td>원본처럼 디버그 표시를 켠 경우에만 <code>CPU</code> 와 <code>SR</code></td></tr>
+        <tr><td><a href="../components/tire-pressure.html">타이어 공기압</a></td><td>OBD가 연결되면 <a href="../components/side-column.html">C4 오른쪽 열</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>새 부품을 두 기기에 넣을 때</h2>
+  <ol class="doc-steps">
+    <li>C3를 먼저 그리고 C4로 줄이지 않습니다. C4에서 답해야 할 질문이 무엇인지 따로 정합니다.</li>
+    <li>기기별 값은 토큰의 <code>c3</code> 와 <code>c4</code> 에 따로 둡니다.</li>
+    <li>C4에 자리가 없으면 작게 넣지 않고 뺍니다. 뺀 사실을 위 표에 적습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>C4 오른쪽 열을 바꾸거나 그 위에 그리지 않습니다.</li>
+    <li>C4에서만 쓰는 새 색이나 새 말을 만들지 않습니다.</li>
+    <li>두 기기의 기준 숫자를 다르게 두지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>C4의 작은 글자를 실제 거리에서 읽을 수 있는지 확인하지 않았습니다. 계산값은 <a href="measurement.html">크기와 시야각</a> 에 있습니다.</li>
+    <li>두 기기의 실제 색과 밝기 차이를 재지 않았습니다. 지금은 같은 색 값을 씁니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../templates/c3.html">C3 화면</a><a href="../templates/c4.html">C4 화면</a><a href="../components/side-column.html">C4 오른쪽 열</a><a href="../foundations/layout.html">배치</a></div>
+</section>

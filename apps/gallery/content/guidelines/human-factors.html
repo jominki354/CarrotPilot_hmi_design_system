@@ -1,0 +1,96 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>인문·인간공학</h1>
+  <p class="doc-lead">사람은 색과 모양에 이미 뜻을 붙여 두었습니다. 신호등, 표지판, 계기판에서 배운 것입니다. 화면이 그 뜻을 따르면 새로 배울 것이 줄고, 거스르면 급할 때 헷갈립니다.</p>
+  <div class="doc-tags"><span class="doc-tag">색의 뜻</span><span class="doc-tag">실제 표지</span><span class="doc-tag">읽는 순서</span><span class="doc-tag">운전의 주인</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>이미 배운 뜻을 따른다</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이미 아는 것</th><th>화면이 따르는 방법</th><th>부품</th></tr></thead>
+      <tbody>
+        <tr><td>빨강은 멈춤과 위험, 노랑은 조심</td><td>크림슨과 앰버를 그 뜻으로만 씁니다.</td><td><a href="../components/alert.html">경고</a>, <a href="../components/lead-box.html">앞차 박스</a></td></tr>
+        <tr><td>계기판의 방향지시등은 초록</td><td>방향지시등 옆빛을 세이지로 합니다.</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td>제한속도는 흰 판에 빨간 테두리</td><td>같은 모양을 씁니다. 숫자만 써도 되지만 표지판 모양이 더 빨리 구분됩니다.</td><td><a href="../components/speed-limit.html">제한속도</a></td></tr>
+        <tr><td>신호등은 세로 세 칸, 위가 빨강</td><td>렌즈의 순서를 지킵니다. 색을 못 봐도 위치로 압니다.</td><td><a href="../components/traffic-light.html">신호등</a></td></tr>
+        <tr><td>노란 차선은 마주 오는 길과의 경계</td><td>실제 도로가 노라면 화면도 노랗게 그립니다.</td><td><a href="../components/lane-line.html">차선</a></td></tr>
+        <tr><td>공사장의 콘은 멈추거나 비켜 갈 자리</td><td>멈출 자리에 콘을 놓습니다.</td><td><a href="../components/stop-cone.html">정지 콘</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>차량 표시등의 기호와 색은 국제 표준으로도 정해져 있습니다. <a href="https://www.iso.org/standard/68409.html" target="_blank" rel="noopener">ISO 2575:2021<span class="sr-only"> (새 창)</span></a> 이 화면이 그 표준을 만족한다고 확인받은 것은 아닙니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>색의 뜻은 자리와 함께 정해진다</h2>
+  <p>색의 영향은 놓인 상황에 따라 달라진다는 연구가 있습니다. <a href="https://doi.org/10.1146/annurev-psych-010213-115035" target="_blank" rel="noopener">Elliot &amp; Maier, 2014<span class="sr-only"> (새 창)</span></a> 같은 빨강도 차에서는 위험이지만 가게에서는 할인입니다. 그래서 빨강을 두 곳에서 서로 다르게 씁니다.</p>
+  <ul>
+    <li>제한속도 표지판의 테두리는 어두운 빨강 {{swatch.color.sign.ring}} 입니다. 늘 보이는 물건이라 경고처럼 튀지 않게 합니다.</li>
+    <li>경고의 빨강은 {{swatch.color.status.danger}} 입니다. 평소에는 빨간 신호등, 녹화 점, 브레이크 때의 경로 가장자리에만 나옵니다.</li>
+  </ul>
+  <p>엠버는 문화에서 온 뜻이 없습니다. 당근의 색이라서 "당근이 하고 있다"로 정했습니다. 앰버와 가까운 색이라 <a href="accessibility.html">접근성</a> 에서 모양과 자리로 한 번 더 나눕니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>운전의 주인은 운전자</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>기준</th><th>화면에서 하는 일</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>누가 운전하는지 숨기지 않는다</td><td>당근이면 엠버, 운전자가 잡으면 아이보리</td><td>기계가 하는 줄 알고 손을 놓는 일을 줄입니다.</td></tr>
+        <tr><td>개입은 잘못이 아니다</td><td>개입할 때 빨강을 쓰거나 화면이 따로 문구를 만들지 않습니다.</td><td>운전자가 잡는 것은 언제나 옳습니다.</td></tr>
+        <tr><td>조향과 크루즈를 나눠 말한다</td><td>위 빛은 조향, 아래 빛은 크루즈</td><td>"켜짐" 하나로 말하면 한쪽만 켜진 것을 모릅니다.</td></tr>
+        <tr><td>본 것과 짐작한 것을 구분한다</td><td>레이더로 잡은 앞차와 카메라로만 잡은 앞차의 박스 진하기가 다릅니다.</td><td>기계의 확신을 실제보다 크게 보이지 않게 합니다.</td></tr>
+        <tr><td>요청은 짧게, 이유는 아래에</td><td>경고 첫 줄은 할 일, 둘째 줄은 설명</td><td>첫 줄만 읽어도 움직일 수 있습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="onoff" data-at="9" data-play>
+    <figcaption>9초에 운전자가 핸들을 잡습니다. 색이 아이보리로 바뀔 뿐 경고는 나오지 않습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>읽는 순서</h2>
+  <ul>
+    <li>글은 왼쪽에서 오른쪽, 위에서 아래로 읽습니다. 한국어, 영어, 중국어가 같아서 화면을 언어별로 뒤집지 않습니다.</li>
+    <li>큰 것부터 읽습니다. 왼쪽 아래에서는 현재속도, 설정속도, 이유, 기어의 순서로 크기가 줄어듭니다.</li>
+    <li>길은 아래에서 위로 멀어집니다. 도로 위 그림은 가까운 쪽을 진하게, 먼 쪽을 옅게 그립니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>보는 시간과 주변 시야</h2>
+  <p>미국 교통부의 차량 화면 지침은 운전자가 화면을 조작할 때 도로에서 눈을 떼는 시간을 한 번에 2초, 모두 12초까지로 제안합니다. <a href="https://www.federalregister.gov/articles/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices" target="_blank" rel="noopener">NHTSA, 2013<span class="sr-only"> (새 창)</span></a> 조작하는 장치를 위한 권고라서 보기만 하는 이 화면에 그대로 맞지는 않지만, "한 번 보고 답을 얻는다"는 기준으로 삼았습니다.</p>
+  <p>눈의 가장자리는 글자를 읽지 못하지만 밝기와 색의 변화는 느낍니다. 켜짐과 옆차는 그래서 글자가 아니라 가장자리의 빛입니다. 평소에는 주변에 있다가 필요할 때만 가운데로 오는 기술이라는 생각은 Weiser와 Brown의 글에서 왔습니다. <a href="https://www.kostakos.org/courses/ubicomp10S/papers/visions/weiser-96.pdf" target="_blank" rel="noopener">The Coming Age of Calm Technology<span class="sr-only"> (새 창)</span></a></p>
+</section>
+
+<section class="doc-section">
+  <h2>말투</h2>
+  <ul>
+    <li>화면은 사람인 척하지 않습니다. 인사, 감탄, 농담을 쓰지 않습니다.</li>
+    <li>겁주는 말을 보태지 않습니다. 경고 문구는 차량이 보낸 그대로입니다.</li>
+    <li>당근 그림은 표정이 없습니다. 꺼지면 옅어질 뿐입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>실제 표지판과 다른 색이나 모양의 표지판을 만들지 않습니다.</li>
+    <li>빨강을 상표 색이나 꾸밈으로 쓰지 않습니다.</li>
+    <li>당근이 확실하지 않은 것을 확실한 것처럼 그리지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>엠버를 "당근이 운전 중"으로 바로 알아보는지 처음 보는 사람에게 물어보지 않았습니다.</li>
+    <li>나라마다 다른 표지판 모양은 다루지 않습니다. 지금 제한속도 표지판은 한 가지 모양입니다.</li>
+    <li>위에서 말한 연구와 지침은 이 화면을 시험한 것이 아닙니다. 색 값과 시간은 우리가 정했습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="attention.html">시선과 주의</a><a href="../foundations/color.html">색</a><a href="language.html">언어</a></div>
+</section>

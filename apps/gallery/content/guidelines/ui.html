@@ -1,0 +1,87 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>UI</h1>
+  <p class="doc-lead">부품을 어떤 모양으로 그릴지 정하는 규칙입니다. 이 화면에는 카드도 단추도 없습니다. 글자, 선, 면, 빛 네 가지로만 만듭니다.</p>
+  <div class="doc-tags"><span class="doc-tag">글자</span><span class="doc-tag">선</span><span class="doc-tag">면</span><span class="doc-tag">빛</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>재료 네 가지</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>재료</th><th>맡은 일</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>글자</td><td>값과 이름</td><td><a href="../components/speed.html">현재속도</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/device-status.html">기기 상태</a></td></tr>
+        <tr><td>선</td><td>도로 위 물체의 자리와 테두리</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/road-edge.html">도로 경계</a></td></tr>
+        <tr><td>면</td><td>실제로 면인 것만. 표지판, 신호등 몸통, 차로 칸, 달릴 길</td><td><a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/path.html">경로</a></td></tr>
+        <tr><td>빛</td><td>켜짐과 방향</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a>, <a href="../components/side-light.html">옆빛</a>, <a href="../components/blindspot.html">BSD</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>모양을 고르는 기준</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>전하려는 것</th><th>고르는 모양</th><th>실제 예</th></tr></thead>
+      <tbody>
+        <tr><td>정확한 값</td><td>숫자</td><td>속도, 앞차 거리, 공기압</td></tr>
+        <tr><td>몇 단계 중 어디</td><td>칸</td><td><a href="../components/gap-bar.html">차간 막대</a> 네 칸</td></tr>
+        <tr><td>도로 위의 자리</td><td>도로에 붙은 선이나 면</td><td><a href="../components/follow-line.html">TF</a>, <a href="../components/stop-cone.html">정지 콘</a></td></tr>
+        <tr><td>어느 쪽</td><td>그쪽 화면 끝의 빛</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td>실제로 있는 물건</td><td>그 물건의 모양</td><td><a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a></td></tr>
+        <tr><td>일이 진행되는 정도</td><td>점의 모양: 찬 점, 빈 고리, 끊어진 고리</td><td><a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="turn" data-crop="560 640 1600 440" data-play>
+    <figcaption>화살표, 표지판, 거리가 각각 다른 모양을 씁니다. 글자를 읽기 전에 종류가 구분됩니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>선 굵기</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>선</th><th>C3</th><th>C4</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>앞차 박스</td><td>{{value.lead-box.c3.stroke}}px</td><td>{{value.lead-box.c4.stroke}}px</td><td>차체를 가리지 않는 굵기</td></tr>
+        <tr><td>앞차 박스 위험</td><td>{{value.lead-box.c3.strokeDanger}}px</td><td>{{value.lead-box.c4.strokeDanger}}px</td><td>색을 못 봐도 굵기로 압니다.</td></tr>
+        <tr><td>앞앞차 박스</td><td>{{value.second-lead.c3.stroke}}px</td><td>없음</td><td>앞차보다 늘 가늘게</td></tr>
+        <tr><td>경로 가장자리</td><td>{{value.path.c3.rail}}px</td><td>{{value.path.c4.rail}}px</td><td>도로 위에서 가장 굵은 선</td></tr>
+        <tr><td>BSD 바닥 선</td><td>{{value.blindspot.c3.line}}px</td><td>{{value.blindspot.c4.line}}px</td><td>옆 차선보다 눈에 띄게</td></tr>
+        <tr><td>전체 화면 경고 테두리</td><td>{{value.alert.c3.frame}}px</td><td>{{value.alert.c4.frame}}px</td><td>화면에서 가장 굵은 선은 경고입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>차선은 화소가 아니라 미터로 정합니다. 내 차로의 차선은 한쪽 반폭이 {{value.lane-line.common.halfEgo}}m, 옆 차로는 {{value.lane-line.common.halfSide}}m 입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>묶음과 정렬</h2>
+  <ul>
+    <li>묶을 것은 가까이, 나눌 것은 멀리 둡니다. 선이나 상자로 나누지 않습니다.</li>
+    <li>왼쪽 묶음은 왼쪽 맞춤, 오른쪽 묶음은 오른쪽 맞춤, 가운데 묶음은 가운데 맞춤입니다. 값이 길어져도 화면 안쪽으로만 늘어납니다.</li>
+    <li>이름표와 값은 한 줄에 두고 이름표를 한 단계 작게 씁니다. <a href="../components/device-status.html">기기 상태</a> 의 이름표는 {{value.device-status.c3.nameSize}}px, 값은 {{value.device-status.c3.size}}px 입니다.</li>
+    <li>둥근 모서리는 도로 위 박스와 차로 칸에만 씁니다. 반지름은 앞차 박스 {{value.lead-box.c3.radius}}px, 차로 칸 {{value.lane-guide.c3.radius}}px 입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>그림자로 떠 있는 판, 유리 효과, 배경 흐림을 쓰지 않습니다.</li>
+    <li>글자 옆에 뜻이 같은 아이콘을 하나 더 붙이지 않습니다.</li>
+    <li>앞차 박스의 한 변이라도 생략하지 않습니다. 네 변이 모두 있어야 물체 하나로 보입니다.</li>
+    <li>같은 뜻에 다른 모양을 쓰지 않습니다. 앞앞차도 앞차와 같은 박스이고 크기와 진하기만 다릅니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>C4에서 가장 가는 선이 실제 화면에서 고르게 보이는지 확인하지 않았습니다. 굵기를 mm로 바꾼 값은 <a href="measurement.html">크기와 시야각</a> 에 있습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="consistency.html">일관성</a><a href="../foundations/layout.html">배치</a><a href="camera-visibility.html">카메라 영상 가리지 않기</a></div>
+</section>
