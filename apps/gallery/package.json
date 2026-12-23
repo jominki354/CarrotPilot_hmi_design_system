@@ -1,0 +1,12 @@
+{
+  "name": "@carrot-hmi/gallery",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CarrotPilot HMI design system documentation",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "docs:build": "node build-docs.mjs",
+    "docs:draft": "node build-docs.mjs --draft"
+  }
+}

@@ -1,0 +1,121 @@
+/* 문서 안의 실제 화면 예시. 어두운 기기 화면이라 문서 밝기와 상관없이 바탕은 --hmi-color-canvas 이다. */
+.hmi-demo {
+  margin: 20px 0 28px;
+}
+.hmi-demo[data-device='c4'] {
+  max-width: 720px;
+}
+
+.hmi-demo__stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--hmi-color-canvas);
+  border: 1px solid var(--doc-border-subtle);
+  border-radius: var(--doc-radius-2xl);
+}
+.hmi-demo__stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hmi-demo__wait,
+.hmi-demo__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 12px;
+  color: var(--hmi-color-text-secondary);
+  font-size: var(--doc-text-size-xs);
+  text-align: center;
+}
+.hmi-demo__error small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--doc-text-size-2xs);
+  overflow-wrap: anywhere;
+}
+
+/* 그리기 전에도 아래 글이 밀리지 않게 단추 한 줄 높이를 잡아 둔다 */
+.hmi-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-top: 10px;
+}
+.hmi-demo__button {
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--doc-bg-surface);
+  color: var(--doc-fg-default);
+  border: 1px solid var(--doc-border-default);
+  border-radius: var(--doc-radius-xl);
+  font-size: var(--doc-text-size-xs);
+  line-height: var(--doc-text-leading-snug);
+  cursor: pointer;
+}
+.hmi-demo__button:hover {
+  background: var(--doc-bg-hover);
+}
+.hmi-demo__button[aria-pressed='true'] {
+  background: var(--doc-accent-soft-bg);
+  color: var(--doc-accent-soft-fg);
+  border-color: var(--doc-accent-bg-default);
+}
+.hmi-demo__play {
+  min-width: 64px;
+}
+/* 단계 단추는 재생 단추와 한 줄로 이어지고, 넘치면 하나씩 다음 줄로 간다 */
+.hmi-demo__group {
+  display: contents;
+}
+.hmi-demo__view {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.hmi-demo figcaption,
+.hmi-states figcaption {
+  margin-top: 10px;
+  max-width: 74ch;
+  color: var(--doc-fg-muted);
+  font-size: var(--doc-text-size-xs);
+  line-height: var(--doc-text-leading-normal);
+}
+
+.hmi-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 20px 16px;
+  margin: 20px 0 28px;
+}
+.hmi-states figure {
+  min-width: 0;
+  margin: 0;
+}
+.hmi-states .hmi-demo__stage {
+  border-radius: var(--doc-radius-xl);
+}
+.hmi-states figcaption {
+  margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .hmi-demo__view {
+    margin-inline-start: 0;
+  }
+  .hmi-states {
+    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+    gap: 16px 10px;
+  }
+}
+@media (forced-colors: active) {
+  .hmi-demo__button[aria-pressed='true'] {
+    border: 2px solid Highlight;
+  }
+}

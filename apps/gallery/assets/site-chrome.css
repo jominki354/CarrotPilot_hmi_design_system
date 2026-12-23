@@ -1,0 +1,269 @@
+/*
+ * 문서 틀(위 줄, 옆 메뉴, 본문)만 쓰는 무채색 값과 공통 규칙.
+ * 기기 화면의 색과 크기는 여기에 두지 않는다. 그 값은 packages/tokens 의 --hmi-* 를 쓴다.
+ */
+:root {
+  color-scheme: dark;
+  --doc-bg-canvas: oklch(0.13 0 0);
+  --doc-bg-surface: oklch(0.17 0 0);
+  --doc-bg-inset: oklch(0.09 0 0);
+  --doc-bg-hover: oklch(0.275 0 0);
+  --doc-bg-scrim: rgb(0 0 0 / 0.66);
+  --doc-fg-default: oklch(0.972 0 0);
+  --doc-fg-muted: oklch(0.84 0 0);
+  --doc-fg-subtle: oklch(0.68 0 0);
+  --doc-fg-on-accent: oklch(0.17 0.02 55);
+  --doc-border-subtle: oklch(0.275 0 0);
+  --doc-border-default: oklch(0.375 0 0);
+  --doc-border-strong: oklch(0.55 0 0);
+  --doc-accent-bg-default: oklch(0.72 0.15 52);
+  --doc-accent-fg-default: oklch(0.81 0.11 55);
+  --doc-accent-soft-bg: oklch(0.225 0.035 52);
+  --doc-accent-soft-fg: oklch(0.81 0.11 55);
+  --doc-focus-ring: oklch(0.72 0.15 52);
+  --doc-status-success-fg: oklch(0.81 0.1 165);
+  --doc-status-danger-fg: oklch(0.78 0.1 25);
+  --doc-shadow-raised: 0 0 1px rgb(0 0 0 / 0.48), 0 1px 5px rgb(0 0 0 / 0.24), 0 2px 8px rgb(0 0 0 / 0.3);
+  --doc-shadow-floating: 0 0 2px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.28), 0 5px 12px rgb(0 0 0 / 0.38);
+  --doc-shadow-overlay: 0 0 6px rgb(0 0 0 / 0.7), 0 6px 8px rgb(0 0 0 / 0.32), 0 12px 16px rgb(0 0 0 / 0.42);
+
+  --doc-text-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', sans-serif;
+  --doc-text-family-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  --doc-text-size-2xs: 13px;
+  --doc-text-size-xs: 14px;
+  --doc-text-size-sm: 15px;
+  --doc-text-size-md: 16px;
+  --doc-text-size-lg: 18px;
+  --doc-text-size-xl: 24px;
+  --doc-text-size-2xl: 30px;
+  --doc-text-size-3xl: 44px;
+  --doc-text-weight-regular: 400;
+  --doc-text-weight-medium: 500;
+  --doc-text-weight-semibold: 600;
+  --doc-text-leading-tight: 1.15;
+  --doc-text-leading-snug: 1.3;
+  --doc-text-leading-normal: 1.5;
+  --doc-text-leading-relaxed: 1.65;
+  --doc-text-tracking-tight: -0.02em;
+  --doc-text-tracking-tighter: -0.03em;
+
+  --doc-radius-md: 4px;
+  --doc-radius-lg: 6px;
+  --doc-radius-xl: 8px;
+  --doc-radius-2xl: 12px;
+  --doc-ease: 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --doc-bg-canvas: oklch(0.972 0 0);
+  --doc-bg-surface: oklch(0.995 0 0);
+  --doc-bg-inset: oklch(0.945 0 0);
+  --doc-bg-hover: oklch(0.9 0 0);
+  --doc-bg-scrim: rgb(20 20 20 / 0.44);
+  --doc-fg-default: oklch(0.13 0 0);
+  --doc-fg-muted: oklch(0.43 0 0);
+  --doc-fg-subtle: oklch(0.47 0 0);
+  --doc-fg-on-accent: oklch(0.99 0 0);
+  --doc-border-subtle: oklch(0.9 0 0);
+  --doc-border-default: oklch(0.77 0 0);
+  --doc-accent-bg-default: oklch(0.51 0.135 45);
+  --doc-accent-fg-default: oklch(0.44 0.115 45);
+  --doc-accent-soft-bg: oklch(0.925 0.02 55);
+  --doc-accent-soft-fg: oklch(0.44 0.115 45);
+  --doc-focus-ring: oklch(0.51 0.135 45);
+  --doc-status-success-fg: oklch(0.46 0.087 166);
+  --doc-status-danger-fg: oklch(0.47 0.152 28);
+  --doc-shadow-raised: 0 0 1px rgb(20 20 20 / 0.1), 0 1px 5px rgb(20 20 20 / 0.05), 0 2px 8px rgb(20 20 20 / 0.06);
+  --doc-shadow-floating: 0 0 2px rgb(20 20 20 / 0.14), 0 2px 6px rgb(20 20 20 / 0.06), 0 5px 12px rgb(20 20 20 / 0.09);
+  --doc-shadow-overlay: 0 0 6px rgb(20 20 20 / 0.18), 0 6px 8px rgb(20 20 20 / 0.06), 0 12px 16px rgb(20 20 20 / 0.1);
+}
+
+/* ---------- 줄바꿈과 글자 ---------- */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+code,
+pre,
+kbd {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+}
+::selection {
+  background: var(--doc-accent-bg-default);
+  color: var(--doc-fg-on-accent);
+}
+button,
+a,
+input,
+select,
+summary {
+  touch-action: manipulation;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  inset-inline-start: 8px;
+  top: 8px;
+  z-index: 80;
+  transform: translateY(calc(-100% - 16px));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--doc-bg-surface);
+  color: var(--doc-fg-default);
+  border: 1px solid var(--doc-border-strong);
+  border-radius: var(--doc-radius-xl);
+  box-shadow: var(--doc-shadow-floating);
+  font-size: var(--doc-text-size-sm);
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: none;
+}
+main[tabindex='-1']:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- 위 줄 ---------- */
+.docs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding-inline: max(clamp(16px, 2.2vw, 24px), env(safe-area-inset-left))
+    max(clamp(16px, 2.2vw, 24px), env(safe-area-inset-right));
+  background: var(--doc-bg-surface);
+  border-bottom: 1px solid var(--doc-border-subtle);
+}
+.docs-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.docs-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.docs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 36px;
+  color: var(--doc-fg-default);
+  font-size: var(--doc-text-size-sm);
+  font-weight: var(--doc-text-weight-semibold);
+  text-decoration: none;
+}
+.docs-brand:hover {
+  color: var(--doc-fg-default);
+}
+.docs-brand__mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.docs-brand__sep {
+  color: var(--doc-fg-subtle);
+  font-weight: var(--doc-text-weight-regular);
+}
+.docs-brand__crumb {
+  color: var(--doc-fg-muted);
+  font-weight: var(--doc-text-weight-regular);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.docs-version {
+  color: var(--doc-fg-muted);
+  font-family: var(--doc-text-family-mono);
+  font-size: var(--doc-text-size-2xs);
+  white-space: nowrap;
+}
+.docs-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding-inline: 12px;
+  background: var(--doc-bg-surface);
+  color: var(--doc-fg-default);
+  border: 1px solid var(--doc-border-subtle);
+  border-radius: var(--doc-radius-xl);
+  box-shadow: var(--doc-shadow-raised);
+  font-size: var(--doc-text-size-xs);
+  font-weight: var(--doc-text-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--doc-ease),
+    box-shadow var(--doc-ease);
+}
+.docs-theme-btn:hover {
+  background: var(--doc-bg-hover);
+  box-shadow: var(--doc-shadow-floating);
+}
+
+@media (max-width: 960px) {
+  .docs-brand__sep,
+  .docs-brand__crumb,
+  .docs-version {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .docs-topbar {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    padding-block: 8px;
+    gap: 8px;
+  }
+}
+
+/* ---------- 윈도우 고대비 ---------- */
+@media (forced-colors: active) {
+  .docs-topbar {
+    border-color: CanvasText;
+  }
+  .docs-theme-btn {
+    border-color: ButtonText;
+  }
+}
