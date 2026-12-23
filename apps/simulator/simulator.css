@@ -1,0 +1,437 @@
+/* 도구 틀은 문서와 같은 --doc-* 를 쓰고, 기기 화면 바탕만 --hmi-* 를 쓴다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--doc-bg-canvas);
+  color: var(--doc-fg-default);
+  font-family: var(--doc-text-family);
+  font-size: var(--doc-text-size-sm);
+  line-height: var(--doc-text-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--doc-border-default) transparent;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--doc-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--doc-radius-md);
+}
+.sim-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--doc-accent-fg-default);
+  font-size: var(--doc-text-size-xs);
+  text-underline-offset: 3px;
+}
+
+/* ---------- 배치 ---------- */
+.sim {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr) 280px;
+  align-items: start;
+}
+.sim-panel {
+  position: sticky;
+  top: 56px;
+  height: calc(100dvh - 56px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: var(--doc-bg-surface);
+}
+.sim-sources {
+  border-inline-end: 1px solid var(--doc-border-subtle);
+}
+.sim-parts {
+  border-inline-start: 1px solid var(--doc-border-subtle);
+}
+.sim-viewer {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: 16px clamp(16px, 2vw, 28px) 32px;
+}
+.sim-viewer:focus {
+  outline: none;
+}
+
+/* ---------- 접는 목록 ---------- */
+.sim-fold > summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--doc-bg-surface);
+  border-bottom: 1px solid var(--doc-border-subtle);
+  cursor: pointer;
+}
+.sim-fold > summary:focus-visible {
+  outline-offset: -2px;
+}
+.sim-fold h2 {
+  font-size: var(--doc-text-size-md);
+  font-weight: var(--doc-text-weight-semibold);
+  white-space: nowrap;
+}
+.sim-fold__now {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--doc-fg-muted);
+  font-size: var(--doc-text-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sim-panel__body {
+  padding: 14px 12px 32px;
+}
+.sim-group {
+  margin-top: 20px;
+}
+.sim-group h3 {
+  padding: 0 4px 6px;
+  color: var(--doc-fg-subtle);
+  font-size: var(--doc-text-size-2xs);
+  font-weight: var(--doc-text-weight-semibold);
+}
+.sim-list {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+.sim-note {
+  color: var(--doc-fg-subtle);
+  font-size: var(--doc-text-size-2xs);
+}
+.sim-panel__body > .sim-note {
+  padding-inline: 4px;
+}
+
+.sim-source {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--doc-radius-xl);
+  text-align: start;
+}
+.sim-source:hover {
+  background: var(--doc-bg-hover);
+}
+.sim-source[aria-pressed='true'] {
+  background: var(--doc-accent-soft-bg);
+  border-color: var(--doc-accent-bg-default);
+}
+.sim-source__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: var(--doc-fg-muted);
+  font-size: var(--doc-text-size-2xs);
+  line-height: var(--doc-text-leading-snug);
+}
+.sim-source__text strong {
+  color: var(--doc-fg-default);
+  font-size: var(--doc-text-size-xs);
+  font-weight: var(--doc-text-weight-medium);
+}
+.sim-source__poster {
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--doc-radius-md);
+}
+
+.sim-part {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 4px;
+}
+.sim-part__label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  min-width: 0;
+  font-size: var(--doc-text-size-xs);
+  cursor: pointer;
+}
+.sim-part__label input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--doc-accent-bg-default);
+}
+.sim-part__label small {
+  color: var(--doc-fg-subtle);
+  font-size: 12px;
+}
+.sim-part.is-dimmed .sim-part__label {
+  color: var(--doc-fg-subtle);
+}
+
+/* ---------- 단추 ---------- */
+.sim-button,
+.sim-chip,
+.sim-solo,
+.sim-seg button {
+  background: var(--doc-bg-surface);
+  border: 1px solid var(--doc-border-default);
+  border-radius: var(--doc-radius-xl);
+  font-size: var(--doc-text-size-xs);
+  line-height: var(--doc-text-leading-snug);
+}
+.sim-button,
+.sim-chip {
+  min-height: 36px;
+  padding: 4px 12px;
+}
+.sim-solo {
+  flex: none;
+  min-height: 28px;
+  padding: 2px 8px;
+  color: var(--doc-fg-muted);
+  border-color: var(--doc-border-subtle);
+  font-size: var(--doc-text-size-2xs);
+}
+.sim-button:hover:enabled,
+.sim-chip:hover,
+.sim-solo:hover,
+.sim-seg button:hover {
+  background: var(--doc-bg-hover);
+}
+.sim-button[aria-pressed='true']:not(.sim-play),
+.sim-chip[aria-pressed='true'],
+.sim-solo[aria-pressed='true'],
+.sim-seg button[aria-pressed='true'] {
+  background: var(--doc-accent-soft-bg);
+  color: var(--doc-accent-soft-fg);
+  border-color: var(--doc-accent-bg-default);
+}
+.sim-seg {
+  display: inline-flex;
+}
+.sim-seg button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 0;
+}
+.sim-seg button:first-child {
+  border-start-start-radius: var(--doc-radius-xl);
+  border-end-start-radius: var(--doc-radius-xl);
+}
+.sim-seg button:last-child {
+  border-start-end-radius: var(--doc-radius-xl);
+  border-end-end-radius: var(--doc-radius-xl);
+}
+.sim-seg button + button {
+  margin-inline-start: -1px;
+}
+.sim-seg button[aria-pressed='true'],
+.sim-seg button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 화면 ---------- */
+.sim-toolbar,
+.sim-transport,
+.sim-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sim-toolbar__end {
+  margin-inline-start: auto;
+}
+.sim-stage {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  min-height: 160px;
+}
+.sim-screen {
+  overflow: hidden;
+  background: var(--hmi-color-canvas);
+  border-radius: var(--doc-radius-2xl);
+}
+.sim-screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 화면 높이 안에 단추까지 함께 들어오게 폭을 줄인다 */
+.sim-screen--c3 {
+  aspect-ratio: 2 / 1;
+  width: min(100%, calc((100dvh - 300px) * 2), 2160px);
+}
+.sim-screen--c4 {
+  aspect-ratio: 536 / 240;
+  width: min(100%, calc((100dvh - 300px) * 2.23), 1072px);
+}
+.sim-stage[data-device='both'] .sim-screen--c4 {
+  width: min(100%, 536px);
+}
+.sim-message {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  max-width: calc(100% - 32px);
+  padding: 8px 14px;
+  background: var(--doc-bg-surface);
+  border: 1px solid var(--doc-border-default);
+  border-radius: var(--doc-radius-xl);
+  box-shadow: var(--doc-shadow-floating);
+  font-size: var(--doc-text-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.sim-play {
+  min-width: 64px;
+  background: var(--doc-accent-bg-default);
+  color: var(--doc-fg-on-accent);
+  border-color: transparent;
+  font-weight: var(--doc-text-weight-semibold);
+}
+.sim-play:hover:enabled {
+  background: var(--doc-accent-bg-default);
+  filter: brightness(1.08);
+}
+.sim-icon {
+  padding-inline: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.sim-scrub {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--doc-accent-bg-default);
+}
+.sim-time {
+  min-width: 104px;
+  color: var(--doc-fg-muted);
+  font-size: var(--doc-text-size-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.sim-about {
+  display: grid;
+  gap: 4px;
+  max-width: 76ch;
+  color: var(--doc-fg-muted);
+}
+.sim-about h2 {
+  color: var(--doc-fg-default);
+  font-size: var(--doc-text-size-lg);
+  font-weight: var(--doc-text-weight-semibold);
+}
+.sim-about .sim-note {
+  margin-top: 6px;
+}
+
+/* ---------- 전체 화면 ---------- */
+.sim-viewer:fullscreen {
+  align-content: center;
+  overflow-y: auto;
+  background: var(--doc-bg-canvas);
+}
+.sim-viewer:fullscreen .sim-about {
+  display: none;
+}
+.sim-viewer:fullscreen .sim-screen--c3 {
+  width: min(100%, calc((100dvh - 200px) * 2));
+}
+
+/* ---------- 좁은 화면: 화면이 먼저, 목록은 접어서 아래에 ---------- */
+@media (max-width: 1080px) {
+  .sim {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-viewer {
+    order: -1;
+    padding-bottom: 20px;
+  }
+  .sim-panel {
+    position: static;
+    height: auto;
+    border: 0;
+    border-top: 1px solid var(--doc-border-subtle);
+  }
+  .sim-fold > summary {
+    position: static;
+  }
+  .sim-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .sim-viewer {
+    padding-inline: 12px;
+  }
+  .sim-scrub,
+  .sim-time {
+    order: -1;
+  }
+  .sim-scrub {
+    flex-basis: calc(100% - 112px);
+  }
+  .sim-transport .sim-seg {
+    margin-inline-start: auto;
+  }
+  .sim-button,
+  .sim-chip,
+  .sim-seg button,
+  .sim-part__label {
+    min-height: 44px;
+  }
+  .sim-solo {
+    min-height: 40px;
+  }
+}
+
+@media (forced-colors: active) {
+  .sim-source[aria-pressed='true'],
+  .sim-button[aria-pressed='true'],
+  .sim-chip[aria-pressed='true'],
+  .sim-solo[aria-pressed='true'],
+  .sim-seg button[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+}

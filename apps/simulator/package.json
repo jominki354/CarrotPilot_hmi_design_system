@@ -1,0 +1,8 @@
+{
+  "name": "@carrot-hmi/simulator",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Full-screen viewer for the CarrotPilot onroad HMI",
+  "license": "UNLICENSED",
+  "type": "module"
+}

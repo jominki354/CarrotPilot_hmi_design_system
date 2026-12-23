@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="주행 기록과 샘플 장면을 C3·C4 화면으로 재생하고 부품을 하나씩 켜고 끈다" />
+  <title>시뮬레이터 | CarrotPilot HMI Design System</title>
+  <link rel="icon" href="../../packages/brand/assets/carrot.png" type="image/png" />
+  <script>
+    // 첫 그림부터 고른 밝기로 보이게 한다
+    try {
+      const theme = localStorage.getItem('carrot-hmi-docs-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../../packages/brand/fonts.css" />
+  <link rel="stylesheet" href="../../packages/tokens/dist/tokens.css" />
+  <link rel="stylesheet" href="../gallery/assets/site-chrome.css" />
+  <link rel="stylesheet" href="simulator.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "@carrot-hmi/tokens": "../../packages/tokens/dist/tokens.js",
+        "@carrot-hmi/brand": "../../packages/brand/index.js",
+        "@carrot-hmi/hmi": "../../packages/hmi/src/index.js",
+        "@carrot-hmi/scenes": "../../packages/scenes/src/index.js"
+      }
+    }
+  </script>
+  <script type="module" src="simulator.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#viewer">화면으로 건너뛰기</a>
+  <header class="docs-topbar">
+    <div class="docs-topbar__left">
+      <a class="docs-brand" href="../gallery/">
+        <img class="docs-brand__mark" src="../../packages/brand/assets/carrot.png" alt="" width="24" height="24" />
+        <span class="docs-brand__name">CarrotPilot HMI</span>
+        <span class="docs-brand__sep" aria-hidden="true">/</span>
+        <span class="docs-brand__crumb">시뮬레이터</span>
+      </a>
+    </div>
+    <div class="docs-topbar__actions">
+      <a class="sim-back" href="../gallery/">← 문서</a>
+      <button class="docs-theme-btn" type="button" data-theme-toggle>라이트로 보기</button>
+    </div>
+  </header>
+
+  <main class="sim">
+    <h1 class="sr-only">시뮬레이터</h1>
+
+    <section class="sim-panel sim-sources" aria-labelledby="sourcesTitle">
+      <details class="sim-fold" data-fold open>
+        <summary><h2 id="sourcesTitle">장면</h2><span class="sim-fold__now" data-source-now></span></summary>
+        <div class="sim-panel__body" data-sources></div>
+      </details>
+    </section>
+
+    <section class="sim-viewer" id="viewer" tabindex="-1" aria-label="화면">
+      <div class="sim-toolbar">
+        <div class="sim-seg" role="group" aria-label="기기" data-choice="device">
+          <button type="button" value="c3">C3</button>
+          <button type="button" value="c4">C4</button>
+          <button type="button" value="both">둘 다</button>
+        </div>
+        <div class="sim-seg" role="group" aria-label="화면 언어" data-choice="lang">
+          <button type="button" value="ko">한국어</button>
+          <button type="button" value="en">English</button>
+          <button type="button" value="zh">中文</button>
+        </div>
+        <button class="sim-button" type="button" data-camera>카메라</button>
+        <button class="sim-button sim-toolbar__end" type="button" data-fullscreen>전체 화면</button>
+      </div>
+
+      <div class="sim-stage" data-stage>
+        <div class="sim-screen sim-screen--c3" data-screen="c3" hidden></div>
+        <div class="sim-screen sim-screen--c4" data-screen="c4" hidden></div>
+        <p class="sim-message" data-message role="status">화면을 준비하는 중입니다.</p>
+      </div>
+
+      <div class="sim-transport">
+        <button class="sim-button sim-play" type="button" data-play disabled>재생</button>
+        <button class="sim-button sim-icon" type="button" data-step="-1" aria-label="한 프레임 뒤로" disabled>−1</button>
+        <button class="sim-button sim-icon" type="button" data-step="1" aria-label="한 프레임 앞으로" disabled>+1</button>
+        <input class="sim-scrub" type="range" min="0" max="60" step="0.05" value="0" aria-label="재생 위치" data-scrub disabled />
+        <output class="sim-time" data-time>0.0 / 0.0초</output>
+        <div class="sim-seg" role="group" aria-label="재생 속도" data-choice="speed">
+          <button type="button" value="0.5">0.5×</button>
+          <button type="button" value="1">1×</button>
+          <button type="button" value="2">2×</button>
+        </div>
+      </div>
+
+      <div class="sim-chips" role="group" aria-label="장면 단계" data-steps hidden></div>
+      <div class="sim-about">
+        <h2 data-title></h2>
+        <p data-look></p>
+        <p class="sim-note">←·→ 한 프레임, Space 재생과 멈춤. 주소를 복사하면 지금 화면이 그대로 열립니다.</p>
+      </div>
+    </section>
+
+    <section class="sim-panel sim-parts" aria-labelledby="partsTitle">
+      <details class="sim-fold" data-fold open>
+        <summary><h2 id="partsTitle">부품</h2><span class="sim-fold__now" data-parts-now></span></summary>
+        <div class="sim-panel__body" data-parts></div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
