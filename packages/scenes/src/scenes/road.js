@@ -53,7 +53,7 @@ export const roadScenes = [
     id: 'tire',
     title: '타이어 궤적 · 쏠림',
     end: 26,
-    look: '바퀴 자국 두 줄이 나옵니다. 차선에 가까워진 쪽만 색이 바뀝니다',
+    look: '옅은 바퀴 자국 두 줄이 나옵니다. 차선에 가까워진 쪽만 색이 들어옵니다',
     change: (frame, seconds) => {
       const shift = 0.46 * wave(seconds, 12);
       return {

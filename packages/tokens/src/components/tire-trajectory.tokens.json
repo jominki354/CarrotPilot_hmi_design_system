@@ -21,23 +21,8 @@
       },
       "half": {
         "$type": "number",
-        "$value": 0.17,
+        "$value": 0.065,
         "$description": "자국 반폭 m"
-      },
-      "far": {
-        "$type": "number",
-        "$value": 0.2,
-        "$description": "먼 끝 진하기"
-      },
-      "treadAlpha": {
-        "$type": "number",
-        "$value": 0.92,
-        "$description": "바퀴 무늬 진하기"
-      },
-      "treadFar": {
-        "$type": "number",
-        "$value": 34,
-        "$description": "바퀴 무늬를 그리는 거리 m"
       },
       "cautionAt": {
         "$type": "number",
@@ -63,17 +48,33 @@
         "$type": "number",
         "$value": 3,
         "$description": "한쪽 차선만 보일 때 쓰는 차로 폭 m"
+      },
+      "feather": {
+        "$type": "number",
+        "$value": 0.035,
+        "$description": "양옆으로 번지는 폭 m"
+      },
+      "reach": {
+        "$type": "number",
+        "$value": 32,
+        "$description": "자국이 사라지는 거리 m"
+      },
+      "leanBoost": {
+        "$type": "number",
+        "$value": 1.9,
+        "$description": "차선에 가까운 쪽 진하기 배수"
       }
     },
     "c3": {
       "near": {
         "$type": "number",
-        "$value": 0.5,
+        "$value": 0.4,
         "$description": "가까운 곳 진하기"
       },
       "mid": {
         "$type": "number",
-        "$value": 0.42
+        "$value": 0.28,
+        "$description": "중간 진하기"
       },
       "labelSize": {
         "$type": "dimension",
@@ -104,12 +105,13 @@
     "c4": {
       "near": {
         "$type": "number",
-        "$value": 0.72,
+        "$value": 0.5,
         "$description": "가까운 곳 진하기"
       },
       "mid": {
         "$type": "number",
-        "$value": 0.58
+        "$value": 0.36,
+        "$description": "중간 진하기"
       }
     }
   }

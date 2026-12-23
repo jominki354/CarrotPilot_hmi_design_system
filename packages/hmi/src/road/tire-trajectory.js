@@ -1,6 +1,7 @@
-import { alpha } from '../core/color.js';
+import { alpha, mixColor } from '../core/color.js';
 import { pointAt } from '../core/geometry.js';
-import { clamp, num } from '../core/number.js';
+import { stay } from '../core/motion.js';
+import { clamp, mix, num } from '../core/number.js';
 import { claimSpot } from '../core/placement.js';
 import { fillCircle, fillPolygon, fillRounded, linearFade } from '../core/shape.js';
 import { drawText, measureText, weight } from '../core/text.js';
@@ -9,7 +10,7 @@ import { pathSurface } from './path-surface.js';
 
 export const tireTrajectoryMeta = {
   id: 'tire-trajectory', name: '타이어 궤적', group: 'road', devices: ['c3', 'c4'], tokens: ['tire-trajectory'],
-  summary: '길 위에 남는 바퀴 자국 두 줄. 차선에 가까워진 쪽만 색이 바뀝니다.',
+  summary: '바퀴가 지나갈 옅은 두 줄. 차선에 가까워진 쪽만 색이 들어옵니다.',
 };
 
 /** 양쪽 차선까지의 거리로 얼마나 쏠렸는지 구한다. + 는 왼쪽으로 쏠림 */
@@ -33,28 +34,24 @@ export function drawTireTrajectory(ui, scene) {
   const t = ui.tokens('tire-trajectory');
   const surface = pathSurface(ui, scene);
   if (!surface || surface.segment.length < 3) return;
-  const { projection, view } = scene;
+  const { projection } = scene;
   const { lift } = ui.tokens('path');
-  const { segment, maxDistance, top, bottom } = surface;
+  const { segment, maxDistance, bottom } = surface;
   const info = wheelDrift(ui, scene, t);
   scene.drift = info;
-  const at = (distance, side) => {
-    const p = pointAt(segment, distance);
-    const s = projection.mapToScreen(distance, p.y + side, p.z + lift);
-    return s && Math.abs(s.x) < view.w * 4 && Math.abs(s.y) < view.h * 4 ? s : null;
-  };
+  const reach = Math.min(maxDistance, t.reach);
+  const end = projection.mapToScreen(reach, pointAt(segment, reach).y, pointAt(segment, reach).z + lift);
+  const top = clamp(end ? end.y : surface.top, surface.top, bottom - 1);
   for (const side of [-1, 1]) {
     const leaning = info.color && (side < 0 ? info.drift > t.minDrift : info.drift < -t.minDrift);
-    const color = leaning ? info.color : t.color;
-    const center = side * t.offset;
-    const ribbon = projection.projectRibbon(segment, t.half, { lift, shift: center, maxDistance });
-    if (ribbon.length >= 4) fillPolygon(ctx, ribbon, linearFade(ctx, 0, bottom, 0, top, [[0, alpha(color, t.near)], [0.55, alpha(color, t.mid)], [1, alpha(color, t.far)]]));
-    if (!ui.big) continue; // C4 는 화면이 작아 바퀴 무늬가 뭉개진다
-    for (let d = 2.2; d < Math.min(maxDistance - 0.8, t.treadFar); d += 0.62 + d * 0.035) {
-      const length = 0.3 + d * 0.018;
-      const notch = 0.24 + d * 0.012;
-      const tread = [at(d, center - t.half), at(d + notch, center), at(d, center + t.half), at(d + length, center + t.half), at(d + length + notch, center), at(d + length, center - t.half)];
-      if (tread.every(Boolean)) fillPolygon(ctx, tread, alpha(color, t.treadAlpha * clamp(1.05 - d / 38, 0.15, 1)));
+    const lean = stay(ui, `tire:${side}`, leaning ? info.color : null);
+    const color = lean ? mixColor(t.color, lean.data, lean.k) : t.color;
+    const strength = lean ? mix(1, t.leanBoost, lean.k) : 1;
+    const layer = (at) => 1 - Math.sqrt(1 - Math.min(0.95, at * strength)); // 두 겹이 겹친 가운데가 정한 진하기가 된다
+    const ink = linearFade(ctx, 0, bottom, 0, top, [[0, alpha(color, layer(t.near))], [0.55, alpha(color, layer(t.mid))], [1, alpha(color, 0)]]);
+    for (const half of [t.half + t.feather, t.half]) {
+      const ribbon = projection.projectRibbon(segment, half, { lift, shift: side * t.offset, maxDistance: reach });
+      if (ribbon.length >= 4) fillPolygon(ctx, ribbon, ink);
     }
   }
 }

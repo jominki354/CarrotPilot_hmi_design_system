@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>타이어 궤적</h1>
-  <p class="doc-lead">바퀴가 지나갈 자리를 길 위에 두 줄로 놓습니다. 차가 차로 안에서 어느 쪽으로 쏠렸는지, 그대로 가면 바퀴가 차선에 얼마나 가까운지 보여 줍니다.</p>
+  <p class="doc-lead">바퀴가 지나갈 자리를 길 위에 옅은 두 줄로 놓습니다. 차가 차로 안에서 어느 쪽으로 쏠렸는지, 그대로 가면 바퀴가 차선에 얼마나 가까운지 보여 줍니다.</p>
   {{component:tire-trajectory}}
 </header>
 
@@ -20,15 +20,15 @@
     <figure data-at="3" data-patch='{"laneLineProbs":[0.84,0.1,0.99,0.88]}'><figcaption>위험. 왼쪽 차선을 놓쳐 차로 폭을 {{value.tire-trajectory.common.laneWidth}}m로 보고 계산한 경우입니다.</figcaption></figure>
   </div>
   <figure class="hmi-demo" data-device="c4" data-scene="tire" data-at="3" data-only="tire-trajectory path lane-line" data-crop="0 0 476 240">
-    <figcaption>C4. 바퀴 무늬와 쏠림 글자 없이 두 줄만 그립니다.</figcaption>
+    <figcaption>C4. 쏠림 글자 없이 두 줄만 그립니다.</figcaption>
   </figure>
 </section>
 
 <section class="doc-section">
   <h2>구성</h2>
   <ol class="doc-steps">
-    <li><strong>자국 두 줄</strong>: 길 가운데에서 {{value.tire-trajectory.common.offset}}m씩 떨어져 있습니다. <a href="path.html">경로</a>를 따라 휘고 경로와 같은 곳에서 끝납니다.</li>
-    <li><strong>바퀴 무늬</strong>: C3에서 {{value.tire-trajectory.common.treadFar}}m까지 그립니다. C4는 화면이 작아 뭉개지므로 넣지 않습니다.</li>
+    <li><strong>자국 두 줄</strong>: 길 가운데에서 {{value.tire-trajectory.common.offset}}m씩 떨어져 있습니다. <a href="path.html">경로</a>를 따라 휘고 {{value.tire-trajectory.common.reach}}m 앞에서 스르르 사라집니다. 앞차가 더 가까우면 경로와 같은 곳에서 사라집니다.</li>
+    <li><strong>진하기</strong>: 양옆 가장자리가 부드럽고 무늬가 없습니다. 평소에는 아래 도로가 비쳐 보일 만큼 옅고, 차선에 가까워진 쪽만 {{value.tire-trajectory.common.leanBoost}}배로 진해집니다.</li>
     <li><strong>쏠림 글자</strong>: C3에서 <code>L 0.53m</code>처럼 방향과 거리를 적습니다. 0.04m 안쪽이면 <code>C</code>입니다.</li>
     <li><strong>눈금</strong>: 글자 아래 {{value.tire-trajectory.c3.gaugeWidth}}px 줄 위에서 점이 쏠린 쪽으로 움직입니다.</li>
   </ol>
@@ -54,11 +54,13 @@
   <ul>
     <li>기기 설정에서 켠 경우에만 나옵니다. 주행 상태와는 상관없습니다.</li>
     <li>쏠림 글자는 앞차 거리 아래 빈자리에 놓습니다. 다른 글자를 피할 자리가 없으면 글자와 눈금만 빠지고 자국은 남습니다.</li>
+    <li>경로보다 눈에 띄지 않아야 합니다. 갈 길은 경로가, 차로 안의 자리는 이 두 줄이 맡습니다.</li>
+    <li>색은 한 번에 튀지 않고 스르르 들어오고 빠집니다.</li>
     <li>글자 색은 늘 아이보리입니다. 색은 자국과 눈금의 점이 맡습니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>가까워진 쪽 한 줄만 색 바꾸기</li><li>색을 못 봐도 <code>L</code>, <code>R</code>과 점의 자리로 알 수 있게 하기</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차선을 넘었다고 알리는 경고로 쓰기. 그 일은 <a href="alert.html">경고</a>가 합니다.</li><li>바퀴 무늬를 굴러가듯 움직이기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차선을 넘었다고 알리는 경고로 쓰기. 그 일은 <a href="alert.html">경고</a>가 합니다.</li><li>화살촉이나 바퀴 무늬를 넣기. 앞차보다 먼저 눈에 들어옵니다.</li></ul></div>
   </div>
 </section>
 
