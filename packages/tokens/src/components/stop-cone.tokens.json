@@ -10,22 +10,64 @@
         "$type": "color",
         "$value": "{color.text.primary}"
       },
+      "shade": {
+        "$type": "color",
+        "$value": "{color.scrim}",
+        "$description": "그늘과 바닥 그림자"
+      },
       "ratio": {
         "$type": "number",
-        "$value": 1.48,
+        "$value": 0.92,
         "$description": "폭 대비 높이"
+      },
+      "shine": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "왼쪽 밝은 면"
+      },
+      "shadeAlpha": {
+        "$type": "number",
+        "$value": 0.42,
+        "$description": "오른쪽 그늘"
+      },
+      "contactAlpha": {
+        "$type": "number",
+        "$value": 0.45,
+        "$description": "바닥 그림자"
+      },
+      "nearAt": {
+        "$type": "number",
+        "$value": 6,
+        "$description": "가장 커지는 거리 m"
+      },
+      "farAt": {
+        "$type": "number",
+        "$value": 30,
+        "$description": "가장 작아지는 거리 m"
       }
     },
     "c3": {
       "width": {
         "$type": "dimension",
-        "$value": 76
+        "$value": 124,
+        "$description": "가까울 때 받침 폭"
+      },
+      "widthFar": {
+        "$type": "dimension",
+        "$value": 92,
+        "$description": "멀 때 받침 폭"
       }
     },
     "c4": {
       "width": {
         "$type": "dimension",
-        "$value": 26
+        "$value": 42,
+        "$description": "가까울 때 받침 폭"
+      },
+      "widthFar": {
+        "$type": "dimension",
+        "$value": 32,
+        "$description": "멀 때 받침 폭"
       }
     }
   }

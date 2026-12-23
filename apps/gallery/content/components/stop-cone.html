@@ -16,19 +16,21 @@
   <h2>상태</h2>
   <div class="hmi-states" data-device="c3" data-scene="stopobj" data-at="4" data-only="stop-cone path" data-crop="480 480 1200 560">
     <figure data-patch='{"stopObject":{"visible":true,"dRel":25}}'><figcaption>25m 앞</figcaption></figure>
-    <figure data-patch='{"stopObject":{"visible":true,"dRel":8}}'><figcaption>8m 앞. 자리만 내려오고 크기는 같습니다.</figcaption></figure>
+    <figure data-patch='{"stopObject":{"visible":true,"dRel":8}}'><figcaption>8m 앞. 가까울수록 조금 커집니다.</figcaption></figure>
     <figure data-patch='{"stopObject":{"visible":true,"dRel":29},"tFollowM":29}' data-only="stop-cone path follow-line"><figcaption>TF 선과 만남. 선이 콘 자리를 비웁니다.</figcaption></figure>
   </div>
   <figure class="hmi-demo" data-device="c4" data-scene="stopobj" data-at="4" data-only="stop-cone path" data-crop="0 0 476 240">
-    <figcaption>C4. 폭 {{value.stop-cone.c4.width}}px의 같은 콘입니다.</figcaption>
+    <figcaption>C4. 같은 콘을 작게 그립니다.</figcaption>
   </figure>
 </section>
 
 <section class="doc-section">
   <h2>구성</h2>
   <ol class="doc-steps">
-    <li><strong>콘</strong>: C3 폭 {{value.stop-cone.c3.width}}px, C4 폭 {{value.stop-cone.c4.width}}px. 높이는 폭의 {{value.stop-cone.common.ratio}}배입니다. 색은 {{swatch.stop-cone.common.color}} 입니다.</li>
-    <li><strong>흰 띠</strong>: 색을 못 봐도 콘의 모양으로 읽히게 가운데에 띠 하나를 둡니다.</li>
+    <li><strong>몸통</strong>: 높이는 받침 폭의 {{value.stop-cone.common.ratio}}배로, 옆으로 안정된 모양입니다. 색은 {{swatch.stop-cone.common.color}} 입니다. 왼쪽은 밝고 오른쪽은 어두워 둥글게 보입니다.</li>
+    <li><strong>흰 띠</strong>: 둥근 몸통을 따라 휘는 띠 두 줄입니다. 색을 못 봐도 콘으로 읽힙니다.</li>
+    <li><strong>받침과 그림자</strong>: 넓은 받침과 바닥 그림자가 콘을 노면에 붙여 줍니다.</li>
+    <li><strong>크기</strong>: 받침 폭은 C3 {{value.stop-cone.c3.widthFar}}~{{value.stop-cone.c3.width}}px, C4 {{value.stop-cone.c4.widthFar}}~{{value.stop-cone.c4.width}}px입니다. {{value.stop-cone.common.farAt}}m에서 가장 작고 {{value.stop-cone.common.nearAt}}m부터 가장 큽니다.</li>
   </ol>
 </section>
 
@@ -41,7 +43,7 @@
     <li>레이더 숫자와 같은 도로 위 글자는 콘을 피해 놓입니다.</li>
   </ul>
   <div class="doc-grid-2">
-    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>노면 위 실제 자리에 세우기</li><li>멀어도 알아볼 수 있게 크기를 고정하기</li></ul></div>
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>노면 위 실제 자리에 세우기</li><li>멀어도 알아볼 수 있게 가장 작은 크기를 정해 두기</li></ul></div>
     <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>콘을 깜박이거나 튀어 오르게 하기</li><li>콘 옆에 설명 문구 붙이기</li></ul></div>
   </div>
 </section>

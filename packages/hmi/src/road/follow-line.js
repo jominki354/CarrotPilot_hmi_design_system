@@ -43,7 +43,10 @@ export function drawFollowLine(ui, scene) {
   const seen = clamp((Math.abs(y - label) - 44) / 44, 0, 1); // lanemode 글자와 겹치면 선이 옅어진다
   const line = (x0, x1) => {
     if (seen <= 0) return;
-    if (cone && y > cone.top && y < cone.bottom && x0 < cone.left && x1 > cone.right) { line(x0, cone.left); line(cone.right, x1); return; }
+    if (cone && y > cone.top && y < cone.bottom && x0 < cone.left && x1 > cone.right) {
+      if (Math.min(cone.left - x0, x1 - cone.right) > t.stroke * 3) { line(x0, cone.left); line(cone.right, x1); } // 토막만 남을 때는 콘에 맡긴다
+      return;
+    }
     const points = [{ x: x0, y }, { x: x1, y }];
     strokeLine(ctx, points, alpha(t.under, t.underAlpha * seen), t.underStroke);
     strokeLine(ctx, points, alpha(t.color, t.alpha * seen), t.stroke);
