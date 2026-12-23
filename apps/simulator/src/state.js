@@ -1,10 +1,12 @@
 /*
  * 주소에 남기는 상태.
  *   device=c3|c4|both  scene=장면 id 또는 clip=클립 id  t=시작부터 초
+ *   light=auto|bright|dark  밖의 밝기. auto 는 기록과 장면 그대로
  *   lang=ko|en|zh  speed=0.5|1|2  play=0|1  hide=부품,부품  only=부품
  */
 const DEVICES = ['c3', 'c4', 'both'];
 const LANGS = ['ko', 'en', 'zh'];
+const LIGHTS = ['auto', 'bright', 'dark'];
 const SPEEDS = [0.5, 1, 2];
 const DEFAULT_SCENE = 'motion';
 
@@ -24,6 +26,7 @@ export function readState(search, { isScene, isClip, isPart, playing }) {
     scene: scene ?? (clip ? null : DEFAULT_SCENE),
     t: Math.max(0, Number(query.get('t')) || 0),
     lang: oneOf(LANGS, query.get('lang'), 'ko'),
+    light: oneOf(LIGHTS, query.get('light'), 'auto'),
     speed: oneOf(SPEEDS, Number(query.get('speed')), 1),
     playing: play === null ? playing : play === '1',
     hidden: new Set((query.get('hide') ?? '').split(',').filter(isPart)),
@@ -41,6 +44,7 @@ export function writeState(state, seconds) {
     query.set('play', '0');
   }
   if (state.lang !== 'ko') query.set('lang', state.lang);
+  if (state.light !== 'auto') query.set('light', state.light);
   if (state.speed !== 1) query.set('speed', String(state.speed));
   if (state.hidden.size) query.set('hide', [...state.hidden].join(','));
   if (state.solo) query.set('only', state.solo);

@@ -47,6 +47,9 @@ function rendererFor(device) {
   return renderers.get(key);
 }
 
+/** 밖의 밝기를 골랐을 때 영상에 곱하는 값 */
+const OUTSIDE = { bright: 2, dark: 0.35 };
+
 const shownDevices = () => (state.device === 'both' ? SCREENS : [state.device]);
 
 /** 지금 고른 것: 장면이면 장면, 아니면 클립 전체 */
@@ -59,10 +62,11 @@ function currentSource() {
 function draw() {
   const { clip, source, t } = player;
   if (!clip) return;
-  const frame = sceneFrame(source, clip, t, { locale: state.lang });
+  const exposure = OUTSIDE[state.light] ?? sceneExposure(source, t);
+  const frame = sceneFrame(source, clip, t, { locale: state.lang, exposure });
   const options = {
     time: frame.t,
-    video: exposeVideo(clip.video, sceneExposure(source, t)),
+    video: exposeVideo(clip.video, exposure),
     vehicle: clip.vehicle,
     params: clip.params,
     epoch,
@@ -216,6 +220,10 @@ function setupChoice(name, apply) {
 setupTheme(find('[data-theme-toggle]'));
 setupChoice('device', () => { epoch += 1; mountScreens(); draw(); });
 setupChoice('lang', () => { epoch += 1; mountScreens(); draw(); });
+setupChoice('light', () => {
+  if (!state.playing) epoch += 1; // 멈춰 있으면 기다리지 않고 맞춰진 화면을 바로 보여 준다
+  draw();
+});
 setupChoice('speed', () => player.setSpeed(state.speed));
 player.setSpeed(state.speed);
 
