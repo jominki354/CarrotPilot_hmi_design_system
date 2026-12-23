@@ -1,0 +1,15 @@
+{
+  "name": "@carrot-hmi/brand",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CarrotPilot onroad HMI images and fonts",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": ["./fonts.css"],
+  "exports": {
+    ".": "./index.js",
+    "./fonts.css": "./fonts.css",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  }
+}
