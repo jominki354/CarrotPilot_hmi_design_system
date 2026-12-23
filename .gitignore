@@ -1,0 +1,15 @@
+node_modules/
+dist/
+/site/
+/.reports/
+*.log
+.env*
+.DS_Store
+__pycache__/
+/apps/gallery/index.html
+/apps/gallery/resources.html
+/apps/gallery/components/
+/apps/gallery/foundations/
+/apps/gallery/guidelines/
+/apps/gallery/templates/
+/apps/gallery/tokens.html

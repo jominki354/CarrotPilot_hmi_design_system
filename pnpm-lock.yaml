@@ -1,0 +1,43 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      playwright-core:
+        specifier: ^1.66.0
+        version: 1.66.1
+
+  apps/gallery: {}
+
+  apps/simulator: {}
+
+  packages/brand: {}
+
+  packages/hmi:
+    dependencies:
+      '@carrot-hmi/brand':
+        specifier: workspace:*
+        version: link:../brand
+      '@carrot-hmi/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
+  packages/scenes: {}
+
+  packages/tokens: {}
+
+packages:
+
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+snapshots:
+
+  playwright-core@1.66.1: {}

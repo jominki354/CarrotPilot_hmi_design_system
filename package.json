@@ -1,0 +1,23 @@
+{
+  "name": "carrotpilot-hmi-design-system",
+  "private": true,
+  "description": "CarrotPilot onroad HMI tokens, canvas components and documentation",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm check && pnpm docs:build && node scripts/build-site.mjs",
+    "check": "pnpm tokens:build && pnpm tokens:check && pnpm hmi:check && pnpm scenes:check",
+    "tokens:build": "node packages/tokens/build.mjs",
+    "tokens:check": "node packages/tokens/check.mjs",
+    "hmi:check": "node packages/hmi/scripts/check.mjs",
+    "scenes:check": "node packages/scenes/scripts/check.mjs",
+    "docs:build": "node apps/gallery/build-docs.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "verify:hmi": "node scripts/verify-hmi.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "pnpm build && pnpm serve"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "packageManager": "pnpm@10.26.0"
+}
