@@ -37,9 +37,10 @@ function openEye(pen, ctx, r, color, pupil, sweep) {
 
 function drawEye(ui, state, x, y, r, t) {
   const { ctx } = ui;
-  const color = state === 'warning' ? t.danger : state === 'wheel' ? t.caution : t.color;
+  const calm = ui.ink(t.color);
+  const color = state === 'warning' ? t.danger : state === 'wheel' ? t.caution : calm;
   const sweep = state === 'tracking' ? 0 : Math.sin(num(ui.frame.t) * 1.6);
-  const edge = outlineWidth(ui.device, r * 1.1);
+  const edge = outlineWidth(ui, r * 1.1);
   const under = alpha(t.under, t.underAlpha);
   // 같은 그림을 두 번: 먼저 굵고 어둡게 깔아 외곽선을 만들고 그 위에 색을 올린다
   for (const grow of [edge, 0]) {
@@ -57,7 +58,7 @@ function drawEye(ui, state, x, y, r, t) {
     ctx.translate(x, y);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    if (state === 'wheel') wheelShape(pen, ctx, r, color, t.color);
+    if (state === 'wheel') wheelShape(pen, ctx, r, color, calm);
     else if (state === 'warning') closedEye(pen, ctx, r, color);
     else openEye(pen, ctx, r, color, t.pupil, sweep);
     ctx.restore();

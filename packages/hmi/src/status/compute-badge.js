@@ -13,7 +13,7 @@ export const computeBadgeMeta = {
 /** 채운 점 = 일하는 중·오류, 덜 닫힌 고리 = 준비 중, 고리 = 준비됨·할 일 남음 */
 function drawDot(ui, badge, x, y, r) {
   const { ctx } = ui;
-  fillCircle(ctx, x, y, r + outlineWidth(ui.device, r * 3), outlineColor(ui.color));
+  fillCircle(ctx, x, y, r + outlineWidth(ui, r * 3), outlineColor(ui));
   if (badge.state === 'active' || badge.state === 'error') {
     fillCircle(ctx, x, y, r, badge.color);
     return;

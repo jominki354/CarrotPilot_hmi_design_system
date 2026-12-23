@@ -22,11 +22,11 @@ export function drawTurnArrow(ui, code, cx, cy, size, color, word) {
     return;
   }
   const arrow = ARROWS[code] || STRAIGHT;
-  const edge = outlineWidth(ui.device, size);
+  const edge = outlineWidth(ui, size);
   for (const grow of [edge, 0]) {
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.strokeStyle = grow ? outlineColor(ui.color) : color;
+    ctx.strokeStyle = grow ? outlineColor(ui) : ui.ink(color);
     ctx.fillStyle = ctx.strokeStyle;
     ctx.lineWidth = Math.max(3.5, size * 0.14) + grow * 2;
     ctx.lineCap = 'round';

@@ -3,9 +3,9 @@
  * 뒤에 판을 깔지 않으므로 카메라 영상이 가려지지 않는다.
  * 네이티브에서는 글자를 거리장으로 굽고 외곽선·그림자·채움을 셰이더 한 번에 끝낸다.
  */
-import { font, outline, shadow } from '@carrot-hmi/tokens';
+import { ambient, font, outline, shadow } from '@carrot-hmi/tokens';
 import { alpha, solid } from './color.js';
-import { clamp } from './number.js';
+import { clamp, mix } from './number.js';
 
 export const weight = font.weight;
 
@@ -41,12 +41,12 @@ export function measureNumber(ctx, value, size, fontWeight) {
   return [...String(value)].reduce((sum, ch) => sum + (/[0-9]/.test(ch) ? digitWidth(ctx, size, fontWeight) : measureText(ctx, ch, size, fontWeight)), 0);
 }
 
-/** 외곽선 한쪽 두께 */
-export function outlineWidth(device, size) {
-  const o = outline[device];
-  return clamp(size * o.ratio, o.min, o.max);
+/** 외곽선 한쪽 두께. 뒤가 하얄수록 조금 두껍다 */
+export function outlineWidth(ui, size) {
+  const o = outline[ui.device];
+  return clamp(size * o.ratio, o.min, o.max) * mix(1, ambient.outlineGrow, ui.ambient.glare);
 }
-export const outlineColor = (color, a = outline.alpha) => alpha(color.scrim, a);
+export const outlineColor = (ui, a = outline.alpha) => alpha(ui.color.scrim, mix(a, Math.max(a, ambient.outlineAlpha), ui.ambient.glare));
 
 function strokeGlyphs(ui, text, x, y, size) {
   const { ctx, device, color } = ui;
@@ -55,12 +55,12 @@ function strokeGlyphs(ui, text, x, y, size) {
   ctx.save();
   ctx.lineJoin = 'round';
   ctx.miterLimit = 2;
-  ctx.shadowColor = alpha(color.scrim, shadow.alpha);
+  ctx.shadowColor = alpha(color.scrim, mix(shadow.alpha, ambient.shadowAlpha, ui.ambient.glare));
   ctx.shadowOffsetX = drop * shadow.shiftX;
   ctx.shadowOffsetY = drop;
   ctx.shadowBlur = drop * shadow.blur;
-  ctx.strokeStyle = outlineColor(color);
-  ctx.lineWidth = outlineWidth(device, size) * 2;
+  ctx.strokeStyle = outlineColor(ui);
+  ctx.lineWidth = outlineWidth(ui, size) * 2;
   ctx.strokeText(text, x, y);
   ctx.restore();
 }
@@ -91,7 +91,7 @@ export function drawText(ui, value, x, y, style) {
   let text = value == null ? '' : String(value);
   if (style.maxWidth > 0) text = ellipsize(ctx, text, style.maxWidth);
   strokeGlyphs(ui, text, x, y, style.size);
-  ctx.fillStyle = solid(style.color);
+  ctx.fillStyle = ui.ink(solid(style.color));
   ctx.fillText(text, x, y);
   const { width } = ctx.measureText(text);
   ctx.restore();
@@ -118,7 +118,7 @@ export function drawNumber(ui, value, x, y, style) {
     widths.forEach((w, i) => { draw(text[i], at + w / 2); at += w + tracking; });
   };
   eachGlyph((ch, cx) => strokeGlyphs(ui, ch, cx, y, style.size));
-  ctx.fillStyle = solid(style.color);
+  ctx.fillStyle = ui.ink(solid(style.color));
   eachGlyph((ch, cx) => ctx.fillText(ch, cx, y));
   ctx.restore();
   return total;

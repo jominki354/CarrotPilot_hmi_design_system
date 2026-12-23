@@ -21,6 +21,8 @@ export const FRAME_FIELDS = [
   'torque', 'curvature', 'desiredCurvature', 'lateralState', 'roll', 'disengageProbs', 'borderInfo',
   // 운전자·카메라·기기 상태
   'dm', 'calib', 'device', 'tpms', 'recording', 'egpu', 'egpuState', 'shareData', 'vision',
+  // 밖의 밝기: 광각 카메라 노출값(%)과 영상 위쪽 평균 밝기(0~1)
+  'light',
   // 표시 설정
   'showDeviceState', 'showDateTime', 'showTpms', 'showRadarInfo',
 ];

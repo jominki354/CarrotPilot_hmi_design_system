@@ -1,4 +1,5 @@
 import { alpha } from '../core/color.js';
+import { mix } from '../core/number.js';
 
 export const scrimMeta = {
   id: 'scrim', name: '위아래 음영', group: 'road', devices: ['c3', 'c4'], tokens: ['scrim'],
@@ -8,15 +9,17 @@ export const scrimMeta = {
 export function drawScrim(ui, width, height) {
   const { ctx } = ui;
   const t = ui.tokens('scrim');
-  const fade = (edge, inner) => {
+  const { glare, dark } = ui.ambient;
+  const fade = (edge, inner, day) => {
+    const strength = mix(day, t.night, dark);
     const gradient = ctx.createLinearGradient(0, edge, 0, inner);
     for (let i = 0; i <= t.steps; i++) {
       const u = i / t.steps;
-      gradient.addColorStop(u, alpha(t.color, t.strength * (0.5 + 0.5 * Math.cos(Math.PI * u))));
+      gradient.addColorStop(u, alpha(t.color, strength * (0.5 + 0.5 * Math.cos(Math.PI * u))));
     }
     ctx.fillStyle = gradient;
     ctx.fillRect(0, Math.min(edge, inner), width, Math.abs(inner - edge));
   };
-  fade(0, height * t.topReach);
-  fade(height, height * (1 - t.bottomReach));
+  fade(0, height * t.topReach, mix(t.strength, t.glare, glare));
+  fade(height, height * (1 - t.bottomReach), t.strength);
 }

@@ -34,11 +34,11 @@ export function drawLaneGuide(ui) {
       const x = left + i * dock.step + gap / 2;
       if (cell.picked) {
         fillRounded(ctx, x - t.border, top - t.border, w + t.border * 2, t.height + t.border * 2, t.radius + t.border, alpha(t.outline, t.outlineAlpha));
-        fillRounded(ctx, x, top, w, t.height, t.radius, t.pick);
+        fillRounded(ctx, x, top, w, t.height, t.radius, ui.ink(t.pick));
       } else {
         fillRounded(ctx, x, top, w, t.height, t.radius, alpha(t.cell, t.cellAlpha));
       }
-      drawLaneArrow(ctx, cell.code, x + w / 2, dock.centerY, Math.min(t.height * t.arrow, dock.step * 1.02), cell.picked ? t.pickInk : cell.available ? t.open : t.closed);
+      drawLaneArrow(ctx, cell.code, x + w / 2, dock.centerY, Math.min(t.height * t.arrow, dock.step * 1.02), cell.picked ? t.pickInk : cell.available ? ui.ink(t.open) : t.closed);
     }
   });
 }

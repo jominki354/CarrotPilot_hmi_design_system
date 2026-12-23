@@ -111,6 +111,31 @@ async function inspect({ device, minCamera, part, parts }) {
   });
   expect(!same(signs[0], plain) && signs.every((sign) => near(sign, signs[0])), '옆 안내에 따라 제한속도나 신호등 자리가 움직입니다');
 
+  // 밖의 밝기: 보통이면 그대로, 눈부시거나 어두우면 달라지되 한 프레임에 튀지 않는다
+  const lit = (light, more = {}) => {
+    main.hmi.render({ ...still, ...more, light }, options(base, 1, { epoch: `light ${JSON.stringify(light)} ${Object.keys(more)}` }));
+    return main.pixels();
+  };
+  const glare = { exposure: 1, sky: 1 };
+  const dark = { exposure: 100, sky: 0 };
+  const usual = lit(null);
+  expect(near(usual, lit({ exposure: 3, sky: 0.45 })), '보통 밝기인데 화면이 달라집니다');
+  expect(!near(usual, lit(glare)) && !near(usual, lit(dark)), '밖의 밝기를 따라가지 않습니다');
+  const nextFrame = (light) => {
+    lit(glare, { t: still.t });
+    main.hmi.render({ ...still, light }, options(base, 1.05, { epoch: `light ${JSON.stringify(glare)} t` }));
+    const now = main.pixels();
+    main.hmi.reset();
+    return new Uint8Array(now.buffer);
+  };
+  const [x, y] = [nextFrame(glare), nextFrame(dark)];
+  // 글자 가장자리 점 몇 개는 외곽선 폭이 조금만 바뀌어도 크게 달라지므로 넓이로 본다
+  const changed = (from, to) => from.reduce((count, value, i) => count + (Math.abs(value - to[i]) > 12 ? 1 : 0), 0) / from.length;
+  const bytes = (pixels) => new Uint8Array(pixels.buffer);
+  const step = changed(x, y);
+  const whole = changed(bytes(lit(glare)), bytes(lit(dark)));
+  expect(whole > 0.01 && step < whole / 100, `밖의 밝기가 바뀔 때 한 프레임에 화면의 ${(step * 100).toFixed(3)}% 가 튑니다 (끝까지 ${(whole * 100).toFixed(1)}%)`);
+
   // 가까운 차선은 화면 맨 아래까지 이어진다
   main.hmi.render(still, options(base, 1, { only: ['camera', 'lane-line'], epoch: 'lane' }));
   const lanes = main.pixels();

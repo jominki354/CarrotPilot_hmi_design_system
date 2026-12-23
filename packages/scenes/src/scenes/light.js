@@ -35,7 +35,7 @@ export const lightScenes = [
     clip: 'day',
     start: 14,
     end: 30,
-    look: '밝기가 크게 바뀌어도 글자 모양과 읽기 쉬움이 그대로인지 봅니다',
+    look: '밝기가 크게 바뀔 때 외곽선과 음영이 천천히 따라가는지 봅니다',
     exposure: tunnelExposure,
     change: driving,
   },

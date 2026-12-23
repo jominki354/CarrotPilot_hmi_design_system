@@ -333,6 +333,7 @@ export function normalizeFrame(raw, index, fps) {
     device: normalizeDevice(raw.device),
     tpms: normalizeTirePressure(raw.tpms),
     recording: toBool(raw.recording),
+    light: raw.light ?? null,
     ...normalizeComputeUnit(raw.egpu),
     shareData: toBool(raw.shareData),
     vision: normalizeVision(raw.vision),

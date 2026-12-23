@@ -33,18 +33,19 @@ export function drawSpeedLimit(ui) {
   const sign = signPlace(ui, t);
   if (!sign) return;
   const { x, y } = sign;
+  const face = ui.ink(t.face);
   const r = t.radius;
   const over = isOver(ui, sign.value, t);
   ctx.save();
   ctx.shadowColor = alpha(ui.color.scrim, t.shadowAlpha);
   ctx.shadowBlur = r * 0.16;
   ctx.shadowOffsetY = r * 0.03;
-  fillCircle(ctx, x, y, r, t.face);
+  fillCircle(ctx, x, y, r, face);
   ctx.shadowColor = 'transparent';
   fillCircle(ctx, x, y, r * t.ringOuter, t.ring);
-  if (!over) fillCircle(ctx, x, y, r * t.ringInner, t.face);
+  if (!over) fillCircle(ctx, x, y, r * t.ringInner, face);
   const wide = String(sign.value).length > 2 ? t.digitWidth3 : t.digitWidth;
-  drawFittedNumber(ctx, sign.value, x, y, r * wide, r * t.digitWidth, over ? t.overScale : 1, over ? t.face : t.ink);
+  drawFittedNumber(ctx, sign.value, x, y, r * wide, r * t.digitWidth, over ? t.overScale : 1, over ? face : t.ink);
   ctx.restore();
   if (sign.camera && ui.big) drawText(ui, 'CAM', x, y - r * 1.24, { size: t.labelSize, weight: weight.value, color: over ? t.labelOver : t.label, align: 'center' });
 }

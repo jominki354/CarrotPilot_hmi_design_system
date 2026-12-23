@@ -46,9 +46,16 @@ export function sceneStep(scene, t) {
 /** 클립 시각 t 의 카메라 밝기. 1 이 원래 밝기다. */
 export const sceneExposure = (scene, t) => scene?.exposure?.(secondsIn(scene, t)) ?? 1;
 
-/** 장면의 값을 넣은 프레임. locale 을 주면 장면이 만든 문장을 그 언어로 바꾼다. */
-export function sceneFrame(scene, clip, t, { locale = 'ko' } = {}) {
+/** 장면이 영상을 밝히거나 어둡게 하면 밖의 밝기 값도 같이 바꾼다. 어두운 쪽 노출값은 밤 기록에 맞춘 것이다 */
+function exposedLight(light, exposure) {
+  if (!light || exposure === 1) return light;
+  return { sky: Math.min(1, light.sky * exposure), exposure: Math.max(light.exposure, 100 * (1 - exposure)) };
+}
+
+/** 장면의 값을 넣은 프레임. locale 은 장면이 만든 문장의 언어, exposure 는 장면 대신 쓸 카메라 밝기다. */
+export function sceneFrame(scene, clip, t, { locale = 'ko', exposure } = {}) {
   const frame = clip.frameAt(t);
   const changes = scene?.change?.(frame, secondsIn(scene, frame.t), sceneStep(scene, frame.t));
-  return translateFrame({ ...frame, ...changes }, locale);
+  const light = exposedLight(frame.light, exposure ?? sceneExposure(scene, frame.t));
+  return translateFrame({ ...frame, light, ...changes }, locale);
 }

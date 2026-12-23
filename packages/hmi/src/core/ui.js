@@ -4,8 +4,10 @@
  *   device  c3 | c4           time   초. 모든 움직임은 이 값만 본다
  *   memory  이전 프레임 기억    calm   전체 화면 경고 중이라 흐름을 멈춤
  *   tokens(id)  그 컴포넌트의 토큰 (common + 기기별)
+ *   ambient     밖의 밝기 { glare, dark }   ink(색)  밤에 살짝 누른 색
  */
 import { color, component, font, layout } from '@carrot-hmi/tokens';
+import { nightInk, readAmbient } from './ambient.js';
 import { isFullAlert } from './state.js';
 import { wordsFor } from './words.js';
 
@@ -21,10 +23,14 @@ function tokensFor(id, device) {
 }
 
 export function createUi({ ctx, device, locale, frame, time, memory, options }) {
+  const calm = isFullAlert(frame);
+  const ambient = readAmbient(frame, memory, time);
   return {
     ctx, device, locale, frame, time, memory, options,
     big: device === 'c3',
-    calm: isFullAlert(frame),
+    calm,
+    ambient,
+    ink: nightInk(calm ? 0 : ambient.dark),
     color,
     size: font[device],
     screen: layout[device],

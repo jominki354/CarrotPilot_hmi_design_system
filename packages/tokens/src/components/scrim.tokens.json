@@ -11,6 +11,16 @@
         "$value": 0.4,
         "$description": "화면 끝에서 가장 진한 정도"
       },
+      "glare": {
+        "$type": "number",
+        "$value": 0.52,
+        "$description": "밖이 눈부실 때 위쪽"
+      },
+      "night": {
+        "$type": "number",
+        "$value": 0.28,
+        "$description": "어두울 때 위아래"
+      },
       "topReach": {
         "$type": "number",
         "$value": 0.34,
