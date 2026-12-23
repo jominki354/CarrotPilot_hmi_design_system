@@ -1,0 +1,131 @@
+import { NO_OVERRIDE, RIGHT_LANE_GUIDE, driving, slowDown } from './helpers.js';
+
+const base = { group: '안내·신호' };
+
+const RIGHT_TURN_LANES = {
+  count: 5,
+  turnInfo: [0x02, 0x08, 0x08, 0x08, 0x10],
+  available: [0, 0, 0, 0x08, 0x10],
+  etcInfo: [0, 0, 0, 0, 0x80],
+};
+
+const AUTO_SIGNAL = [
+  { status: 'prepare', text1: '우 · ATC 차선변경 · 준비', text2: '차선·주변 조건 대기 / 차량 램프 OFF' },
+  { status: 'request', text1: '우 · ATC 차선변경 · 점등 요청', text2: '조건 충족 / 차량 램프 OFF' },
+  { status: 'confirmed', text1: '우 · ATC 차선변경 · 점등 확인', text2: '차선변경 중 / 차량 램프 우 ON' },
+  { status: 'ended', text1: '우 · ATC 차선변경 · 종료', text2: '완료 / 차량 램프 OFF' },
+];
+
+export const guideScenes = [
+  {
+    ...base,
+    id: 'cam',
+    title: '단속 카메라 감속',
+    clip: 'curve',
+    start: 18,
+    end: 30,
+    look: '제한속도를 넘으면 표지판 안이 빨갛게 찹니다',
+    change: (frame, seconds) => ({
+      ...driving(frame),
+      speedKph: Math.max(58, 78 - seconds * 2.4),
+      speedLimit: { camKph: 60, signType: 1, roadKph: 80 },
+      override: slowDown('cam', 60),
+    }),
+  },
+  {
+    ...base,
+    id: 'turn',
+    title: '우회전 안내와 차로',
+    clip: 'day',
+    start: 14,
+    end: 28,
+    look: '남은 거리가 줄고 갈 차로가 흰 판으로 표시됩니다',
+    change: (frame, seconds) => ({
+      ...driving(frame),
+      navi: 'NAVI',
+      activeCarrot: 2,
+      routeActive: true,
+      tbt: {
+        xTurnInfo: 2,
+        xDistToTurn: Math.max(20, Math.round(306 - seconds * 19)),
+        nGoPosDist: 4100,
+        nGoPosTime: 480,
+        atcType: seconds < 7 ? 'prepare' : 'turn right',
+        sdiDescr: '',
+        roadName: '테헤란로',
+        mainText: '삼성역 우회전',
+      },
+      laneInfo: RIGHT_TURN_LANES,
+    }),
+  },
+  {
+    ...base,
+    id: 'signal',
+    title: '신호등 빨강 → 초록',
+    clip: 'stop',
+    start: 28,
+    end: 38,
+    steps: [[0, '빨강 · Signal Ready'], [5, '초록']],
+    look: '표지판 옆 신호등과 가운데 문구를 봅니다',
+    change: (frame, seconds, step) => ({
+      ...driving(frame),
+      leadOne: null,
+      trafficState: step + 1,
+      trafficStateCarrot: step + 1,
+      longTrafficState: step + 1,
+      signalDetectionPaused: false,
+      signalAssist: { color: step + 1, action: step === 0 ? 1 : 3, stale: false },
+      xState: step === 0 ? 3 : 4,
+    }),
+  },
+  {
+    ...base,
+    id: 'auto',
+    title: '자동 방향지시등 안내와 차로',
+    clip: 'day',
+    start: 14,
+    end: 28,
+    steps: [[0, '준비'], [4, '점등 요청'], [7, '점등 확인'], [11, '종료']],
+    look: '문구는 레거시 그대로입니다. 점등이 확인되면 방향지시등과 같은 초록으로 바뀝니다',
+    change: (frame, seconds, step) => ({
+      ...driving(frame),
+      alert: null,
+      rightBlinker: step === 2,
+      indicator: AUTO_SIGNAL[step],
+      laneInfo: RIGHT_LANE_GUIDE,
+    }),
+  },
+  {
+    ...base,
+    id: 'curve',
+    title: 'curve · ramp · vturn',
+    clip: 'curve',
+    start: 18,
+    end: 30,
+    steps: [[0, 'curve'], [4, 'ramp'], [8, 'vturn']],
+    look: '설정속도 옆에 감속 이유가 나옵니다',
+    change: (frame, seconds, step) => ({
+      ...driving(frame),
+      override: step === 2 ? slowDown('vturn', 54) : NO_OVERRIDE,
+      curveSpeedKph: step === 2 ? null : 52,
+      curveIsRamp: step === 1,
+    }),
+  },
+  {
+    ...base,
+    id: 'hold',
+    title: 'AUTOHOLD · SOFTHOLD',
+    clip: 'stop',
+    start: 28,
+    end: 36,
+    steps: [[0, 'AUTOHOLD'], [4, 'SOFTHOLD']],
+    look: '멈춰 있는 동안 나오는 문구입니다',
+    change: (frame, seconds, step) => ({
+      ...driving(frame),
+      speedKph: 0,
+      brakeHoldActive: step === 0,
+      softHoldActive: step === 1,
+      override: NO_OVERRIDE,
+    }),
+  },
+];
