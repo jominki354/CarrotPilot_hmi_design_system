@@ -1,0 +1,69 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>기어·주행모드</h1>
+  <p class="doc-lead">왼쪽 아래 맨 아랫줄입니다. 지금 들어간 기어와 운전자가 고른 주행모드를 적습니다. 자주 바뀌지 않는 값이라 속도보다 작고 조용합니다.</p>
+  {{component:drive-mode}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="drive-mode speed set-speed speed-reason gap-bar" data-crop="0 560 1040 520">
+    <figcaption>맨 아랫줄 왼쪽의 기어와 주행모드. 설정속도 옆의 <code>eco</code> 는 <a href="speed-reason.html">속도 이유</a>이며 주행모드가 아닙니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>종류</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="drive-mode" data-crop="0 940 420 140">
+    <figure data-patch='{"drivingMode":"eco"}'><figcaption>연비</figcaption></figure>
+    <figure data-patch='{"drivingMode":"safe"}'><figcaption>안전</figcaption></figure>
+    <figure data-patch='{"drivingMode":"norm"}'><figcaption>일반</figcaption></figure>
+    <figure data-patch='{"drivingMode":"high"}'><figcaption>고속</figcaption></figure>
+    <figure data-patch='{"carrotCruise":true}'><figcaption><code>CARROT</code>. 당근 크루즈가 속도를 맡는 동안 모드 자리를 씁니다.</figcaption></figure>
+    <figure data-patch='{"gear":"R","drivingMode":null}'><figcaption>모드를 받지 못하면 기어만 남습니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="drive-mode gap-bar" data-crop="0 160 240 80">
+    <figure data-patch='{"drivingMode":"norm"}'><figcaption>C4. 같은 줄에 <a href="gap-bar.html">차간 막대</a>가 이어집니다.</figcaption></figure>
+    <figure data-patch='{"carrotCruise":true}'><figcaption>C4 <code>CARROT</code>. 글자가 길어진 만큼 막대가 물러납니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>색</th><th>굵기</th><th>크기</th></tr></thead>
+      <tbody>
+        <tr><td>기어</td><td>{{swatch.drive-mode.common.gear}}</td><td>{{value.font.weight.value}}</td><td rowspan="3">C3 {{value.drive-mode.c3.size}}px, C4 {{value.drive-mode.c4.size}}px</td></tr>
+        <tr><td>주행모드</td><td>{{swatch.drive-mode.common.mode}}</td><td>{{value.font.weight.text}}</td></tr>
+        <tr><td><code>CARROT</code></td><td>{{swatch.drive-mode.common.carrot}}</td><td>{{value.font.weight.text}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>C3에서는 이 줄 오른쪽에 <a href="driver-monitor.html">DM</a>이, C4에서는 차간 막대가 이어집니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>기어는 받은 글자를 그대로 적습니다. 받지 못하면 <code>D</code> 로 적습니다.</li>
+    <li>주행모드는 네 가지뿐입니다. 모르는 값이 오면 적지 않습니다.</li>
+    <li>모드 이름은 화면 언어를 따라 바뀝니다. <code>CARROT</code> 은 어느 언어에서나 같습니다.</li>
+    <li>모드가 바뀌어도 빛이나 움직임 없이 글자만 교체합니다.</li>
+    <li><code>AUTOHOLD</code> 와 <code>SOFTHOLD</code> 는 이 자리가 아니라 <a href="phase-label.html">주행 상태 문구</a>가 맡습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>기어를 먼저, 모드를 뒤에</li><li>기어를 더 굵게 해 둘을 구분</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li><code>vturn</code>, <code>cam</code>, <code>eco</code> 를 이 줄에 넣기</li><li>모드마다 다른 색 주기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:drive-mode}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="speed-reason.html">속도 이유</a><a href="gap-bar.html">차간 막대</a><a href="phase-label.html">주행 상태 문구</a><a href="driver-monitor.html">DM</a></div>
+</section>

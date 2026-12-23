@@ -1,0 +1,96 @@
+<header class="doc-head">
+  <p class="doc-kicker">Template</p>
+  <h1>C4 화면</h1>
+  <p class="doc-lead">왼쪽 {{value.layout.c4.contentWidth}}px에 속도, 표지판, 회전만 남깁니다. 오른쪽 {{value.layout.c4.railWidth}}px은 손대지 않은 레거시 열입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">{{value.layout.c4.width}}×{{value.layout.c4.height}}</span><span class="doc-tag"><a href="../../simulator/?device=c4&amp;scene=motion" target="_blank" rel="noopener">시뮬레이터<span class="sr-only"> (새 창)</span></a></span></div>
+</header>
+
+<section class="doc-section">
+  <h2>전체 화면</h2>
+  <figure class="hmi-demo" data-device="c4" data-scene="motion" data-play>
+    <figcaption>C3와 같은 장면입니다. 위아래 빛이 없어서 켜짐은 설정속도, 경로, 당근의 색으로 압니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>자리와 부품</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>자리</th><th>부품</th></tr></thead>
+      <tbody>
+        <tr><td>왼쪽 위</td><td><a href="../components/carrot-mark.html">당근</a>, <a href="../components/clock.html">시각·날짜</a></td></tr>
+        <tr><td>위 가운데, 첫 줄</td><td><a href="../components/device-status.html">기기 상태</a>. 디버그 표시를 켠 경우만</td></tr>
+        <tr><td>위 가운데, 둘째 줄</td><td><a href="../components/compute-badge.html">eGPU·Jetson</a>, 남는 폭에 <a href="../components/junction-badge.html">분기 배지</a>와 <a href="../components/link-status.html">NAVI</a></td></tr>
+        <tr><td>오른쪽 위에서 아래로</td><td><a href="../components/speed-limit.html">제한속도</a>, <a href="../components/driver-monitor.html">DM</a>, <a href="../components/turn-guide.html">회전 안내</a></td></tr>
+        <tr><td>왼쪽 아래</td><td><a href="../components/set-speed.html">설정속도</a>와 <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>, <a href="../components/drive-mode.html">기어·주행모드</a>와 <a href="../components/gap-bar.html">차간 막대</a></td></tr>
+        <tr><td>가운데에 잠깐</td><td><a href="../components/alert.html">경고</a>, <a href="../components/auto-signal.html">자동 방향지시등</a>, <a href="../components/phase-label.html"><code>AUTOHOLD</code>·<code>SOFTHOLD</code></a></td></tr>
+        <tr><td>양옆</td><td><a href="../components/side-light.html">옆빛</a>. 오른쪽 빛은 레거시 열 앞에서 끝납니다.</td></tr>
+        <tr><td>도로 위</td><td><a href="../components/road-edge.html">도로 경계</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/path.html">경로</a>, <a href="../components/tire-trajectory.html">타이어 궤적</a>, <a href="../components/blindspot.html">BSD</a>, <a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/radar-target.html">레이더 표시</a></td></tr>
+        <tr><td>오른쪽 열</td><td><a href="../components/side-column.html">C4 오른쪽 열</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>C3에 있지만 C4에는 없는 부품과 그 대신 볼 것은 <a href="../guidelines/device-differences.html">C3와 C4 차이</a>에 있습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>오른쪽 열은 레거시 그대로</h2>
+  <p>신뢰도 공, 신호등, OBD 값이 놓이는 {{value.layout.c4.railWidth}}px 폭의 검은 열입니다. 색, 크기, 자리, 움직임을 원본에서 옮겼고 이 디자인 시스템의 색 규칙을 적용하지 않습니다. 새 부품은 이 열을 침범하지 않습니다.</p>
+  <div class="hmi-states" data-device="c4">
+    <figure data-scene="base" data-at="4"><figcaption>신뢰도 공</figcaption></figure>
+    <figure data-scene="signal" data-at="1"><figcaption>빨간 신호를 보는 동안 공 대신 신호등이 나옵니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>그리는 순서</h2>
+  <ol class="doc-steps">
+    <li><strong>바탕</strong>: 카메라, 위아래 음영</li>
+    <li><strong>도로 위</strong>: 도로 경계, 차선, 경로, 타이어 궤적, BSD, 정지 콘, 앞차 박스, 레이더 표시</li>
+    <li><strong>경고가 있어도 남는 것</strong>: 옆빛, 당근, 시각·날짜, 기기 상태, eGPU·Jetson, NAVI 줄</li>
+    <li><strong>경고</strong>: 작은 안내나 중간 경고가 있으면 여기서 멈춥니다.</li>
+    <li><strong>경고가 없을 때</strong>: 제한속도, 현재속도, 설정속도, 속도 이유, 기어·주행모드, 차간 막대, 자동 방향지시등, 주행 상태 문구, DM, 회전 안내</li>
+    <li><strong>맨 위</strong>: 오른쪽 열. 카메라의 네 모서리도 함께 둥글게 깎습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>부딪힐 때 누가 물러나나</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>겹치는 것</th><th>물러나는 쪽</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td>경고와 운전 정보</td><td>운전 정보</td><td>속도, 표지판, 회전, DM, 앞차 박스, 정지 콘, 레이더 숫자를 모두 숨깁니다. 문구가 읽힐 폭을 만들기 위해서입니다.</td></tr>
+        <tr><td>차선·경로와 글자</td><td>차선과 경로</td><td>C3보다 많은 {{value.road-layer.c4.road}}만큼 덜어냅니다. 화면이 좁아 글자와 도로가 늘 겹칩니다.</td></tr>
+        <tr><td>속도 숫자와 앞차 박스</td><td>앞차 박스</td><td>왼쪽 변이 숫자 오른쪽에서 시작합니다. 오른쪽은 표지판 자리 {{value.lead-box.c4.rightInset}}px을 비웁니다.</td></tr>
+        <tr><td>앞차 거리와 속도 묶음, 회전 거리</td><td>앞차 거리</td><td>둘 사이로 옮깁니다. 자리가 모자라면 회전 거리 앞에서 멈춥니다.</td></tr>
+        <tr><td>세 자리 속도와 도로</td><td>현재속도</td><td>{{value.speed.c4.size}}px에서 {{value.speed.c4.sizeWide}}px로 줄입니다.</td></tr>
+        <tr><td>자동 방향지시등과 속도 이유</td><td>속도 이유</td><td>안내가 떠 있는 동안 숨깁니다.</td></tr>
+        <tr><td>eGPU·Jetson과 NAVI 줄</td><td>NAVI 줄</td><td>남은 폭만 쓰고, 폭이 40px 이하면 뺍니다.</td></tr>
+        <tr><td>긴 경고 문구</td><td>글자 크기</td><td>{{value.alert.c4.minSize}}px까지 줄이고, 그래도 길면 두 줄로 나눕니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>상황에 따라 바뀌는 모습</h2>
+  <div class="hmi-states" data-device="c4">
+    <figure data-scene="lane" data-at="3"><figcaption>laneless. 경로 양쪽에 가장자리 선이 있습니다.</figcaption></figure>
+    <figure data-scene="lane" data-at="8"><figcaption>lanemode. 글자로 알리지 않고 색이 차선까지 닿습니다.</figcaption></figure>
+    <figure data-scene="bsd" data-at="10"><figcaption>BSD 양쪽. 차선 위의 빛과 옆빛이 함께 켜집니다.</figcaption></figure>
+    <figure data-scene="turn" data-at="4"><figcaption>회전 안내. 앞차 거리와 회전 거리가 나란히 섭니다.</figcaption></figure>
+    <figure data-scene="alert" data-at="5"><figcaption>중간 경고. 속도와 표지판이 물러납니다.</figcaption></figure>
+    <figure data-scene="alert" data-at="9"><figcaption>전체 화면 경고. 테두리는 본문 {{value.layout.c4.contentWidth}}px 안에만 두릅니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>C3 화면을 같은 비율로 줄여 넣지 않습니다.</li>
+    <li>오른쪽 열의 색을 본문 색에 맞추지 않습니다.</li>
+    <li>자리가 없는 부품을 작은 글자로 억지로 넣지 않습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="c3.html">C3 화면</a><a href="scenes.html">샘플 장면</a><a href="../components/side-column.html">C4 오른쪽 열</a><a href="../guidelines/device-differences.html">C3와 C4 차이</a></div>
+</section>

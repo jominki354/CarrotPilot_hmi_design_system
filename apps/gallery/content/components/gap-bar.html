@@ -1,0 +1,72 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>차간 막대</h1>
+  <p class="doc-lead">앞차와 얼마나 떨어져 달릴지 고른 단계입니다. 숫자를 읽지 않아도 찬 칸의 수로 압니다.</p>
+  {{component:gap-bar}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="motion" data-at="6" data-only="gap-bar speed set-speed drive-mode" data-crop="0 560 1040 520" data-play>
+    <figcaption>"차간 4 → 2"를 누르면 위의 두 칸이 함께 빠집니다. 크루즈를 켜고 끄는 단계에서는 색이 설정속도와 같이 바뀝니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="gap-bar speed" data-crop="0 740 640 320">
+    <figure data-patch='{"gap":1}'><figcaption>1단계. 가장 가깝습니다.</figcaption></figure>
+    <figure data-patch='{"gap":2}'><figcaption>2단계</figcaption></figure>
+    <figure data-patch='{"gap":3}'><figcaption>3단계</figcaption></figure>
+    <figure data-patch='{"gap":4}'><figcaption>4단계. 가장 멉니다.</figcaption></figure>
+    <figure data-patch='{"gap":3,"state":"override"}'><figcaption>운전자 개입</figcaption></figure>
+    <figure data-patch='{"gap":3,"engaged":false,"state":"disengaged"}'><figcaption>꺼짐. 고른 단계는 남습니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="gap-bar drive-mode speed" data-crop="0 120 240 120">
+    <figure data-patch='{"gap":1}'><figcaption>C4 1단계. 왼쪽부터 찹니다.</figcaption></figure>
+    <figure data-patch='{"gap":3}'><figcaption>C4 3단계</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>항목</th><th>C3</th><th>C4</th></tr></thead>
+      <tbody>
+        <tr><td>방향</td><td>세로. 위로 갈수록 멉니다.</td><td>가로. 오른쪽으로 갈수록 멉니다.</td></tr>
+        <tr><td>자리</td><td>현재속도 오른쪽, 숫자와 같은 높이</td><td>맨 아랫줄, 주행모드 오른쪽</td></tr>
+        <tr><td>칸</td><td>폭 {{value.gap-bar.c3.width}}px</td><td>{{value.gap-bar.c4.width}}px × {{value.gap-bar.c4.height}}px</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>찬 칸</strong>: 켜짐 {{swatch.color.status.engaged}}, 개입 {{swatch.color.status.override}}, 꺼짐 {{swatch.color.text.dim}}. 설정속도와 같은 색입니다.</li>
+    <li><strong>빈 칸</strong>: 아이보리를 진하기 {{value.gap-bar.common.emptyAlpha}} 로 깔아 전체가 네 칸임을 보입니다.</li>
+    <li><strong>어두운 테두리</strong>: 칸마다 둘러 밝은 노면 위에서도 칸이 나뉘어 보입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>칸은 {{value.motion.show}}ms 동안 차고 {{value.motion.hide}}ms 동안 빠집니다.</li>
+    <li>C3에서는 속도가 세 자리가 되면 막대가 한 자리만큼 오른쪽으로 물러납니다. 99.5에서 옮기고 94.5 아래로 내려와야 돌아옵니다.</li>
+    <li>차간 값을 받지 못하면 빈 칸을 그리지 않고 막대 전체를 숨깁니다.</li>
+    <li>이 막대는 운전자가 고른 단계입니다. 지금 유지하려는 거리는 <a href="follow-line.html">TF</a>가, 실제 앞차 거리는 <a href="lead-box.html">앞차 박스</a>가 알립니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>빈 칸도 자리를 지키기</li><li>바뀐 칸만 차고 빠지기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>단계를 숫자로 한 번 더 적기</li><li>가까운 단계를 주의색으로 칠하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:gap-bar}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="speed.html">현재속도</a><a href="set-speed.html">설정속도</a><a href="follow-line.html">TF</a><a href="lead-box.html">앞차 박스</a></div>
+</section>

@@ -1,0 +1,70 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>시동 대기</h1>
+  <p class="doc-lead">시동을 걸기 전의 화면입니다. 카메라도 속도도 없이 무엇을 해야 하는지 한 문장만 남깁니다.</p>
+  {{component:standby}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="base" data-patch='{"started":false,"ignition":false}'>
+    <figcaption>C3 전체 화면</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c4" data-scene="base" data-patch='{"started":false,"ignition":false}'>
+    <figcaption>C4는 두 줄로 나눕니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>문구</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>시동 꺼짐</td><td>시동 대기 · 차량 시동을 켜면 시작됩니다</td><td>시동만 켜면 됩니다.</td></tr>
+        <tr><td>시동은 켜졌지만 시작하지 못함</td><td><code>openpilot can't start</code> · 경고를 확인하세요</td><td>먼저 풀어야 할 문제가 있습니다.</td></tr>
+        <tr><td>녹화 중</td><td>문구는 그대로, 왼쪽 아래 점</td><td>{{swatch.standby.common.recording}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base">
+    <figure data-patch='{"started":false,"ignition":true}'><figcaption>시작하지 못함</figcaption></figure>
+    <figure data-patch='{"started":false,"ignition":false,"recording":true}'><figcaption>녹화 중</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base">
+    <figure data-patch='{"started":false,"ignition":true}'><figcaption>C4 시작하지 못함</figcaption></figure>
+    <figure data-patch='{"started":false,"ignition":false,"recording":true}'><figcaption>C4 녹화 중</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ul>
+    <li><strong>문구</strong>: C3 {{value.standby.c3.size}}px 한 줄, C4 {{value.standby.c4.size}}px 두 줄. {{swatch.standby.common.color}} 로 화면 가운데에 놓습니다.</li>
+    <li><strong>바탕</strong>: {{swatch.color.canvas}} 한 색입니다.</li>
+    <li><strong>C4 가운데</strong>: 오른쪽 띠를 뺀 본문 폭의 가운데입니다. <a href="side-column.html">C4 오른쪽 열</a>은 이때도 남습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>시동을 걸기 전에는 이 부품만 그립니다. 시각, 기기 상태, <a href="alert.html">경고</a>도 나오지 않습니다.</li>
+    <li>시작하면 바로 주행 화면으로 바뀝니다. 넘어가는 움직임은 없습니다.</li>
+    <li>문구는 화면 언어를 따라 바뀝니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>할 일을 한 문장으로</li><li>시작하지 못하면 문구로 구분</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>로고나 시작 화면 넣기</li><li>속도 자리에 <code>--</code> 채워 두기</li><li>기다리는 동안 움직이는 그림 두기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:standby}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="clock.html">시각·날짜</a><a href="alert.html">경고</a><a href="side-column.html">C4 오른쪽 열</a><a href="../guidelines/language.html">언어</a></div>
+</section>

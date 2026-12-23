@@ -1,0 +1,60 @@
+<header class="doc-head">
+  <p class="doc-kicker">Templates</p>
+  <h1>템플릿 개요</h1>
+  <p class="doc-lead">부품을 모두 모은 실제 화면입니다. 부품 하나로는 보이지 않는 것, 곧 자리와 그리는 순서와 부딪힐 때 누가 물러나는지를 다룹니다.</p>
+  <div class="doc-tags"><span class="doc-tag">C3 2160×1080</span><span class="doc-tag">C4 536×240</span><span class="doc-tag">장면 <!-- hub:scene-count --></span></div>
+</header>
+
+<section class="doc-section">
+  <h2>같은 순간, 두 화면</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="turn" data-play>
+    <figcaption>C3. 회전 안내, 차로 안내, 제한속도가 아래쪽에 나란히 섭니다.</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c4" data-scene="turn" data-play>
+    <figcaption>C4. 회전은 화살표와 거리만 남기고 차로 안내는 뺍니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>문서</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>문서</th><th>다루는 것</th><th>직접 보기</th></tr></thead>
+      <tbody>
+        <tr><td><a href="c3.html">C3 화면</a></td><td>자리마다 놓인 부품, 그리는 순서, 겹칠 때의 규칙</td><td><a href="../../simulator/?device=c3&amp;scene=motion" target="_blank" rel="noopener">C3 시뮬레이터<span class="sr-only"> (새 창)</span></a></td></tr>
+        <tr><td><a href="c4.html">C4 화면</a></td><td>좁은 화면에서 남긴 것과 뺀 것, 레거시 오른쪽 열</td><td><a href="../../simulator/?device=c4&amp;scene=motion" target="_blank" rel="noopener">C4 시뮬레이터<span class="sr-only"> (새 창)</span></a></td></tr>
+        <tr><td><a href="scenes.html">샘플 장면</a></td><td>상황별 장면 <!-- hub:scene-count -->개와 볼 것</td><td><a href="../../simulator/?device=both&amp;scene=motion" target="_blank" rel="noopener">두 화면 함께<span class="sr-only"> (새 창)</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>두 화면이 함께 지키는 것</h2>
+  <ul>
+    <li><strong>왼쪽 아래는 속도</strong>: 설정속도와 이유, 현재속도, 기어와 주행모드 순서로 위에서 아래로 놓습니다.</li>
+    <li><strong>가운데는 도로</strong>: 도로 위 그림과 잠깐 나오는 문구 말고는 두지 않습니다.</li>
+    <li><strong>영상이 맨 아래</strong>: 경고가 가장 클 때도 도로가 보입니다.</li>
+    <li><strong>도로 그림이 글자에 양보</strong>: 글자와 겹치는 차선과 경로는 그 자리만 옅어집니다. 글자 뒤에 판을 깔지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>화면이 바뀌는 큰 갈림길</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상황</th><th>화면</th></tr></thead>
+      <tbody>
+        <tr><td>시동을 걸기 전</td><td><a href="../components/standby.html">시동 대기</a>만 나옵니다. C4는 오른쪽 열이 함께 있습니다.</td></tr>
+        <tr><td>주행 중</td><td>켜져 있든 꺼져 있든 같은 자리에 같은 부품이 있고 색만 달라집니다.</td></tr>
+        <tr><td>작은 안내, 중간 경고</td><td>C3는 문구를 더하고, C4는 속도와 표지판을 치우고 문구를 놓습니다.</td></tr>
+        <tr><td>전체 화면 경고</td><td>두 기기 모두 도로 위 그림과 경고만 남깁니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="../foundations/layout.html">배치</a><a href="../guidelines/device-differences.html">C3와 C4 차이</a><a href="../components/index.html">컴포넌트 전체 보기</a></div>
+</section>

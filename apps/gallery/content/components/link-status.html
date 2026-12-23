@@ -1,0 +1,80 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>GPS·NAVI·ROUTE·APN</h1>
+  <p class="doc-lead">안내와 감속이 되려면 무엇이 이어져 있어야 하는지 보여 줍니다. 네 낱말은 늘 같은 자리에 있고, 이어진 것만 밝습니다.</p>
+  {{component:link-status}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="motion" data-at="3" data-only="link-status" data-crop="540 60 1080 270" data-play>
+    <figcaption>"NAVI·ROUTE·APN 켜짐"에서 세 낱말이 밝아지며 뒤에서 빛이 한 번 번집니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>낱말</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>표기</th><th>밝아지는 때</th><th>같은 자리의 다른 표기</th></tr></thead>
+      <tbody>
+        <tr><td><code>GPS</code></td><td>위치를 잡음</td><td>없음</td></tr>
+        <tr><td><code>NAVI</code></td><td>내비가 연결됨</td><td>차량 내비만 있으면 <code>vNAVI</code></td></tr>
+        <tr><td><code>ROUTE</code></td><td>따라갈 경로가 있음</td><td>없음</td></tr>
+        <tr><td><code>APN</code></td><td>연결된 앱의 내비 정보까지 쓰는 중</td><td>앱만 연결되면 <code>APM</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="link-status" data-crop="680 90 800 140">
+    <figure data-patch='{"gpsHasFix":false,"navi":"","routeActive":false,"activeCarrot":0}'><figcaption>모두 꺼짐. 자리는 그대로입니다.</figcaption></figure>
+    <figure data-patch='{"gpsHasFix":true,"navi":"","routeActive":false,"activeCarrot":0}'><figcaption><code>GPS</code> 만</figcaption></figure>
+    <figure data-patch='{"gpsHasFix":true,"vehicleNaviAvailable":true,"routeActive":false,"activeCarrot":1}'><figcaption>차량 내비와 앱 연결</figcaption></figure>
+    <figure data-patch='{"gpsHasFix":true,"navi":"NAVI","routeActive":true,"activeCarrot":2}'><figcaption>모두 켜짐</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>C4</h2>
+  <p>C4에는 네 칸을 둘 폭이 없습니다. 시각 옆 둘째 줄에 있는 것만 이어 적습니다. 꺼진 낱말은 적지 않습니다.</p>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="link-status clock compute-badge" data-crop="80 0 396 80">
+    <figure data-patch='{"navi":"NAVI"}'><figcaption>내비 연결</figcaption></figure>
+    <figure data-patch='{"navi":"NAVI","egpu":{"label":"eGPU","state":"active"}}'><figcaption>앞에 <a href="compute-badge.html">eGPU·Jetson</a>이 있으면 그 뒤에 섭니다.</figcaption></figure>
+    <figure data-patch='{"navi":"NAVI","junctionBadge":"중앙IC","carrotRoadName":"중앙대로"}'><figcaption>분기 이름, 내비, 도로 이름 순서입니다.</figcaption></figure>
+  </div>
+  <ul>
+    <li>순서는 비전 상태, <a href="junction-badge.html">분기 배지</a>, 내비, 도로 이름입니다. 도로 이름은 디버그 표시를 켰을 때만 나옵니다.</li>
+    <li><a href="speed-limit.html">제한속도</a> 앞에서 끝나고, 넘치면 줄임표로 자릅니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ul>
+    <li><strong>글자</strong>: C3 {{value.link-status.c3.size}}px, C4 {{value.link-status.c4.size}}px. 켜짐 {{swatch.link-status.common.on}}, 꺼짐 {{swatch.link-status.common.off}} 진하기 {{value.link-status.common.offAlpha}}.</li>
+    <li><strong>칸의 폭</strong>: <code>NAVI</code> 와 <code>vNAVI</code> 처럼 바뀌는 낱말은 긴 쪽으로 폭을 잡습니다.</li>
+    <li><strong>켜질 때의 빛</strong>: 낱말 뒤에서 아이보리 빛이 번지고 {{value.motion.on}}ms 안에 사라집니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>C3에서는 꺼진 낱말도 빼지 않습니다. 무엇이 빠졌는지가 곧 정보입니다.</li>
+    <li>글자는 {{value.motion.show}}ms 동안 밝아지고 {{value.motion.hide}}ms 동안 옅어집니다. 꺼질 때는 빛이 없습니다.</li>
+    <li>끊긴 것은 경고가 아닙니다. 옅어질 뿐 색이 바뀌지 않습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>밝기로만 켜짐과 꺼짐을 구분</li><li>표기는 레거시 그대로</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>연결된 낱말을 초록으로 칠하기</li><li>안테나나 위성 그림 붙이기</li><li>끊긴 낱말을 빨강으로 칠하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:link-status}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="turn-guide.html">회전 안내</a><a href="junction-badge.html">분기 배지</a><a href="device-status.html">기기 상태</a><a href="../foundations/terminology.html">용어</a></div>
+</section>

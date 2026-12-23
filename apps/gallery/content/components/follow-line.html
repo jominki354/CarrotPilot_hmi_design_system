@@ -1,0 +1,56 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>TF</h1>
+  <p class="doc-lead">당근이 앞차와 두려는 간격을 노면에 가로선으로 긋습니다. 앞차 박스의 아래 변이 이 선에 가까울수록 원하는 간격에 가깝습니다.</p>
+  {{component:follow-line}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="tf" data-at="8" data-only="follow-line path lead-box" data-crop="360 380 1440 700" data-play>
+    <figcaption>목표 간격이 16m와 32m 사이를 오갑니다. 멀어져서 앞차 거리 숫자와 겹치면 선을 뺐다가 다시 가까워지면 긋습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="tf" data-at="1" data-only="follow-line path lead-box" data-crop="480 430 1200 560">
+    <figure data-patch='{"tFollowM":14}'><figcaption>가까운 목표. 선을 끊고 <code>TF 14</code>를 적습니다.</figcaption></figure>
+    <figure data-patch='{"tFollowM":30,"leadOne":null}'><figcaption>먼 목표, 앞차 없음. 글자가 들어갈 폭이 없어 선만 긋습니다.</figcaption></figure>
+    <figure data-patch='{"tFollowM":30}'><figcaption>같은 목표, 앞차 있음. 거리 숫자와 겹쳐 선을 뺍니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>선</strong>: 길 가운데에서 양쪽으로 {{value.follow-line.common.half}}m, 굵기 {{value.follow-line.c3.stroke}}px. 어두운 선을 밑에 깔아 밝은 노면에서도 보입니다.</li>
+    <li><strong>글자</strong>: <code>TF</code>와 미터 단위의 거리입니다. 소수점 없이 반올림합니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>C3에만 있습니다. 목표 간격이 2m보다 클 때만 그립니다.</li>
+    <li>차체가 흔들려도 떨지 않습니다. 원래 자리에서 {{value.follow-line.c3.hold}}px 넘게 벗어나야 움직이기 시작합니다.</li>
+    <li><a href="lane-mode.html">lanemode·laneless</a> 글자와 가까워지면 선이 옅어지고, 겹치면 사라집니다.</li>
+    <li><a href="lead-box.html">앞차 박스</a>의 아래 변이나 거리 숫자와 겹치면 선과 글자를 함께 뺍니다.</li>
+    <li><a href="stop-cone.html">정지 콘</a>과 겹치면 글자를 빼고 선만 콘 양옆으로 나눠 긋습니다.</li>
+    <li>색은 아이보리 하나입니다. 간격이 모자란 위험은 앞차 박스가 알립니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>노면 위 실제 거리에 긋기</li><li>앞차 거리와 겹치면 TF가 물러나기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차간 단계를 여기에 다시 적기. 단계는 <a href="gap-bar.html">차간 막대</a>가 보여 줍니다.</li><li>목표보다 가깝다고 선을 붉게 바꾸기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:follow-line}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="lead-box.html">앞차 박스</a><a href="gap-bar.html">차간 막대</a><a href="path.html">경로</a><a href="../foundations/terminology.html">용어</a></div>
+</section>

@@ -1,0 +1,108 @@
+<header class="doc-head">
+  <p class="doc-kicker">Template</p>
+  <h1>C3 화면</h1>
+  <p class="doc-lead">네 모서리와 위아래 가운데에 정보를 두고 도로를 비웁니다. 도로 위에는 실제 자리에 붙는 그림만 올립니다.</p>
+  <div class="doc-tags"><span class="doc-tag">{{value.layout.c3.width}}×{{value.layout.c3.height}}</span><span class="doc-tag"><a href="../../simulator/?device=c3&amp;scene=motion" target="_blank" rel="noopener">시뮬레이터<span class="sr-only"> (새 창)</span></a></span></div>
+</header>
+
+<section class="doc-section">
+  <h2>전체 화면</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="motion" data-play>
+    <figcaption>모두 꺼진 상태에서 하나씩 켭니다. 단계를 누르면 그 순간으로 갑니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>자리와 부품</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>자리</th><th>부품</th></tr></thead>
+      <tbody>
+        <tr><td>왼쪽 위</td><td><a href="../components/clock.html">시각·날짜</a></td></tr>
+        <tr><td>위 가운데</td><td><a href="../components/device-status.html">기기 상태</a>, 그 아래 <a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td>오른쪽 위</td><td><a href="../components/carrot-mark.html">당근</a>, 양옆에 <a href="../components/tire-pressure.html">타이어 공기압</a>, 아래에 <a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
+        <tr><td>위쪽 문구 자리</td><td><a href="../components/alert.html">경고</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
+        <tr><td>왼쪽 아래</td><td><a href="../components/junction-badge.html">분기 배지</a>, <a href="../components/set-speed.html">설정속도</a>와 <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>와 <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/drive-mode.html">기어·주행모드</a>와 <a href="../components/driver-monitor.html">DM</a></td></tr>
+        <tr><td>아래 가운데</td><td><a href="../components/lane-guide.html">차로 안내</a>, 바로 위에 <a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
+        <tr><td>오른쪽 아래</td><td><a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a> 순서로 오른쪽에서 왼쪽으로</td></tr>
+        <tr><td>화면 끝</td><td>위아래에 <a href="../components/state-glow.html">조향·크루즈 빛</a>, 양옆에 <a href="../components/side-light.html">옆빛</a></td></tr>
+        <tr><td>도로 위</td><td><a href="../components/road-edge.html">도로 경계</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/path.html">경로</a>, <a href="../components/tire-trajectory.html">타이어 궤적</a>, <a href="../components/blindspot.html">BSD</a>, <a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/phase-label.html">주행 상태 문구</a>, <a href="../components/radar-target.html">레이더 표시</a>, <a href="../components/follow-line.html">TF</a>, <a href="../components/second-lead.html">앞앞차</a></td></tr>
+        <tr><td>바탕</td><td><a href="../components/camera.html">카메라</a>, <a href="../components/scrim.html">위아래 음영</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>그리는 순서</h2>
+  <p>아래에서 위로 쌓습니다. 도로 위 글자끼리 부딪히면 먼저 그린 쪽이 자리를 갖고 나중 것이 비킵니다.</p>
+  <ol class="doc-steps">
+    <li><strong>바탕</strong>: 카메라, 위아래 음영</li>
+    <li><strong>노면</strong>: 도로 경계, 차선, 경로, 타이어 궤적</li>
+    <li><strong>옆차</strong>: BSD. 노면 그림보다 덜 덜어내려고 따로 그립니다.</li>
+    <li><strong>앞쪽</strong>: 정지 콘, 앞차 박스, 주행 상태 문구</li>
+    <li><strong>자리를 피하는 것</strong>: 레이더 표시, TF, 앞앞차, 쏠림 글자와 눈금</li>
+    <li><strong>빛</strong>: 조향·크루즈 빛, 옆빛. 글자보다 아래라 글자색이 물들지 않습니다.</li>
+    <li><strong>위쪽</strong>: 시각·날짜, 당근, 타이어 공기압, 기기 상태, GPS·NAVI·ROUTE·APN, eGPU·Jetson, 분기 배지</li>
+    <li><strong>왼쪽 아래</strong>: DM, 현재속도, 설정속도, 속도 이유, 기어·주행모드, 차간 막대</li>
+    <li><strong>안내</strong>: lanemode·laneless, 차로 안내, 회전 안내, 제한속도, 신호등</li>
+    <li><strong>맨 위</strong>: 경고, 자동 방향지시등</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>부딪힐 때 누가 물러나나</h2>
+  <div class="hmi-states" data-device="c3">
+    <figure data-scene="turn" data-at="4" data-patch='{"trafficState":1,"trafficStateCarrot":1}'><figcaption>차로 안내와 회전 안내가 함께 있어 신호등이 제한속도 위로 올라갑니다.</figcaption></figure>
+    <figure data-scene="tire" data-at="3"><figcaption>쏠림 글자가 앞차 거리와 laneless 사이 빈자리에 들어갑니다.</figcaption></figure>
+  </div>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>겹치는 것</th><th>물러나는 쪽</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td>차선·경로와 글자</td><td>차선과 경로</td><td>글자 자리만 {{value.road-layer.c3.road}}만큼 덜어냅니다. BSD는 {{value.road-layer.c3.blindspot}}, 앞차 테두리는 {{value.road-layer.c3.lead}}입니다.</td></tr>
+        <tr><td>차선·경로와 앞차</td><td>차선과 경로</td><td>박스 안을 {{value.road-layer.common.holeStrength}}만큼 비웁니다.</td></tr>
+        <tr><td>위쪽 문구와 앞차 박스</td><td>앞차 박스</td><td>윗변을 문구 아래로 내립니다. 앞차를 놓치지 않게 화면 위에서 580px까지만 내립니다.</td></tr>
+        <tr><td>차로 안내와 앞차 박스</td><td>앞차 박스</td><td>아래 변을 바닥에서 {{value.lead-box.c3.floorOverLanes}}px 위까지만 내립니다.</td></tr>
+        <tr><td>앞차 거리와 TF</td><td>TF</td><td>선과 글자를 뺍니다.</td></tr>
+        <tr><td>차로 안내와 신호등</td><td>신호등</td><td>제한속도 위로 올립니다.</td></tr>
+        <tr><td>차로 안내와 lanemode·laneless</td><td>lanemode·laneless</td><td>차로 칸 바로 위로 올립니다. 안내가 없으면 바닥 줄에 섭니다.</td></tr>
+        <tr><td>차로 안내와 회전 안내</td><td>회전 안내</td><td>글자를 놓는 폭을 줄입니다.</td></tr>
+        <tr><td>세 자리 속도와 차간 막대</td><td>차간 막대</td><td>99.5에서 한 칸 오른쪽으로 옮기고 94.5 아래에서 돌아옵니다.</td></tr>
+        <tr><td>타이어 공기압과 당근</td><td>당근</td><td>숫자 폭만큼 안쪽으로 들어옵니다.</td></tr>
+        <tr><td>경고와 자동 방향지시등</td><td>자동 방향지시등</td><td>경고가 한 줄이면 {{value.auto-signal.c3.yUnderAlert}}px, 두 줄이면 {{value.auto-signal.c3.yUnderTwoLines}}px 높이로 내려갑니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>상황에 따라 바뀌는 모습</h2>
+  <div class="hmi-states" data-device="c3">
+    <figure data-scene="lane" data-at="3"><figcaption>laneless. 경로에 가장자리 선이 있고 아래 글자가 <code>laneless</code>입니다.</figcaption></figure>
+    <figure data-scene="lane" data-at="8"><figcaption>lanemode. 색이 양쪽 차선까지 닿고 차선 둘레에 띠가 생깁니다.</figcaption></figure>
+    <figure data-scene="bsd" data-at="6"><figcaption>BSD. 차선 위의 빛과 화면 끝의 옆빛이 함께 켜집니다.</figcaption></figure>
+    <figure data-scene="alert" data-at="5"><figcaption>중간 경고. DM만 숨고 나머지는 그대로입니다.</figcaption></figure>
+    <figure data-scene="alert" data-at="9"><figcaption>전체 화면 경고. 문구와 테두리, 경로, 차선, BSD만 남습니다.</figcaption></figure>
+    <figure data-scene="base" data-patch='{"engaged":false,"state":"disengaged","latActive":false,"setSpeedKph":null}'><figcaption>모두 꺼짐. 부품은 제자리에 있고 엠버만 사라집니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>크기와 여백</h2>
+  <ul>
+    <li>좌우 여백은 {{value.layout.c3.padX}}px, 아래 기준선은 {{value.layout.c3.bottom}}px, 속도 묶음은 {{value.layout.c3.speedBottom}}px입니다.</li>
+    <li>카메라와 도로 위 그림은 {{value.layout.c3.viewWidth}}px×{{value.layout.c3.viewHeight}}px로 계산한 뒤 화면 가득 키웁니다. 둘을 같은 배율로 키우므로 차선이 영상에서 어긋나지 않습니다.</li>
+    <li>글자는 가장 작은 것도 {{value.font.c3.tag}}px입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>테두리나 상자로 구역을 나누지 않습니다.</li>
+    <li>꺼졌다고 부품을 없애지 않습니다. 켤 때마다 화면이 새로 짜이면 눈이 자리를 다시 찾아야 합니다.</li>
+    <li>가운데 도로 위에 늘 떠 있는 글자를 두지 않습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="c4.html">C4 화면</a><a href="scenes.html">샘플 장면</a><a href="../foundations/layout.html">배치</a><a href="../guidelines/alert-priority.html">경고 우선순위</a></div>
+</section>

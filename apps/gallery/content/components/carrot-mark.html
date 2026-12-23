@@ -1,0 +1,80 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>당근</h1>
+  <p class="doc-lead">C3와 C4에서 하는 일이 다릅니다. C3의 당근은 켤 수 있는지를 알리는 고정된 그림이고, C4의 당근은 실제 핸들만큼 돌며 조향 상태를 색으로 알립니다.</p>
+  {{component:carrot-mark}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c4" data-scene="curve" data-only="carrot-mark" data-crop="0 0 320 160" data-play>
+    <figcaption>C4. 굽은 길에서 핸들 각도만큼 돌아갑니다. 초록은 조향이 켜졌다는 뜻입니다.</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="carrot-mark state-glow" data-crop="960 0 1200 300" data-patch='{"showTpms":0}'>
+    <figcaption>C3. 오른쪽 위에 서 있고 돌지 않습니다. 조향이 켜졌는지는 화면 위쪽의 <a href="state-glow.html">빛</a>이 알립니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>C4 상태</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>모양</th><th>색</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>조향 켜짐</td><td>핸들과 가운데 당근</td><td>{{swatch.carrot-mark.common.on}}</td><td>당근이 핸들을 돌립니다.</td></tr>
+        <tr><td>힘 한계</td><td>같음</td><td>{{swatch.carrot-mark.common.limit}}</td><td>쓸 수 있는 조향 힘의 {{value.carrot-mark.c4.limitAt}}배를 넘었습니다.</td></tr>
+        <tr><td>조향 꺼짐</td><td>같음</td><td>{{swatch.carrot-mark.common.off}}</td><td>핸들은 운전자가 돌립니다.</td></tr>
+        <tr><td><code>lanemode</code></td><td>핸들 양옆에 차선 두 줄</td><td>핸들과 같음</td><td>차선을 기준으로 달립니다.</td></tr>
+        <tr><td>핸들 잡기 경고</td><td>경고용 핸들 그림</td><td>주황</td><td>지금 핸들을 잡아야 합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="carrot-mark" data-crop="0 0 120 72">
+    <figure data-patch='{"latActive":true,"steeringAngleDeg":0}'><figcaption>조향 켜짐</figcaption></figure>
+    <figure data-patch='{"latActive":true,"steeringAngleDeg":-40}'><figcaption>오른쪽으로 40도</figcaption></figure>
+    <figure data-patch='{"latActive":true,"steeringAngleDeg":-40,"torque":0.95}'><figcaption>힘 한계</figcaption></figure>
+    <figure data-patch='{"latActive":false,"steeringAngleDeg":0}'><figcaption>조향 꺼짐</figcaption></figure>
+    <figure data-patch='{"latActive":true,"steeringAngleDeg":-40,"activeLaneLine":true}'><figcaption><code>lanemode</code>. 차선은 돌지 않습니다.</figcaption></figure>
+    <figure data-patch='{"steeringAngleDeg":0,"alert":{"text1":"핸들을 잡아주세요","text2":"","size":2,"status":1,"visual":1,"type":""}}'><figcaption>핸들 잡기 경고</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>C3 상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="carrot-mark" data-crop="1840 0 320 200">
+    <figure data-patch='{"showTpms":0}'><figcaption>켜져 있거나 켤 수 있음</figcaption></figure>
+    <figure data-patch='{"showTpms":0,"engageable":false,"engaged":false,"state":"disengaged"}'><figcaption>지금 켤 수 없음. 진하기 {{value.carrot-mark.c3.dimAlpha}}</figcaption></figure>
+    <figure data-patch='{"showTpms":0,"experimentalMode":true}'><figcaption>실험 모드. 그림이 바뀝니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ul>
+    <li><strong>C3 그림</strong>: {{value.carrot-mark.c3.size}}px. 뒤에 판 대신 어두운 그림자를 둡니다. <a href="tire-pressure.html">타이어 공기압</a>을 켜면 숫자 자리만큼 왼쪽으로 들어옵니다.</li>
+    <li><strong>C4 핸들</strong>: {{value.carrot-mark.c4.size}}px. 테두리만 상태 색을 띠고 가운데 당근 색은 그대로입니다. 둘레에 어두운 외곽선이 있습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>C4의 회전은 조향각 그대로입니다. 줄이거나 부풀리지 않습니다.</li>
+    <li>C4의 힘은 짧게 튀는 값에 색이 깜박이지 않도록 부드럽게 따라가며 판단합니다.</li>
+    <li>C4에서 작은 경고와 중간 경고가 떠도 당근은 남습니다. 전체 화면 경고에서는 두 기기 모두 숨깁니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>C4는 핸들 테두리 색 하나로 조향 상태를 알리기</li><li>C3는 켤 수 없을 때 옅게</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>C3 당근을 돌리거나 상태 색으로 칠하기</li><li>크루즈 상태를 당근에 섞기</li><li>조향각을 숫자로 함께 적기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:carrot-mark}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="state-glow.html">조향·크루즈 빛</a><a href="lane-mode.html">lanemode·laneless</a><a href="tire-pressure.html">타이어 공기압</a><a href="../guidelines/device-differences.html">C3와 C4 차이</a></div>
+</section>

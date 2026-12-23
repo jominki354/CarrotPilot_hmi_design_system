@@ -1,0 +1,73 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>주행 상태 문구</h1>
+  <p class="doc-lead">차가 멈춰 있거나 신호 앞에서 속도를 줄일 때 지금 무엇을 하는 중인지 한 줄로 적습니다. 평소에는 아무것도 없습니다.</p>
+  {{component:phase-label}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="signal" data-only="phase-label path" data-crop="360 380 1440 700" data-play>
+    <figcaption>빨간불에 멈춰 기다리다가 초록불에 출발합니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>문구와 우선순위</h2>
+  <p>한 번에 하나만 나옵니다. 조건이 겹치면 표의 위쪽이 이깁니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>문구</th><th>언제</th><th>색</th><th>기기</th></tr></thead>
+      <tbody>
+        <tr><td><code>AUTOHOLD</code></td><td>차의 오토홀드가 브레이크를 잡고 있음</td><td>아이보리</td><td>C3, C4</td></tr>
+        <tr><td><code>SOFTHOLD</code></td><td>당근이 멈춘 채 브레이크를 잡고 있음</td><td>아이보리</td><td>C3, C4</td></tr>
+        <tr><td><code>CARROT</code></td><td>당근 크루즈로 달림</td><td>아이보리</td><td>C3</td></tr>
+        <tr><td><code>Signal Error</code></td><td>신호 앞에 서 있는데 신호 값을 믿을 수 없음</td><td>앰버</td><td>C3</td></tr>
+        <tr><td><code>Signal Ready</code></td><td>신호 앞에 멈춤. 2km/h 미만</td><td>앰버</td><td>C3</td></tr>
+        <tr><td><code>Signal slowing</code></td><td>신호를 보고 줄이는 중</td><td>앰버</td><td>C3</td></tr>
+        <tr><td><code>E2E주행중</code></td><td>모델 판단(E2E)으로 속도를 정해 달림</td><td>아이보리</td><td>C3</td></tr>
+        <tr><td><code>신호 감속 준비</code></td><td>신호 앞 감속을 준비함</td><td>앰버</td><td>C3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="signal" data-at="1" data-only="phase-label" data-crop="580 560 1000 360">
+    <figure data-patch='{"xState":3}'><figcaption>신호 앞에 멈춤</figcaption></figure>
+    <figure data-patch='{"xState":3,"longTrafficState":1000}'><figcaption>신호 값을 믿을 수 없음</figcaption></figure>
+    <figure data-patch='{"xState":3,"speedKph":32,"vEgoMps":8.9}'><figcaption>신호를 보고 줄이는 중</figcaption></figure>
+    <figure data-patch='{"xState":6}'><figcaption>신호 앞 감속 준비</figcaption></figure>
+    <figure data-patch='{"xState":4}'><figcaption>모델 판단으로 달리는 중</figcaption></figure>
+    <figure data-patch='{"xState":0,"softHoldActive":true}'><figcaption>멈춘 채 브레이크를 잡음</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-scene="hold" data-at="1">
+    <figure data-device="c3" data-only="phase-label lead-box" data-crop="280 170 1600 840"><figcaption>C3에서 앞차가 있을 때. 박스 안쪽, 거리 바로 위로 옮깁니다.</figcaption></figure>
+    <figure data-device="c4"><figcaption>C4. 앞차 박스 가운데에 {{value.phase-label.c4.size}}px로 적습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>C3에서 앞차가 없으면 도로 가운데 {{value.phase-label.c3.restY}}px 높이에 {{value.phase-label.c3.size}}px로 적습니다.</li>
+    <li>앞차가 있는데 문구가 박스보다 넓으면 박스 위로 올립니다. 위에도 자리가 없으면 거리 위에 그대로 둡니다.</li>
+    <li>C4는 멈춰 있을 때만 적습니다. 앞차 박스가 있으면 그 가운데, 없으면 화면 가운데입니다. 달리는 중의 단계는 적지 않고, <a href="alert.html">경고</a>가 뜨면 이 문구도 숨깁니다.</li>
+    <li>문구는 레거시 표기 그대로이며 화면 언어를 바꿔도 번역하지 않습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>주행 단계가 평소와 다를 때만 적기</li><li>신호 때문에 멈추거나 줄이는 문구만 앰버로 쓰기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>"정상 주행 중" 같은 문구를 늘 띄우기</li><li>문구 두 개를 함께 보이기</li><li>문구를 깜박이기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:phase-label}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="traffic-light.html">신호등</a><a href="drive-mode.html">기어·주행모드</a><a href="lead-box.html">앞차 박스</a><a href="../foundations/terminology.html">용어</a></div>
+</section>

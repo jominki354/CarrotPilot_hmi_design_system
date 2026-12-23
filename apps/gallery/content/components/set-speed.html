@@ -1,0 +1,73 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>설정속도</h1>
+  <p class="doc-lead">크루즈에 맞춰 둔 속도입니다. 숫자는 목표가 얼마인지, 색은 지금 누가 운전하는지를 말합니다. 현재속도 바로 위에 두어 두 값을 한 번에 비교합니다.</p>
+  {{component:set-speed}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="setsp" data-only="set-speed speed" data-crop="0 560 1040 520" data-play>
+    <figcaption>80, 90, 100, 90으로 바뀔 때마다 숫자 뒤에서 빛이 한 번 번지고 식습니다. 끝에는 크루즈가 꺼져 <code>--</code> 가 됩니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>모양</th><th>색</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>켜짐</td><td>숫자</td><td>{{swatch.set-speed.common.on}}</td><td>당근이 이 속도를 목표로 달립니다.</td></tr>
+        <tr><td>운전자 개입</td><td>숫자</td><td>{{swatch.set-speed.common.override}}</td><td>운전자가 직접 조작하는 중입니다. 목표는 그대로 남아 있습니다.</td></tr>
+        <tr><td>꺼짐</td><td>가로줄 두 개</td><td>{{swatch.set-speed.common.off}}</td><td>크루즈가 꺼졌거나 받은 값이 없습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="set-speed speed" data-crop="0 600 800 400">
+    <figure data-patch='{"setSpeedKph":80}'><figcaption>켜짐</figcaption></figure>
+    <figure data-patch='{"setSpeedKph":80,"state":"override"}'><figcaption>운전자 개입</figcaption></figure>
+    <figure data-patch='{"engaged":false,"state":"disengaged"}'><figcaption>꺼짐</figcaption></figure>
+    <figure data-patch='{"setSpeedKph":110}'><figcaption>세 자리. 크기는 그대로입니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="set-speed speed" data-crop="0 60 300 150">
+    <figure data-patch='{"setSpeedKph":80}'><figcaption>C4 켜짐, {{value.set-speed.c4.size}}px</figcaption></figure>
+    <figure data-patch='{"engaged":false,"state":"disengaged"}'><figcaption>C4 꺼짐</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>숫자</strong>: C3 {{value.set-speed.c3.size}}px, C4 {{value.set-speed.c4.size}}px. 현재속도보다 작아 두 숫자를 헷갈리지 않습니다.</li>
+    <li><strong>자리</strong>: 현재속도와 왼쪽 끝을 맞추고 바로 위에 놓습니다. 오른쪽에는 <a href="speed-reason.html">속도 이유</a>가 이어집니다.</li>
+    <li><strong>바뀐 순간의 빛</strong>: 숫자가 {{swatch.set-speed.common.flash}} 로 밝아지고 뒤에 엠버 빛이 번진 뒤 {{value.motion.change}}ms 동안 식습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>소수점 없이 반올림한 값만 적습니다. 이름표와 단위는 적지 않습니다.</li>
+    <li>크루즈가 꺼지면 마지막 값을 남기지 않고 <code>--</code> 로 바꿉니다. 자리는 그대로 지킵니다.</li>
+    <li>빛은 값이 바뀔 때와 <code>--</code> 에서 숫자가 될 때만 납니다. 꺼질 때는 나지 않습니다.</li>
+    <li>감속 중에도 이 숫자는 바꾸지 않습니다. 실제로 따르는 속도는 속도 이유에 따로 적습니다.</li>
+    <li>C4는 <a href="alert.html">경고</a>가 뜨면 현재속도와 함께 숨깁니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>값이 없으면 같은 자리에 <code>--</code></li><li>바뀐 순간에 빛 한 번</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>감속 속도로 설정속도를 덮어쓰기</li><li>제한속도를 넘었다고 색 바꾸기</li><li>켜져 있는 동안 계속 빛내기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  <p>속도 묶음 표는 현재속도, 설정속도, 기어가 함께 쓰는 줄 간격입니다.</p>
+  {{tokens:set-speed}}
+  {{tokens:speed-block}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="speed.html">현재속도</a><a href="speed-reason.html">속도 이유</a><a href="state-glow.html">조향·크루즈 빛</a><a href="../foundations/states.html">상태</a></div>
+</section>

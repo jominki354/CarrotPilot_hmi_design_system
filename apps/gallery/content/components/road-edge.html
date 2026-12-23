@@ -1,0 +1,59 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>도로 경계</h1>
+  <p class="doc-lead">달릴 수 있는 땅이 끝나는 자리입니다. 차선처럼 굵은 띠가 아니라 가는 선과 바깥으로 사라지는 결로 그려서, 차선 하나가 더 있는 것처럼 보이지 않습니다.</p>
+  {{component:road-edge}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="lane" data-at="3" data-only="road-edge lane-line" data-crop="0 380 2160 700" data-play>
+    <figcaption>밤길. 왼쪽 중앙분리대와 오른쪽 길가를 따라 가는 선이 이어지고, 선 바깥으로만 번집니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="lane" data-at="4" data-only="road-edge" data-crop="0 640 760 420">
+    <figure data-patch='{"roadEdgeStds":[0.3,0.3]}'><figcaption>모델이 확신함. 가장 진합니다.</figcaption></figure>
+    <figure data-patch='{"roadEdgeStds":[1.2,1.2]}'><figcaption>확신이 줄어든 만큼 옅어집니다.</figcaption></figure>
+    <figure data-patch='{"roadEdgeStds":[2.5,2.5]}'><figcaption>자신 없음. {{value.road-edge.common.confidenceMin}}까지만 옅어지고 사라지지는 않습니다.</figcaption></figure>
+  </div>
+  <figure class="hmi-demo" data-device="c4" data-scene="lane" data-at="0" data-only="road-edge" data-crop="0 0 476 240">
+    <figcaption>C4, 왼쪽 중앙분리대의 경계. 밝은 결만 {{value.road-edge.c4.rim}}px로 가늘어지고 나머지는 같습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>경계선</strong>: 도로가 끝나는 자리에 가는 선을 긋습니다. 실제 거리로 그려 멀수록 얇아집니다.</li>
+    <li><strong>밝은 결</strong>: 경계선 위에 C3 {{value.road-edge.c3.rim}}px, C4 {{value.road-edge.c4.rim}}px 선을 얹습니다. 굵기가 거리와 상관없어 먼 곳에서도 끊기지 않습니다.</li>
+    <li><strong>바깥 번짐</strong>: 도로 바깥쪽으로 {{value.road-edge.common.reach}}m까지 번지며 사라집니다. 어느 쪽이 도로인지 방향으로 압니다.</li>
+    <li><strong>어두운 밑띠</strong>: 밝은 노면에서도 선이 보이게 {{value.road-edge.common.underAlpha}} 진하기로 깝니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>색은 늘 {{swatch.road-edge.common.color}} 하나입니다. 켜짐, 꺼짐, 경고에 따라 바뀌지 않습니다.</li>
+    <li>왼쪽과 오른쪽의 진하기를 따로 정합니다. 한쪽만 자신 없으면 그쪽만 옅어집니다.</li>
+    <li>모델의 확신이 흔들려도 깜박이지 않게 진하기는 {{value.road-edge.common.settle}}ms에 걸쳐 따라갑니다.</li>
+    <li>먼 끝은 끊기지 않고 서서히 사라집니다. 가장 멀리는 95m까지 그립니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>바깥으로만 번지게 하기</li><li>자신 없으면 색이 아니라 진하기로 알리기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차선과 같은 흰색이나 굵기 쓰기</li><li>도로 끝을 빨갛게 칠해 위험처럼 보이게 하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:road-edge}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="lane-line.html">차선</a><a href="path.html">경로</a><a href="../foundations/states.html">상태</a></div>
+</section>

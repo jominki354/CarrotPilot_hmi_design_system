@@ -1,0 +1,59 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>BSD</h1>
+  <p class="doc-lead">옆 차로에 차가 있으면 그쪽 차선에서 빛이 피어오릅니다. 넘어가면 안 되는 선이 어디인지 바로 보이고, 빛이 비쳐서 옆차도 그대로 보입니다.</p>
+  {{component:blindspot}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="bsd" data-only="blindspot lane-line" data-crop="0 380 2160 700" data-play>
+    <figcaption>왼쪽, 오른쪽, 양쪽 순서입니다. 켜질 때 빛의 앞머리가 내 차 옆에서 앞으로 번집니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="bsd" data-at="8" data-only="blindspot lane-line" data-crop="180 480 1080 600">
+    <figure data-patch='{"leftBlindspot":true,"rightBlindspot":false,"blindspot":{"left":{"oem":true,"vision":false},"right":{"oem":false,"vision":false}}}'><figcaption>주의. 차량 센서와 카메라 중 하나만 잡았습니다.</figcaption></figure>
+    <figure data-patch='{"leftBlindspot":true,"rightBlindspot":false,"blindspot":{"left":{"oem":true,"vision":true},"right":{"oem":false,"vision":false}}}'><figcaption>위험. 둘이 함께 잡았습니다.</figcaption></figure>
+    <figure data-patch='{"leftBlindspot":true,"rightBlindspot":false,"blindspot":{"left":{"oem":true,"vision":false},"right":{"oem":false,"vision":false}},"laneLineProbs":[0.1,0.1,0.98,0.6]}'><figcaption>차선을 놓침. 길 가운데에서 {{value.blindspot.common.pathOffset}}m 옆에 세웁니다.</figcaption></figure>
+  </div>
+  <figure class="hmi-demo" data-device="c4" data-scene="bsd" data-at="10" data-only="blindspot lane-line" data-crop="0 0 476 240">
+    <figcaption>C4, 양쪽. 왼쪽은 주의, 오른쪽은 위험입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>바닥 선</strong>: C3 {{value.blindspot.c3.line}}px, C4 {{value.blindspot.c4.line}}px. 차선에서 바깥으로 {{value.blindspot.common.laneOffset}}m 띄워 차선 자체는 가리지 않습니다.</li>
+    <li><strong>올라가는 빛</strong>: {{value.blindspot.common.rise}}m 높이까지 겹겹이 쌓여 위로 갈수록 사라집니다. 옆차의 아래쪽만 스칩니다.</li>
+    <li><strong>길이</strong>: 내 차 옆 {{value.blindspot.common.near}}m에서 앞으로 {{value.blindspot.common.far}}m까지. 멀수록 옅습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>방향지시등을 켜지 않아도 나옵니다. 차가 옆에 있는 동안 계속 켜져 있고 깜박이지 않습니다.</li>
+    <li>꺼질 때는 {{value.motion.hide}}ms에 걸쳐 옅어집니다.</li>
+    <li>글자와 겹치는 곳도 일부를 남깁니다. C3는 {{value.road-layer.c3.blindspot}}, C4는 {{value.road-layer.c4.blindspot}}만큼만 덜어냅니다.</li>
+    <li>전체 화면 <a href="alert.html">경고</a>에서도 남습니다. 핸들을 잡고 피할 때 옆차가 있는지 알아야 합니다.</li>
+    <li>같은 사실을 화면 끝의 <a href="side-light.html">옆빛</a>이 함께 알립니다. BSD는 어디인지, 옆빛은 어느 쪽인지를 맡습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>차선 높이의 낮은 빛으로 그치기</li><li>차선이 휘면 빛도 함께 휘기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>옆 차로를 통째로 색칠하기</li><li>위로 솟은 벽처럼 그려 옆차를 가리기</li><li>옆차까지의 거리를 숫자로 적기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:blindspot}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="side-light.html">옆빛</a><a href="lane-line.html">차선</a><a href="../foundations/glow.html">빛</a><a href="../foundations/states.html">상태</a></div>
+</section>

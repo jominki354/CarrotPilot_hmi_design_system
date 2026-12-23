@@ -1,0 +1,73 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>eGPU·Jetson</h1>
+  <p class="doc-lead">바깥에 단 연산 장치가 일하고 있는지 알립니다. 글자 앞 점의 모양과 색이 상태를 말하고, 장치가 없으면 아무것도 나오지 않습니다.</p>
+  {{component:compute-badge}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="egpu" data-only="compute-badge carrot-mark tire-pressure" data-crop="1200 0 960 340" data-play>
+    <figcaption>당근 바로 아래에 놓입니다. 문구가 길면 오른쪽 끝을 지키며 왼쪽으로 늘어나고, 그래도 넘치면 두 줄이 됩니다.</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c4" data-scene="egpu" data-only="compute-badge clock device-status" data-crop="80 0 396 100" data-play>
+    <figcaption>C4는 시각 오른쪽 둘째 줄입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>점</th><th>색</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>작동</td><td>꽉 찬 점</td><td>{{swatch.compute-badge.common.active}}</td><td>연산 장치가 일하는 중입니다.</td></tr>
+        <tr><td>준비됨</td><td>빈 고리</td><td>{{swatch.compute-badge.common.ready}}</td><td>쓸 수 있지만 아직 일하지 않습니다.</td></tr>
+        <tr><td>준비 중</td><td>일부가 열린 고리</td><td>{{swatch.compute-badge.common.busy}}</td><td>켜지거나 내려받는 중입니다.</td></tr>
+        <tr><td>할 일 남음</td><td>빈 고리</td><td>{{swatch.compute-badge.common.busy}}</td><td><code>eGPU REBOOT</code> 처럼 운전자가 해 줄 일이 있습니다.</td></tr>
+        <tr><td>오류</td><td>꽉 찬 점</td><td>{{swatch.compute-badge.common.error}}</td><td>쓸 수 없습니다. 글자에 <code>ERROR</code> 가 붙습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="compute-badge carrot-mark" data-crop="1680 0 480 250">
+    <figure data-patch='{"showTpms":0,"egpu":{"label":"eGPU","state":"active"}}'><figcaption>작동</figcaption></figure>
+    <figure data-patch='{"showTpms":0,"egpu":{"label":"eGPU","state":"ready"}}'><figcaption>준비됨</figcaption></figure>
+    <figure data-patch='{"showTpms":0,"egpu":{"label":"eGPU","state":"loading"}}'><figcaption>준비 중</figcaption></figure>
+    <figure data-patch='{"showTpms":0,"egpu":{"label":"eGPU","state":"compile_pending"}}'><figcaption>할 일 남음</figcaption></figure>
+    <figure data-patch='{"showTpms":0,"egpu":{"label":"eGPU","state":"error"}}'><figcaption>오류</figcaption></figure>
+    <figure data-patch='{"showTpms":0,"egpu":{"label":"jetSON","state":"active"}}'><figcaption><code>jetSON</code> 작동</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ul>
+    <li><strong>글자</strong>: C3 {{value.compute-badge.c3.size}}px, C4 {{value.compute-badge.c4.size}}px. 장치 이름은 레거시 표기 그대로입니다.</li>
+    <li><strong>점</strong>: 반지름 C3 {{value.compute-badge.c3.dot}}px, C4 {{value.compute-badge.c4.dot}}px. 둘레에 어두운 테두리가 있습니다.</li>
+    <li><strong>폭</strong>: C3는 점까지 합쳐 {{value.compute-badge.c3.maxWidth}}px 안에서 씁니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>색이 겹치는 상태는 점의 모양으로 나눕니다. 준비 중과 할 일 남음은 같은 색이고 고리가 열렸는지가 다릅니다.</li>
+    <li>고리는 돌지 않습니다. 진행률이 있으면 받은 문구의 숫자로만 알립니다.</li>
+    <li>C3에서 <a href="alert.html">경고</a>나 <a href="auto-signal.html">자동 방향지시등</a> 문구가 뜨면 그 옆 남는 자리에 한 줄로 들어갈 때만 남고, 들어가지 않으면 숨습니다.</li>
+    <li>C3에서는 {{value.motion.show}}ms 동안 나타나고 {{value.motion.hide}}ms 동안 사라집니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>모양과 색을 함께 바꾸기</li><li>장치가 없으면 비워 두기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>준비 중에 고리를 돌리기</li><li>작동을 초록으로 칠하기</li><li>장치의 성능 수치를 함께 적기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:compute-badge}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="device-status.html">기기 상태</a><a href="carrot-mark.html">당근</a><a href="link-status.html">GPS·NAVI·ROUTE·APN</a><a href="../guidelines/accessibility.html">접근성</a></div>
+</section>

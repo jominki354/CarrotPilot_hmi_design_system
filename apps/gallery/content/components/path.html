@@ -1,0 +1,73 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>경로</h1>
+  <p class="doc-lead">당근이 가려는 길입니다. 색이 들어와 있으면 당근이 운전 중이고, 회색이면 운전자가 운전합니다. 숫자를 읽지 않아도 노면 색만으로 압니다.</p>
+  {{component:path}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="onoff" data-only="path" data-crop="0 380 2160 700" data-play>
+    <figcaption>켜지면 빛 한 덩어리가 내 차에서 앞으로 나아가고, 꺼지면 앞에서 돌아옵니다. 한 번 지나가고 멈춥니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="lane" data-at="4" data-only="path lane-line" data-crop="360 480 1440 600">
+    <figure data-patch='{}'><figcaption>켜짐</figcaption></figure>
+    <figure data-patch='{"state":"override","steeringPressed":true}'><figcaption>운전자 개입. 밝고 옅은 색입니다.</figcaption></figure>
+    <figure data-patch='{"engaged":false,"state":"disengaged"}'><figcaption>꺼짐. 길 모양은 남습니다.</figcaption></figure>
+    <figure data-patch='{"brakeLights":true}'><figcaption>브레이크등 켜짐. 가장자리 선만 붉어집니다.</figcaption></figure>
+    <figure data-patch='{"activeLaneLine":true}'><figcaption>lanemode. 채움이 양쪽 차선까지 닿고 가장자리 선이 없습니다.</figcaption></figure>
+    <figure data-patch='{"activeLaneLine":true,"laneLineProbs":[0.06,0.1,0.99,0.92]}'><figcaption>lanemode지만 차선 하나를 놓침. laneless 모양으로 돌아갑니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="lane" data-at="4" data-only="path lane-line" data-crop="0 0 476 240">
+    <figure data-patch='{}'><figcaption>C4, laneless</figcaption></figure>
+    <figure data-patch='{"activeLaneLine":true}'><figcaption>C4, lanemode. 글자가 없어 이 모양이 유일한 단서입니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>색</th><th>채움 · 가까운 곳에서 먼 곳</th></tr></thead>
+      <tbody>
+        <tr><td>켜짐</td><td>{{swatch.path.common.on}}</td><td>{{value.path.common.fillOnNear}} · {{value.path.common.fillOnMid}} · {{value.path.common.fillOnFar}}</td></tr>
+        <tr><td>운전자 개입</td><td>{{swatch.path.common.override}}</td><td>{{value.path.common.fillHoldNear}} · {{value.path.common.fillHoldMid}} · {{value.path.common.fillHoldFar}}</td></tr>
+        <tr><td>꺼짐</td><td>{{swatch.path.common.off}}</td><td>{{value.path.common.fillOffNear}} · {{value.path.common.fillOffMid}} · {{value.path.common.fillOffFar}}</td></tr>
+        <tr><td>브레이크등</td><td>{{swatch.path.common.brake}}</td><td>채움은 그대로, 가장자리 선만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>채움</strong>: 노면이 비치는 옅은 면입니다. 가장자리로 갈수록 진해져 길의 폭이 느껴집니다.</li>
+    <li><strong>가장자리 선</strong>: C3 {{value.path.c3.rail}}px, C4 {{value.path.c4.rail}}px. laneless에서만 그립니다.</li>
+    <li><strong>끝</strong>: 앞차가 있으면 앞차 {{value.path.common.leadGap}}m 앞에서 멈춥니다. 앞차가 2m 안쪽이면 이 규칙을 쓰지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>색은 크루즈가 켜졌는지로 정합니다. 크루즈만 켜져 있어도 물들고, 조향만 켜져 있으면 꺼진 색입니다. 조향과 크루즈를 나누어 보는 곳은 <a href="state-glow.html">조향·크루즈 빛</a>입니다.</li>
+    <li>켜질 때 빛은 {{value.motion.on}}ms, 꺼질 때는 {{value.motion.off}}ms 동안 한 번 지나갑니다. 운전자가 개입하거나 놓을 때는 빛 없이 색만 바뀝니다.</li>
+    <li>lanemode에서 브레이크등은 경로가 아니라 <a href="lane-line.html">차선</a> 둘레의 띠가 알립니다.</li>
+    <li>글자와 겹치는 곳은 C3 {{value.road-layer.c3.road}}, C4 {{value.road-layer.c4.road}}만큼 덜어냅니다. 앞차 박스 안은 거의 모두 비웁니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>꺼져도 길 모양을 남겨 모델이 보고 있음을 알리기</li><li>노면의 물체가 비쳐 보이는 진하기로 채우기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>가속과 감속을 길 색의 무지개로 나타내기</li><li>길 위에서 무늬가 계속 흐르게 하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:path}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="lane-line.html">차선</a><a href="lane-mode.html">lanemode·laneless</a><a href="state-glow.html">조향·크루즈 빛</a><a href="tire-trajectory.html">타이어 궤적</a></div>
+</section>

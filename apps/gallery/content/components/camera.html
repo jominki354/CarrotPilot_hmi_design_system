@@ -1,0 +1,65 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>카메라</h1>
+  <p class="doc-lead">화면 전체를 채우는 전방 영상입니다. 배경이 아니라 가장 중요한 정보라서, 다른 부품은 모두 이 영상 위에 얇게 얹습니다.</p>
+  {{component:camera}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="lane" data-only="camera" data-hide="scrim" data-play>
+    <figcaption>밤길. 영상만 그렸습니다. 전조등이 닿지 않는 노면도 조금 밝게 펴서 보여 줍니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="camera" data-hide="scrim" data-crop="0 0 476 240">
+    <figure data-patch='{}'><figcaption>C4 주행 중. 색을 줄이고 대비를 올려 위에 그린 표시가 도드라집니다.</figcaption></figure>
+    <figure data-patch='{"engaged":false,"state":"disengaged"}'><figcaption>C4 꺼짐. 영상의 색을 그대로 두고 조금만 어둡게 합니다.</figcaption></figure>
+  </div>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>C3</th><th>C4</th></tr></thead>
+      <tbody>
+        <tr><td>켜짐, 운전자 개입</td><td>감마 {{value.camera.common.gamma}}</td><td>색 {{value.camera.c4.saturation}}, 대비 {{value.camera.c4.contrast}}, 감마 {{value.camera.common.gamma}}</td></tr>
+        <tr><td>꺼짐</td><td>켜짐과 같음</td><td>밝기 {{value.camera.c4.idleBrightness}}. 색과 감마는 손대지 않음</td></tr>
+        <tr><td>영상이 아직 없음</td><td colspan="2">위쪽 {{swatch.camera.common.sky}}, 아래쪽 {{swatch.camera.common.ground}}. 높이 {{value.camera.common.horizon}}에서 갈립니다.</td></tr>
+        <tr><td>시동 전</td><td colspan="2">그리지 않습니다. <a href="standby.html">시동 대기</a> 화면이 나옵니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>자리</strong>: C3는 화면 전체, C4는 왼쪽 {{value.layout.c4.contentWidth}}px입니다. C4의 나머지는 <a href="side-column.html">오른쪽 열</a>이 씁니다.</li>
+    <li><strong>맞춤</strong>: 카메라 보정값으로 영상을 놓고, 도로 위 그림도 같은 계산으로 놓습니다. 그래서 차선과 경로가 실제 노면에 붙습니다.</li>
+    <li><strong>밝기 곡선</strong>: 감마로 어두운 쪽을 폅니다. 밝은 하늘은 거의 그대로입니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>영상은 언제나 맨 아래에 그립니다. 전체 화면 <a href="alert.html">경고</a>에서도 남습니다.</li>
+    <li>C4는 속도에 따라 보는 범위가 달라집니다. 10m/s까지는 0.8배로 넓게 보고, 30m/s에서 1배가 될 때까지 조금씩 당깁니다.</li>
+    <li>C3는 실험 모드에서 10m/s보다 느릴 때 광각 카메라에 맞춰 계산합니다.</li>
+    <li>밝기 처리는 장면을 읽어 바꾸지 않습니다. 터널을 드나들어도 같은 곡선을 씁니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>영상과 도로 위 그림을 같은 계산으로 놓기</li><li>영상이 없으면 하늘과 땅의 옅은 바탕만 두기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>영상을 흐리게 하거나 전체를 어둡게 하기</li><li>글자를 읽히게 하려고 영상 위에 어두운 판 깔기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:camera}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="scrim.html">위아래 음영</a><a href="../guidelines/camera-visibility.html">카메라 영상 가리지 않기</a><a href="../guidelines/device-differences.html">C3와 C4 차이</a></div>
+</section>

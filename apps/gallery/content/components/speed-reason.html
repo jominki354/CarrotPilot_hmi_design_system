@@ -1,0 +1,75 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>속도 이유</h1>
+  <p class="doc-lead">차가 설정속도와 다르게 달리면 운전자는 왜 그런지부터 궁금해합니다. 설정속도 바로 오른쪽에 이유 한 마디와 지금 따르는 속도를 적습니다.</p>
+  {{component:speed-reason}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="curve" data-only="speed-reason set-speed speed" data-crop="0 560 1040 520" data-play>
+    <figcaption>설정속도는 80 그대로이고 이유만 <code>curve</code>, <code>ramp</code>, <code>vturn</code> 으로 바뀝니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>종류</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>표기</th><th>뜻</th><th>색</th></tr></thead>
+      <tbody>
+        <tr><td><code>vturn</code></td><td>굽은 길이라 속도를 줄임</td><td>{{swatch.speed-reason.common.caution}}</td></tr>
+        <tr><td><code>cam</code></td><td>단속 카메라 때문에 속도를 줄임</td><td>감속이면 {{swatch.speed-reason.common.caution}}, 내비가 준 속도이면 {{swatch.speed-reason.common.color}}</td></tr>
+        <tr><td><code>curve</code>, <code>ramp</code></td><td>앞에 있는 굽은 길, 진출입로에 맞춘 속도</td><td>{{swatch.speed-reason.common.caution}}</td></tr>
+        <tr><td><code>eco</code></td><td>연비 때문에 목표 속도를 조절함</td><td>{{swatch.speed-reason.common.color}}</td></tr>
+        <tr><td><code>NAVI</code>, <code>vNAVI</code></td><td>이유의 이름 없이 내비나 차량 내비가 속도만 준 경우</td><td>{{swatch.speed-reason.common.color}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="speed-reason set-speed" data-crop="0 580 760 220">
+    <figure data-patch='{"override":{"active":true,"speedKph":54,"label":"vturn","colorMode":2}}'><figcaption>굽은 길 감속</figcaption></figure>
+    <figure data-patch='{"override":{"active":true,"speedKph":60,"label":"cam","colorMode":2}}'><figcaption>단속 카메라 감속</figcaption></figure>
+    <figure data-patch='{"override":null,"curveSpeedKph":52,"curveIsRamp":true}'><figcaption>진출입로</figcaption></figure>
+    <figure data-patch='{"override":{"active":true,"speedKph":83,"label":"eco","colorMode":1}}'><figcaption>감속이 아닌 조절. 주의색을 쓰지 않습니다.</figcaption></figure>
+    <figure data-patch='{"override":{"active":true,"speedKph":70,"label":"","colorMode":4}}'><figcaption>이름 없이 내비가 준 속도</figcaption></figure>
+    <figure data-patch='{"override":null}'><figcaption>이유가 없으면 비워 둡니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="speed-reason set-speed speed" data-crop="0 60 300 150">
+    <figure data-patch='{"override":{"active":true,"speedKph":60,"label":"cam","colorMode":2}}'><figcaption>C4 감속, {{value.speed-reason.c4.size}}px</figcaption></figure>
+    <figure data-patch='{"override":{"active":true,"speedKph":83,"label":"eco","colorMode":1}}'><figcaption>C4 <code>eco</code></figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>이유</strong>: 레거시 표기 그대로의 짧은 영어 한 마디입니다.</li>
+    <li><strong>속도</strong>: 지금 따르는 속도를 반올림해 뒤에 붙입니다. 받은 속도가 없으면 이유만 적습니다.</li>
+    <li><strong>크기와 자리</strong>: C3 {{value.speed-reason.c3.size}}px, C4 {{value.speed-reason.c4.size}}px. 설정속도와 아래쪽을 맞추고 오른쪽으로 C3 {{value.speed-reason.c3.gap}}px, C4 {{value.speed-reason.c4.gap}}px 띄웁니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>한 번에 하나만 적습니다. 지금 실제로 따르는 속도가 있으면 그것이 먼저이고, 없을 때만 <code>curve</code> 와 <code>ramp</code> 를 적습니다.</li>
+    <li>주의색은 속도를 줄일 때만 씁니다.</li>
+    <li>C3에서는 {{value.motion.show}}ms 동안 나타나고 {{value.motion.hide}}ms 동안 사라집니다. 첫 장면부터 읽히는 진하기로 시작합니다.</li>
+    <li>C4는 폭이 좁아 <a href="auto-signal.html">자동 방향지시등</a> 문구가 있는 동안 자리를 내줍니다.</li>
+  </ul>
+  <div class="doc-callout"><strong>주행모드와 다릅니다.</strong> <code>eco</code> 는 지금 목표 속도를 조절하는 이유이고, 맨 아랫줄의 연비는 운전자가 고른 <a href="drive-mode.html">주행모드</a>입니다. 뜻이 달라 자리를 나눕니다.</div>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>설정속도 옆에 이유와 속도를 한 덩어리로</li><li>이유가 없으면 아무것도 적지 않기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li><code>vturn</code> 이나 <code>cam</code> 을 번역하거나 대문자로 바꾸기</li><li>이유를 두 개 이상 나란히 적기</li><li>감속할 때 위험색 쓰기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:speed-reason}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="set-speed.html">설정속도</a><a href="drive-mode.html">기어·주행모드</a><a href="speed-limit.html">제한속도</a><a href="../foundations/terminology.html">용어</a></div>
+</section>

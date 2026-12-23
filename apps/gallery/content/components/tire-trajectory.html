@@ -1,0 +1,73 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>타이어 궤적</h1>
+  <p class="doc-lead">바퀴가 지나갈 자리를 길 위에 두 줄로 놓습니다. 차가 차로 안에서 어느 쪽으로 쏠렸는지, 그대로 가면 바퀴가 차선에 얼마나 가까운지 보여 줍니다.</p>
+  {{component:tire-trajectory}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="tire" data-only="tire-trajectory path lane-line" data-crop="360 480 1440 600" data-play>
+    <figcaption>왼쪽으로 쏠렸다가 오른쪽으로 쏠립니다. 차선에 가까워진 쪽만 색이 바뀝니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="tire" data-only="tire-trajectory path lane-line" data-crop="360 480 1440 600">
+    <figure data-at="0"><figcaption>가운데. 두 줄 모두 아이보리이고 글자는 <code>C</code>입니다.</figcaption></figure>
+    <figure data-at="3"><figcaption>왼쪽으로 쏠림, 주의. 왼쪽 줄과 눈금의 점이 앰버입니다.</figcaption></figure>
+    <figure data-at="3" data-patch='{"laneLineProbs":[0.84,0.1,0.99,0.88]}'><figcaption>위험. 왼쪽 차선을 놓쳐 차로 폭을 {{value.tire-trajectory.common.laneWidth}}m로 보고 계산한 경우입니다.</figcaption></figure>
+  </div>
+  <figure class="hmi-demo" data-device="c4" data-scene="tire" data-at="3" data-only="tire-trajectory path lane-line" data-crop="0 0 476 240">
+    <figcaption>C4. 바퀴 무늬와 쏠림 글자 없이 두 줄만 그립니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>자국 두 줄</strong>: 길 가운데에서 {{value.tire-trajectory.common.offset}}m씩 떨어져 있습니다. <a href="path.html">경로</a>를 따라 휘고 경로와 같은 곳에서 끝납니다.</li>
+    <li><strong>바퀴 무늬</strong>: C3에서 {{value.tire-trajectory.common.treadFar}}m까지 그립니다. C4는 화면이 작아 뭉개지므로 넣지 않습니다.</li>
+    <li><strong>쏠림 글자</strong>: C3에서 <code>L 0.53m</code>처럼 방향과 거리를 적습니다. 0.04m 안쪽이면 <code>C</code>입니다.</li>
+    <li><strong>눈금</strong>: 글자 아래 {{value.tire-trajectory.c3.gaugeWidth}}px 줄 위에서 점이 쏠린 쪽으로 움직입니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>색이 바뀌는 기준</h2>
+  <p>쏠린 거리를 차 옆에서 차선까지 남은 폭과 비교합니다. 남은 폭은 차로 반폭에서 차 반폭 {{value.tire-trajectory.common.carHalf}}m를 뺀 값입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>기준</th><th>색</th></tr></thead>
+      <tbody>
+        <tr><td>보통</td><td>남은 폭의 {{value.tire-trajectory.common.cautionAt}}배 이하</td><td>{{swatch.tire-trajectory.common.color}}</td></tr>
+        <tr><td>주의</td><td>{{value.tire-trajectory.common.cautionAt}}배 초과</td><td>{{swatch.tire-trajectory.common.caution}}</td></tr>
+        <tr><td>위험</td><td>{{value.tire-trajectory.common.dangerAt}}배 초과</td><td>{{swatch.tire-trajectory.common.danger}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>기기 설정에서 켠 경우에만 나옵니다. 주행 상태와는 상관없습니다.</li>
+    <li>쏠림 글자는 앞차 거리 아래 빈자리에 놓습니다. 다른 글자를 피할 자리가 없으면 글자와 눈금만 빠지고 자국은 남습니다.</li>
+    <li>글자 색은 늘 아이보리입니다. 색은 자국과 눈금의 점이 맡습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>가까워진 쪽 한 줄만 색 바꾸기</li><li>색을 못 봐도 <code>L</code>, <code>R</code>과 점의 자리로 알 수 있게 하기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차선을 넘었다고 알리는 경고로 쓰기. 그 일은 <a href="alert.html">경고</a>가 합니다.</li><li>바퀴 무늬를 굴러가듯 움직이기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:tire-trajectory}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="path.html">경로</a><a href="lane-line.html">차선</a><a href="../foundations/states.html">상태</a></div>
+</section>

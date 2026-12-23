@@ -1,0 +1,58 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>현재속도</h1>
+  <p class="doc-lead">화면에서 가장 큰 숫자입니다. 운전자가 가장 자주 확인하는 값이라 찾지 않아도 보이는 크기로, 늘 같은 자리에 둡니다.</p>
+  {{component:speed}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="fast" data-only="speed set-speed gap-bar drive-mode" data-crop="0 480 1080 600" data-play>
+    <figcaption>96과 128 사이를 오갑니다. 세 자리가 되어도 왼쪽 끝은 그대로이고 옆의 차간 막대만 한 번 자리를 옮깁니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="speed" data-crop="0 640 900 440">
+    <figure data-patch='{"speedKph":0}'><figcaption>정지. 0을 그대로 적습니다.</figcaption></figure>
+    <figure data-patch='{"speedKph":68}'><figcaption>두 자리</figcaption></figure>
+    <figure data-patch='{"speedKph":128}'><figcaption>세 자리. C3는 크기를 바꾸지 않습니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="speed" data-crop="0 90 300 150">
+    <figure data-patch='{"speedKph":68}'><figcaption>C4 두 자리, {{value.speed.c4.size}}px</figcaption></figure>
+    <figure data-patch='{"speedKph":128}'><figcaption>C4 세 자리, {{value.speed.c4.sizeWide}}px로 한 단계 줄입니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>숫자</strong>: C3 {{value.speed.c3.size}}px, C4 {{value.speed.c4.size}}px. 굵기는 가장 굵은 {{value.font.weight.value}}입니다.</li>
+    <li><strong>자리마다 같은 폭</strong>: 가장 넓은 숫자의 폭을 한 칸으로 씁니다. 1이 와도 옆 숫자가 밀리지 않습니다.</li>
+    <li><strong>외곽선과 옅은 그림자</strong>: 뒤에 판을 깔지 않고 <a href="../foundations/legibility.html">외곽선</a>으로 읽히게 합니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>소수점 없이 반올림한 값만 적습니다. 단위는 적지 않습니다.</li>
+    <li>색은 늘 아이보리입니다. 과속은 <a href="speed-limit.html">제한속도</a>가, 감속 이유는 <a href="speed-reason.html">속도 이유</a>가 알립니다.</li>
+    <li>차간 막대는 100 근처에서 오락가락하지 않도록 99.5에서 물러나고 94.5 아래로 내려와야 돌아옵니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>왼쪽 아래 같은 자리에 고정</li><li>값이 바뀌면 숫자만 교체</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>숫자를 굴리거나 깜박이는 효과</li><li>속도에 따라 색을 바꾸기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:speed}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="set-speed.html">설정속도</a><a href="gap-bar.html">차간 막대</a><a href="../foundations/typography.html">글자</a></div>
+</section>

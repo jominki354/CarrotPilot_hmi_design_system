@@ -1,0 +1,61 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>앞앞차</h1>
+  <p class="doc-lead">앞차에 가려 잘 보이지 않는 그 앞의 차입니다. 앞차보다 먼저 멈추는 차를 미리 알 수 있게 자리와 거리만 작게 적습니다.</p>
+  {{component:second-lead}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="lead2" data-only="second-lead lead-box" data-crop="480 270 1200 600" data-play>
+    <figcaption>앞차 박스 안쪽의 작은 박스가 앞앞차입니다. 거리는 앞차 박스 위로 비켜 적습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="lead2" data-at="4" data-only="second-lead lead-box" data-crop="680 340 900 520">
+    <figure data-patch='{"leadTwo":{"dRel":26,"yRel":0,"radar":true,"status":true}}'><figcaption>가까이 붙은 앞앞차. 두 박스가 겹치지만 선의 진하기가 다릅니다.</figcaption></figure>
+    <figure data-patch='{"leadTwo":{"dRel":55,"yRel":0,"radar":true,"status":true}}'><figcaption>멀리 있는 앞앞차. 박스는 반폭 {{value.second-lead.c3.minHalf}}px보다 작아지지 않습니다.</figcaption></figure>
+    <figure data-patch='{"leadTwo":{"dRel":23,"yRel":0,"radar":true,"status":true}}'><figcaption>앞차와 {{value.second-lead.common.minGap}}m 안쪽. 같은 차를 두 번 잡은 것으로 보고 그리지 않습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>앞차 박스와 다른 점</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>항목</th><th>앞차 박스</th><th>앞앞차</th></tr></thead>
+      <tbody>
+        <tr><td>색</td><td>거리에 따라 아이보리, 앰버, 크림슨</td><td>늘 {{swatch.second-lead.common.color}}</td></tr>
+        <tr><td>아래 변 진하기</td><td>{{value.lead-box.common.strokeBottom}}</td><td>{{value.second-lead.c3.strokeBottom}}</td></tr>
+        <tr><td>거리 글자</td><td>{{value.lead-box.c3.digitMin}}px에서 {{value.lead-box.c3.digitMax}}px, 박스 아래쪽</td><td>{{value.second-lead.c3.size}}px, 박스 위쪽</td></tr>
+        <tr><td>처음 잡을 때</td><td>한 번 조임</td><td>움직임 없음</td></tr>
+        <tr><td>기기</td><td>C3, C4</td><td>C3만. C4는 폭이 모자라 앞차 하나만 봅니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>가까워져도 주의나 위험 색을 쓰지 않습니다. 당근이 따라가는 차는 앞차이고, 위험 색은 그 차 하나에만 씁니다.</li>
+    <li>거리 글자는 앞차의 박스와 다른 글자를 피해 위로 올립니다. 세 번 옮겨도 빈자리가 없으면 글자를 빼고 박스만 남깁니다.</li>
+    <li>숫자는 앞차와 같은 {{value.lead-box.common.digitInterval}}ms 간격으로 바뀝니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>앞차보다 옅은 선과 작은 글자</li><li>두 거리의 자리를 위와 아래로 나누기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>앞차와 앞앞차 사이 거리를 따로 계산해 적기</li><li>세 번째, 네 번째 차까지 박스로 감싸기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:second-lead}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="lead-box.html">앞차 박스</a><a href="radar-target.html">레이더 표시</a><a href="../guidelines/device-differences.html">C3와 C4 차이</a></div>
+</section>

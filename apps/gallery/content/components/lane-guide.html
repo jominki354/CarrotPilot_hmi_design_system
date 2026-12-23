@@ -1,0 +1,75 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>차로 안내</h1>
+  <p class="doc-lead">앞 교차로의 차로를 왼쪽부터 그대로 늘어놓고, 가야 할 차로만 밝게 뒤집습니다. 운전자는 몇 번째 칸이 밝은지만 보면 됩니다.</p>
+  {{component:lane-guide}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="turn" data-at="3" data-only="lane-guide lane-mode turn-guide" data-crop="560 540 1600 540" data-play>
+    <figcaption>다섯 차로 가운데 맨 오른쪽으로 가라는 안내입니다. 바로 왼쪽 직진 차로도 갈 수 있어 화살표가 밝습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>칸</th><th>바탕</th><th>화살표</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>갈 차로</td><td>{{swatch.lane-guide.common.pick}}</td><td>{{swatch.lane-guide.common.pickInk}}</td><td>안내가 고른 차로입니다.</td></tr>
+        <tr><td>갈 수 있는 차로</td><td>어두운 바탕</td><td>{{swatch.lane-guide.common.open}}</td><td>가려는 방향으로 갈 수 있지만 고른 차로는 아닙니다.</td></tr>
+        <tr><td>갈 수 없는 차로</td><td>어두운 바탕</td><td>{{swatch.lane-guide.common.closed}}</td><td>가려는 방향으로 이어지지 않습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="lane-guide lane-mode" data-crop="640 780 880 300">
+    <figure data-patch='{"laneInfo":{"count":3,"turnInfo":[2,8,40],"available":[0,8,8],"etcInfo":[0,128,0]}}'><figcaption>세 차로. 가운데로 직진</figcaption></figure>
+    <figure data-patch='{"laneInfo":{"count":5,"turnInfo":[3,2,8,8,32],"available":[2,2,0,0,0],"etcInfo":[0,128,0,0,0]}}'><figcaption>다섯 차로. 둘째 칸으로 좌회전</figcaption></figure>
+    <figure data-patch='{"laneInfo":{"count":8,"turnInfo":[2,2,8,8,8,8,24,32],"available":[0,0,8,8,8,8,8,0],"etcInfo":[0,0,0,128,128,0,0,0]}}'><figcaption>여덟 차로. 칸이 좁아지고 고른 차로는 둘입니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>화살표</h2>
+  <p>방향은 여섯 가지이고 한 칸에 여러 방향을 겹쳐 그립니다. 모르는 값이면 화살표 대신 짧은 가로줄을 둡니다.</p>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="lane-guide" data-crop="640 900 880 180">
+    <figure data-patch='{"laneInfo":{"count":6,"turnInfo":[1,2,4,8,16,32],"available":[1,2,4,8,16,32],"etcInfo":[0,0,0,0,0,0]}}'><figcaption>유턴, 좌회전, 왼쪽 앞, 직진, 오른쪽 앞, 우회전</figcaption></figure>
+    <figure data-patch='{"laneInfo":{"count":6,"turnInfo":[3,10,12,24,40,0],"available":[3,10,12,24,40,0],"etcInfo":[0,0,0,0,0,0]}}'><figcaption>겹친 방향 다섯 가지와 모르는 값</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>칸</strong>: 높이 {{value.lane-guide.c3.height}}px, 폭은 최대 {{value.lane-guide.c3.maxCell}}px 입니다. 바탕은 진하기 {{value.lane-guide.common.cellAlpha}} 로 뒤의 도로가 비칩니다.</li>
+    <li><strong>갈 차로</strong>: 밝은 바탕에 어두운 화살표로 뒤집고 어두운 테두리 {{value.lane-guide.c3.border}}px 를 두릅니다.</li>
+    <li><strong>자리</strong>: 화면 가운데 아래, 바닥에서 {{value.lane-guide.c3.bottom}}px. 위에는 <a href="lane-mode.html">lanemode·laneless</a>가 붙습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>칸의 순서와 수는 실제 차로와 같습니다. 갈 수 없는 차로도 빼지 않습니다. 빼면 몇 번째인지 셀 수 없습니다.</li>
+    <li>전체 폭은 {{value.lane-guide.c3.maxWidth}}px 를 넘지 않습니다. 차로가 많으면 칸을 좁히고, 최대 12칸까지 그립니다.</li>
+    <li>안내가 골랐더라도 갈 수 없는 차로로 온 칸은 밝히지 않습니다.</li>
+    <li>{{value.motion.show}}ms 동안 나타나고 {{value.motion.hide}}ms 동안 사라집니다. 그 뒤로는 움직이지 않습니다.</li>
+    <li>C4에는 없습니다. 칸을 나눌 폭이 나오지 않아 <a href="turn-guide.html">회전 안내</a>만 남깁니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>밝은 바탕은 갈 차로에만</li><li>색이 아니라 밝기를 뒤집어 구분</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>갈 차로를 엠버나 초록으로 칠하기</li><li>갈 차로를 깜박이기</li><li>내 차가 지금 몇 번째 차로인지 추측해 표시하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:lane-guide}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="turn-guide.html">회전 안내</a><a href="lane-mode.html">lanemode·laneless</a><a href="auto-signal.html">자동 방향지시등</a><a href="../foundations/frame-data.html">화면 데이터</a></div>
+</section>

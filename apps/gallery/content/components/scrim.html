@@ -1,0 +1,58 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>위아래 음영</h1>
+  <p class="doc-lead">하늘이 하얗게 날아가도 위아래 글자가 읽히게 하는 옅은 어둠입니다. 운전자가 음영이 있다는 것을 알아차리지 못하는 정도가 맞습니다.</p>
+  {{component:scrim}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="white" data-only="scrim clock device-status link-status speed set-speed speed-limit" data-play>
+    <figcaption>하얗게 날아간 영상 위의 글자. 위쪽 하늘과 아래쪽 노면만 살짝 눌려 있고 가운데는 영상 그대로입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>있을 때와 없을 때</h2>
+  <div class="hmi-states" data-device="c3" data-scene="white" data-only="clock device-status link-status" data-crop="0 0 1500 440">
+    <figure data-patch='{}'><figcaption>음영 있음</figcaption></figure>
+    <figure data-hide="scrim" data-patch='{}'><figcaption>음영 없음. 글자는 외곽선만으로 버팁니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="white" data-only="clock speed set-speed" data-crop="0 0 476 240">
+    <figure data-patch='{}'><figcaption>C4, 음영 있음</figcaption></figure>
+    <figure data-hide="scrim" data-patch='{}'><figcaption>C4, 음영 없음</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>위</strong>: 화면 높이의 {{value.scrim.common.topReach}}배까지 내려옵니다.</li>
+    <li><strong>아래</strong>: 화면 높이의 {{value.scrim.common.bottomReach}}배까지 올라옵니다.</li>
+    <li><strong>진하기</strong>: 화면 끝에서 {{value.scrim.common.strength}}로 가장 진하고 안쪽으로 가며 0이 됩니다.</li>
+    <li><strong>곡선</strong>: 시작과 끝이 모두 완만합니다. 곧은 선으로 줄이면 끝나는 자리에 띠가 보입니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>두 기기가 같은 진하기와 같은 비율을 씁니다. C4는 <a href="side-column.html">오른쪽 열</a>에는 칠하지 않습니다.</li>
+    <li>영상 바로 위, 도로 위 그림 아래에 깝니다. 그래서 차선과 경로의 색은 어두워지지 않습니다.</li>
+    <li>낮과 밤, 켜짐과 꺼짐, 경고에 상관없이 늘 같습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>왼쪽 끝부터 오른쪽 끝까지 같은 진하기</li><li>앞차가 있는 가운데는 비우기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>글자 하나마다 어두운 상자 깔기</li><li>글자가 안 읽힐 때 음영부터 진하게 하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:scrim}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="camera.html">카메라</a><a href="../foundations/legibility.html">외곽선과 음영</a><a href="../guidelines/contrast.html">대비</a></div>
+</section>

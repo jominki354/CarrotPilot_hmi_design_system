@@ -1,0 +1,62 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>lanemode·laneless</h1>
+  <p class="doc-lead">당근이 차선을 따라 달리는지, 차선 대신 예측한 길을 따라 달리는지 알립니다. 차선이 흐리거나 끊긴 곳에서 차가 왜 그렇게 움직이는지 짐작하게 해 줍니다.</p>
+  {{component:lane-mode}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="lane" data-at="4" data-only="lane-mode path lane-line" data-crop="360 360 1440 720" data-play>
+    <figcaption>글자가 바뀌는 순간 뒤에서 빛이 한 번 번집니다. <a href="path.html">경로</a>의 모양도 함께 바뀝니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="lane-mode" data-crop="720 860 720 220">
+    <figure data-patch='{"activeLaneLine":true}'><figcaption><code>lanemode</code>. 차선을 기준으로 달립니다.</figcaption></figure>
+    <figure data-patch='{"activeLaneLine":false}'><figcaption><code>laneless</code>. 예측한 길을 기준으로 달립니다.</figcaption></figure>
+    <figure data-patch='{"activeLaneLine":false,"engaged":false,"state":"disengaged"}'><figcaption>꺼짐. 진하기 {{value.lane-mode.common.offAlpha}} 로 옅어집니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="turn" data-at="3" data-only="lane-mode lane-guide" data-crop="720 780 720 300">
+    <figure data-patch='{"activeLaneLine":false}'><figcaption>차로 안내가 있으면 바로 위로 올라갑니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ul>
+    <li><strong>글자</strong>: {{value.lane-mode.c3.size}}px, 굵기 {{value.font.weight.value}}. 켜진 동안 {{swatch.lane-mode.common.on}} 입니다.</li>
+    <li><strong>자리</strong>: 화면 가운데 맨 아래입니다. <a href="lane-guide.html">차로 안내</a>가 나오면 그 위로 {{value.lane-mode.c3.gap}}px 띄워 올라갑니다.</li>
+    <li><strong>바뀐 순간의 빛</strong>: 아이보리 빛이 진하기 {{value.lane-mode.common.glowAlpha}} 로 번지고 {{value.motion.change}}ms 동안 식습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>둘 중 하나가 늘 적혀 있습니다. 꺼져 있을 때도 옅게 남아 다시 켜면 무엇으로 달릴지 보입니다.</li>
+    <li>둘의 색은 같습니다. 어느 쪽이 더 좋거나 위험하다는 뜻이 아닙니다.</li>
+    <li>소문자 그대로 적습니다. 화면 언어가 바뀌어도 번역하지 않습니다.</li>
+    <li>C4에는 이 글자가 없습니다. 대신 <a href="carrot-mark.html">당근</a> 핸들 양옆에 차선 두 줄이 서면 <code>lanemode</code> 입니다.</li>
+  </ul>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="carrot-mark path lane-line" data-crop="0 0 476 238">
+    <figure data-patch='{"activeLaneLine":true}'><figcaption>C4 <code>lanemode</code></figcaption></figure>
+    <figure data-patch='{"activeLaneLine":false}'><figcaption>C4 <code>laneless</code></figcaption></figure>
+  </div>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>글자와 경로 모양이 함께 바뀌기</li><li>바뀐 순간에 빛 한 번</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li><code>LaneMode</code> 나 차선 모드로 바꿔 적기</li><li><code>laneless</code> 를 주의색으로 칠하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:lane-mode}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="path.html">경로</a><a href="lane-line.html">차선</a><a href="lane-guide.html">차로 안내</a><a href="../foundations/terminology.html">용어</a></div>
+</section>

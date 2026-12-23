@@ -1,0 +1,148 @@
+<header class="doc-head">
+  <p class="doc-kicker">Template</p>
+  <h1>샘플 장면</h1>
+  <p class="doc-lead">주행 기록에 잘 나오지 않는 순간을 실제 카메라 영상 위에 만들어 놓았습니다. 부품을 바꾼 뒤에는 관련된 장면을 열어 겹침과 움직임을 확인합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">장면 <!-- hub:scene-count --></span><span class="doc-tag"><a href="../../simulator/?device=both&amp;scene=motion" target="_blank" rel="noopener">시뮬레이터<span class="sr-only"> (새 창)</span></a></span></div>
+</header>
+
+<section class="doc-section">
+  <h2>값은 만든 것입니다</h2>
+  <ul>
+    <li>영상과 도로 모양은 실제 주행이고, 장면이 바꾸는 속도, 앞차 거리, 경고, 안내, 상태는 보여 주려고 만든 값입니다. 그런 일이 그 길에서 있었다는 뜻이 아닙니다.</li>
+    <li>그래서 표시와 영상이 맞지 않는 곳이 있습니다. 예를 들어 정지 콘 자리에는 실제 물체가 없습니다.</li>
+    <li>장면을 기능이나 성능의 근거로 쓰지 않습니다. 화면이 어떻게 보이는지만 확인합니다.</li>
+    <li>영상 속 다른 차의 번호판은 가렸습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>움직임</h2>
+  <p>켜짐과 꺼짐을 한 번에 훑는 장면입니다. 부품을 바꾼 뒤 가장 먼저 열어 봅니다.</p>
+  <figure class="hmi-demo" data-device="c3" data-scene="motion" data-play>
+    <figcaption>단추를 누르면 그 단계로 바로 갑니다.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>장면</th><th>볼 것</th><th colspan="2">열기</th></tr></thead>
+      <tbody>
+        <tr><td>기록 그대로</td><td>값을 하나도 바꾸지 않은 화면입니다. 다른 장면과 견주는 기준으로 씁니다.</td><td><a href="../../simulator/?device=c3&amp;scene=base" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=base" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>움직임 모아보기</td><td>크루즈, 조향, 설정속도, 차간, 감속, 차로, 방향지시등, BSD, 경고를 하나씩 켜고 끕니다. 한 번 움직이고 멈추는지 봅니다.</td><td><a href="../../simulator/?device=c3&amp;scene=motion" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=motion" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>길</h2>
+  <p>경로, 차선, 옆차처럼 노면에 붙는 표시입니다.</p>
+  <figure class="hmi-demo" data-device="c3" data-scene="bsd" data-play>
+    <figcaption>BSD. 왼쪽은 주의, 오른쪽은 위험으로 넣었습니다.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>장면</th><th>볼 것</th><th colspan="2">열기</th></tr></thead>
+      <tbody>
+        <tr><td>크루즈·조향 켜고 끄기</td><td>위아래 빛과 경로가 켜질 때와 꺼질 때 반대 방향으로 움직이는지</td><td><a href="../../simulator/?device=c3&amp;scene=onoff" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=onoff" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>세 자리 속도, 96에서 128까지</td><td>100을 넘나들어도 차간 막대와 설정속도가 튀거나 겹치지 않는지</td><td><a href="../../simulator/?device=c3&amp;scene=fast" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=fast" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>laneless와 lanemode</td><td>lanemode에서 색이 양쪽 차선까지 닿는지</td><td><a href="../../simulator/?device=c3&amp;scene=lane" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=lane" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>타이어 궤적과 쏠림</td><td>차선에 가까워진 쪽 자국만 색이 바뀌는지</td><td><a href="../../simulator/?device=c3&amp;scene=tire" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=tire" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>BSD 왼쪽, 오른쪽, 양쪽</td><td>차선의 빛 너머로 옆차가 보이는지, 옆빛이 방향지시등보다 먼저인지</td><td><a href="../../simulator/?device=c3&amp;scene=bsd" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=bsd" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>TF, 목표 앞차 거리</td><td>가로선이 떨지 않고 옮겨 가는지</td><td><a href="../../simulator/?device=c3&amp;scene=tf" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td>C3 전용</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>레이더</h2>
+  <p>앞차와 주변 차의 표시입니다. 옆 차의 거리와 속도는 영상을 보고 어림한 값입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>장면</th><th>볼 것</th><th colspan="2">열기</th></tr></thead>
+      <tbody>
+        <tr><td>레이더 1, 속도</td><td>내 차보다 느린 차만 앰버인지</td><td><a href="../../simulator/?device=c3&amp;scene=radar1" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=radar1" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>레이더 2, 속도와 거리</td><td>숫자끼리 겹치지 않고 비키는지. C4는 속도만 나옵니다.</td><td><a href="../../simulator/?device=c3&amp;scene=radar2" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=radar2" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>레이더 3, 정지 물체까지</td><td>길가의 <code>*</code>가 다가오며 지나가는지</td><td><a href="../../simulator/?device=c3&amp;scene=radar3" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=radar3" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>앞차와 앞앞차</td><td>두 박스와 두 거리가 구분되는지</td><td><a href="../../simulator/?device=c3&amp;scene=lead2" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td>C3 전용</td></tr>
+        <tr><td>정지 물체 콘</td><td>콘이 노면 위에서 다가오는지</td><td><a href="../../simulator/?device=c3&amp;scene=stopobj" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=stopobj" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>밝기</h2>
+  <p>영상의 밝기만 바꿉니다. 위에 그린 표시는 손대지 않습니다.</p>
+  <figure class="hmi-demo" data-device="c4" data-scene="tunnel" data-play>
+    <figcaption>C4. 어두울 때와 밝을 때를 오갑니다.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>장면</th><th>볼 것</th><th colspan="2">열기</th></tr></thead>
+      <tbody>
+        <tr><td>카메라가 하얗게 날아갈 때</td><td>하늘과 노면이 하얘도 글자와 선이 읽히는지</td><td><a href="../../simulator/?device=c3&amp;scene=white" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=white" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>어두운 곳과 햇빛 반복</td><td>밝기가 바뀌어도 글자 색과 외곽선이 그대로인지</td><td><a href="../../simulator/?device=c3&amp;scene=tunnel" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=tunnel" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>DM과 경고</h2>
+  <p>운전자에게 알리는 표시의 단계입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>장면</th><th>볼 것</th><th colspan="2">열기</th></tr></thead>
+      <tbody>
+        <tr><td>DM 네 가지 상태</td><td>눈, 핸들, 감긴 눈이 색 없이도 구분되는지</td><td><a href="../../simulator/?device=c3&amp;scene=dm" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=dm" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>경고 세 단계</td><td>단계마다 무엇이 물러나는지, 도로가 계속 보이는지</td><td><a href="../../simulator/?device=c3&amp;scene=alert" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=alert" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>기기와 공기압, 정상에서 경고로</td><td>값이 바뀌어도 옆 글자가 밀리지 않는지</td><td><a href="../../simulator/?device=c3&amp;scene=device" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=device" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>기기</h2>
+  <p>기기와 설정속도의 상태입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>장면</th><th>볼 것</th><th colspan="2">열기</th></tr></thead>
+      <tbody>
+        <tr><td>eGPU·Jetson 상태</td><td>점의 모양만으로 작동, 대기, 준비를 구분할 수 있는지</td><td><a href="../../simulator/?device=c3&amp;scene=egpu" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=egpu" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>설정속도 바뀜</td><td>바뀌는 순간 한 번만 밝아지는지. 끝에는 크루즈가 꺼집니다.</td><td><a href="../../simulator/?device=c3&amp;scene=setsp" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=setsp" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>안내와 신호</h2>
+  <p>길 안내와 신호, 속도를 줄이는 이유입니다.</p>
+  <figure class="hmi-demo" data-device="c3" data-scene="turn" data-play>
+    <figcaption>남은 거리가 줄고, 가야 할 차로 한 칸만 흰 판입니다.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>장면</th><th>볼 것</th><th colspan="2">열기</th></tr></thead>
+      <tbody>
+        <tr><td>단속 카메라 감속</td><td>제한속도를 넘은 동안 표지판이 빨갛게 차는지</td><td><a href="../../simulator/?device=c3&amp;scene=cam" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=cam" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>우회전 안내와 차로</td><td>거리가 줄어도 글자가 밀리지 않는지, 갈 차로가 흰 판인지</td><td><a href="../../simulator/?device=c3&amp;scene=turn" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=turn" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>신호등 빨강에서 초록으로</td><td>신호등과 가운데 <code>Signal Ready</code>가 함께 바뀌는지</td><td><a href="../../simulator/?device=c3&amp;scene=signal" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=signal" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>자동 방향지시등 안내와 차로</td><td>점등이 확인된 단계만 초록인지</td><td><a href="../../simulator/?device=c3&amp;scene=auto" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=auto" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>curve, ramp, vturn</td><td>설정속도 옆에 속도 이유가 바뀌어 나오는지</td><td><a href="../../simulator/?device=c3&amp;scene=curve" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=curve" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+        <tr><td>AUTOHOLD와 SOFTHOLD</td><td>앞차가 있어도 문구와 거리가 겹치지 않는지</td><td><a href="../../simulator/?device=c3&amp;scene=hold" target="_blank" rel="noopener">C3<span class="sr-only"> 새 창</span></a></td><td><a href="../../simulator/?device=c4&amp;scene=hold" target="_blank" rel="noopener">C4<span class="sr-only"> 새 창</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>아직 없는 장면</h2>
+  <ul>
+    <li>비나 눈이 오는 길, 카메라가 더러운 상태</li>
+    <li>영상이 끊긴 상태</li>
+    <li>시동을 걸기 전. <a href="../components/standby.html">시동 대기</a> 문서에서 볼 수 있습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="c3.html">C3 화면</a><a href="c4.html">C4 화면</a><a href="../guidelines/checklist.html">점검표</a><a href="../foundations/frame-data.html">화면 데이터</a></div>
+</section>

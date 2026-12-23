@@ -1,0 +1,78 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>레이더 표시</h1>
+  <p class="doc-lead">옆 차로 차들이 얼마나 빠른지 그 차 지붕 위에 적습니다. 내 차보다 느린 차만 앰버라, 막히는 차로를 숫자를 읽기 전에 압니다.</p>
+  {{component:radar-target}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="radar2" data-at="6" data-only="radar-target lead-box" data-crop="280 200 1600 600" data-play>
+    <figcaption>속도와 거리를 함께 켠 화면. 오른쪽 차로의 느린 차들이 앰버입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <p>무엇을 적을지는 기기 설정의 숫자로 고릅니다. 0이면 아무것도 나오지 않습니다.</p>
+  <div class="hmi-states" data-device="c3" data-scene="radar3" data-at="2" data-only="radar-target lead-box" data-crop="430 250 1100 480">
+    <figure data-patch='{"showRadarInfo":1}'><figcaption>1. 속도(km/h)만</figcaption></figure>
+    <figure data-patch='{"showRadarInfo":2}'><figcaption>2. 속도와 거리. <code>63·28m</code>처럼 가운뎃점으로 나눕니다.</figcaption></figure>
+    <figure data-patch='{"showRadarInfo":3}'><figcaption>3. 속도, 그리고 멈춘 물체의 <code>*</code></figcaption></figure>
+  </div>
+  <figure class="hmi-demo" data-device="c4" data-scene="radar3" data-at="0" data-only="radar-target lead-box" data-crop="0 0 476 240">
+    <figcaption>C4. 어떤 설정이든 차는 속도만, 멈춘 물체는 <code>*</code>로 적습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>색</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>대상</th><th>기준</th><th>색</th></tr></thead>
+      <tbody>
+        <tr><td>내 차와 비슷하거나 빠른 차</td><td>그 밖</td><td>{{swatch.radar-target.common.color}}</td></tr>
+        <tr><td>느린 차</td><td>내 차보다 {{value.radar-target.common.closing}}m/s 넘게 느림</td><td>{{swatch.radar-target.common.caution}}</td></tr>
+        <tr><td>멈춘 물체</td><td>{{value.radar-target.common.stillSpeed}}m/s 이하</td><td>아이보리 <code>*</code>. 숫자를 적지 않습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>숫자</strong>: C3 {{value.radar-target.c3.size}}px, C4 {{value.radar-target.c4.size}}px. 차 높이 {{value.radar-target.common.carHeight}}m 위에 놓아 차체를 가리지 않습니다.</li>
+    <li><strong>짧은 빛</strong>: 숫자 아래 양 끝이 사라지는 선입니다. 어느 차의 숫자인지 이어 줍니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>2.5m보다 멀고 110m 안에 있는 것만 적습니다.</li>
+    <li><a href="lead-box.html">앞차 박스</a>와 같은 차는 뺍니다. 앞차와 거리가 4.5m, 옆으로 1.5m 안쪽이면 같은 차로 봅니다.</li>
+    <li>가까운 차부터 자리를 잡습니다. 뒤에 온 숫자는 위로 비키고, 세 번 옮겨도 자리가 없으면 적지 않습니다.</li>
+    <li>C4는 왼쪽 속도 묶음과 오른쪽 표지판 자리에 걸리는 차의 숫자를 적지 않습니다. 그래서 C3보다 훨씬 적게 나옵니다.</li>
+    <li>C4는 <a href="alert.html">경고</a>가 떠 있는 동안 숫자를 모두 숨깁니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>차 지붕 위에 숫자만 두기</li><li>먼 차의 숫자가 가까운 차의 숫자에 자리를 내주기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차마다 상자를 둘러 앞차와 헷갈리게 하기</li><li>숫자 뒤에 판 깔기</li><li>옆 차에 위험 색 쓰기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>알아둘 점</h2>
+  <p>예시의 옆 차 거리와 속도는 영상을 보고 어림해 넣은 값입니다. 레이더 기록이 아닙니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:radar-target}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="lead-box.html">앞차 박스</a><a href="second-lead.html">앞앞차</a><a href="blindspot.html">BSD</a><a href="../foundations/states.html">상태</a></div>
+</section>

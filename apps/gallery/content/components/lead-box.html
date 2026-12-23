@@ -1,0 +1,81 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>앞차 박스</h1>
+  <p class="doc-lead">당근이 따라가는 차가 어느 차이고 얼마나 떨어져 있는지 알립니다. 차를 덮지 않고 네 변으로만 감싸서 브레이크등이 그대로 보입니다.</p>
+  {{component:lead-box}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="lead2" data-only="lead-box path" data-crop="480 270 1200 600" data-play>
+    <figcaption>노면이 흔들려도 박스는 떨지 않고, 앞차가 실제로 움직일 때만 따라갑니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="lead2" data-at="4" data-only="lead-box" data-crop="680 340 900 520">
+    <figure data-patch='{"leadOne":{"dRel":21.2,"yRel":0,"vRel":0,"radar":true,"status":true}}'><figcaption>보통. 레이더로 잡은 차</figcaption></figure>
+    <figure data-patch='{"leadOne":{"dRel":21.2,"yRel":0,"vRel":0,"radar":false,"status":true}}'><figcaption>카메라로만 잡은 차. 테두리가 한 단계 어둡습니다.</figcaption></figure>
+    <figure data-patch='{"leadOne":{"dRel":21.2,"yRel":0,"vRel":-5,"radar":true,"status":true}}'><figcaption>주의. 가까워지는 속도로 보면 {{value.lead-box.common.cautionTime}}초 안에 닿습니다.</figcaption></figure>
+    <figure data-patch='{"leadOne":{"dRel":21.2,"yRel":0,"vRel":-8,"radar":true,"status":true}}'><figcaption>위험. 붉어지고 테두리도 {{value.lead-box.c3.strokeDanger}}px로 굵어집니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c3" data-only="lead-box">
+    <figure data-scene="base" data-crop="680 370 800 420"><figcaption>멀리 있는 차. 박스가 좁아 거리를 아래 변 밑에 적습니다.</figcaption></figure>
+    <figure data-scene="hold" data-at="1" data-crop="280 170 1600 840"><figcaption>바로 앞 차. 아래 변 가운데를 비우고 그 안에 거리를 적습니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="lead2" data-at="4" data-only="lead-box" data-crop="0 0 476 240">
+    <figure data-patch='{"leadOne":{"dRel":21.2,"yRel":0,"vRel":0,"radar":true,"status":true}}'><figcaption>C4 보통. 거리는 늘 박스 밑에 있고, 아래 변에 굵은 선을 덧댑니다.</figcaption></figure>
+    <figure data-patch='{"leadOne":{"dRel":21.2,"yRel":0,"vRel":-8,"radar":true,"status":true}}'><figcaption>C4 위험. 테두리와 아래 선이 함께 굵어집니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>단계를 정하는 기준</h2>
+  <p>거리와 닿을 때까지 남은 시간 중 하나만 넘어도 단계가 올라갑니다. 시간은 지금 거리를 가까워지는 속도로 나눈 값이고, 0.3m/s보다 빠르게 가까워질 때만 셉니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>거리</th><th>남은 시간</th><th>색</th><th>테두리 C3 · C4</th></tr></thead>
+      <tbody>
+        <tr><td>보통</td><td>그 밖</td><td>그 밖</td><td>{{swatch.lead-box.common.color}}</td><td>{{value.lead-box.c3.stroke}}px · {{value.lead-box.c4.stroke}}px</td></tr>
+        <tr><td>주의</td><td>{{value.lead-box.common.cautionDistance}}m 미만</td><td>{{value.lead-box.common.cautionTime}}초 미만</td><td>{{swatch.lead-box.common.caution}}</td><td>보통과 같음</td></tr>
+        <tr><td>위험</td><td>{{value.lead-box.common.dangerDistance}}m 미만</td><td>{{value.lead-box.common.dangerTime}}초 미만</td><td>{{swatch.lead-box.common.danger}}</td><td>{{value.lead-box.c3.strokeDanger}}px · {{value.lead-box.c4.strokeDanger}}px</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>네 변</strong>: 아래가 진하고 위로 갈수록 옅습니다. 노면에 붙은 아래 변이 차의 자리를 알립니다.</li>
+    <li><strong>거리</strong>: 0.1m까지 적습니다. C3는 박스 크기에 따라 {{value.lead-box.c3.digitMin}}px에서 {{value.lead-box.c3.digitMax}}px, C4는 {{value.lead-box.c4.digitMax}}px입니다.</li>
+    <li><strong>거리 자리</strong>: C3는 박스가 넓으면 아래 변 안, 좁으면 아래 변 밑입니다. 기준 근처에서 오르내리지 않도록 들어갈 때와 나올 때의 폭을 다르게 둡니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>거리 숫자는 위험해도 아이보리입니다. 급할 때일수록 숫자가 또렷해야 합니다.</li>
+    <li>숫자는 {{value.lead-box.common.digitInterval}}ms마다 바꿉니다. {{value.lead-box.common.digitJump}}m 넘게 달라지면 기다리지 않습니다.</li>
+    <li>처음 잡을 때 바깥에서 한 번 조이고 멈춥니다. 놓치면 바로 사라집니다.</li>
+    <li>위쪽 글자나 <a href="lane-guide.html">차로 안내</a>와 부딪히면 박스를 옮기거나 줄입니다. 네 변 가운데 하나를 잘라내지는 않습니다.</li>
+    <li>박스 안의 경로와 차선은 {{value.road-layer.common.holeStrength}}만큼 비웁니다.</li>
+    <li>C3는 전체 화면 경고에서, C4는 모든 <a href="alert.html">경고</a>에서 자리를 내줍니다. {{value.lead-box.common.minDistance}}m보다 가까우면 그리지 않습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>위험은 색과 굵기로 함께 알리기</li><li>카메라로만 잡은 차는 밝기로 구분하기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>박스를 색으로 채우기</li><li>위험할 때 깜박이거나 흔들기</li><li>노면 요철마다 박스를 따라 움직이기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:lead-box}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="second-lead.html">앞앞차</a><a href="follow-line.html">TF</a><a href="phase-label.html">주행 상태 문구</a><a href="radar-target.html">레이더 표시</a></div>
+</section>

@@ -1,0 +1,72 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>기기 상태</h1>
+  <p class="doc-lead">기기가 뜨겁거나 저장 공간이 모자라면 당근이 멈출 수 있습니다. 평소에는 조용한 숫자로 두고, 한계를 넘은 칸만 빨강으로 바꿉니다.</p>
+  {{component:device-status}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="device" data-only="device-status carrot-mark tire-pressure" data-crop="380 0 1780 320" data-play>
+    <figcaption>5초에 네 칸이 한꺼번에 한계를 넘습니다. 전압이 계속 흔들려도 옆 칸은 움직이지 않습니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>칸</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>이름</th><th>값</th><th>빨강이 되는 때</th></tr></thead>
+      <tbody>
+        <tr><td><code>SR</code></td><td>조향비. 소수 한 자리</td><td>없음</td></tr>
+        <tr><td><code>CPU</code></td><td>처리 장치 온도</td><td>{{value.device-status.common.cpuLimit}}°C 초과</td></tr>
+        <tr><td><code>MEM</code></td><td>쓰고 있는 메모리</td><td>{{value.device-status.common.memoryLimit}}% 초과</td></tr>
+        <tr><td><code>DISK</code></td><td>쓴 저장 공간</td><td>남은 공간이 {{value.device-status.common.diskFree}}% 미만</td></tr>
+        <tr><td><code>VOLT</code></td><td>전압. 소수 한 자리</td><td>{{value.device-status.common.voltageLimit}}V 미만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="device-status carrot-mark" data-crop="560 0 1600 240" data-patch='{"showTpms":0,"device":{"cpuTempC":86,"memoryPct":42,"freeSpacePct":62,"voltage":13.9}}'>
+    <figcaption>온도만 높음. 이름과 값이 함께 빨강입니다.</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="device-status carrot-mark" data-crop="560 0 1600 240" data-patch='{"showTpms":0,"borderInfo":null,"device":{"cpuTempC":58,"memoryPct":42,"freeSpacePct":62,"voltage":null}}'>
+    <figcaption>받지 못한 <code>SR</code> 과 <code>VOLT</code> 는 칸을 빼고 나머지를 오른쪽으로 모읍니다.</figcaption>
+  </figure>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="device-status clock" data-crop="80 0 280 70">
+    <figure data-patch='{"device":{"cpuTempC":58}}'><figcaption>C4. 시각 옆에 <code>CPU</code> 와 <code>SR</code> 만</figcaption></figure>
+    <figure data-patch='{"device":{"cpuTempC":86}}'><figcaption>C4 온도 높음</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ul>
+    <li><strong>이름표와 값</strong>: C3는 이름 {{value.device-status.c3.nameSize}}px, 값 {{value.device-status.c3.size}}px. 이름이 작고 옅어 값이 먼저 보입니다.</li>
+    <li><strong>칸의 폭</strong>: 그 칸에 올 수 있는 가장 긴 값으로 잡아 둡니다.</li>
+    <li><strong>자리</strong>: C3 오른쪽 위에서 <a href="carrot-mark.html">당근</a> 왼쪽으로 늘어섭니다. 타이어 공기압을 켜면 그만큼 왼쪽으로 갑니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>평소 색은 {{swatch.device-status.common.value}}, 한계를 넘으면 {{swatch.device-status.common.danger}} 입니다. 중간 단계의 주의색은 없습니다.</li>
+    <li><code>DISK</code> 는 원본과 같이 남은 공간이 아니라 쓴 공간입니다. 숫자가 클수록 찬 것입니다.</li>
+    <li>C3는 설정에서 끌 수 있습니다. C4는 디버그 표시를 켰을 때만 나옵니다.</li>
+    <li>C4에서 값을 받지 못하면 <code>--</code> 와 <code>--.-</code> 로 자리를 지킵니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>한계를 넘은 칸만 색을 바꾸기</li><li>값이 떨려도 자리는 고정</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>정상을 초록으로 칠하기</li><li>막대나 계기 그림으로 바꾸기</li><li>빨강이 된 칸을 깜박이기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:device-status}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="compute-badge.html">eGPU·Jetson</a><a href="tire-pressure.html">타이어 공기압</a><a href="carrot-mark.html">당근</a><a href="../foundations/states.html">상태</a></div>
+</section>

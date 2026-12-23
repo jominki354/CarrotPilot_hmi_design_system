@@ -1,0 +1,57 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>분기 배지</h1>
+  <p class="doc-lead">지나는 분기나 나들목의 이름입니다. 회전할 곳이 아니어도 지금 어디쯤인지 알 수 있게 이름 하나만 적습니다.</p>
+  {{component:junction-badge}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="junction-badge set-speed speed speed-reason" data-crop="0 460 1240 620" data-patch='{"junctionBadge":"중앙IC"}'>
+    <figcaption>왼쪽, 설정속도 위에 놓입니다. 이름은 예시로 넣은 것입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="junction-badge" data-crop="0 520 600 160">
+    <figure data-patch='{"junctionBadge":"중앙JC"}'><figcaption>이름이 있을 때</figcaption></figure>
+    <figure data-patch='{"junctionBadge":"중앙고속도로 남쪽 분기점"}'><figcaption>{{value.junction-badge.c3.maxWidth}}px 를 넘으면 줄임표로 자릅니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c4" data-scene="base" data-only="link-status clock" data-crop="80 0 396 80">
+    <figure data-patch='{"junctionBadge":"중앙IC"}'><figcaption>C4. 시각 옆 상태 줄에 이어 적습니다.</figcaption></figure>
+    <figure data-patch='{"junctionBadge":"중앙IC","navi":"NAVI"}'><figcaption>C4. <code>NAVI</code> 가 있으면 그 앞에 섭니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ul>
+    <li><strong>글자</strong>: C3 {{value.junction-badge.c3.size}}px, 굵기 {{value.font.weight.value}}, {{swatch.junction-badge.common.color}}.</li>
+    <li><strong>자리</strong>: C3는 화면 왼쪽 여백에 맞춥니다. 시각, 설정속도, 현재속도와 왼쪽 끝이 같습니다.</li>
+    <li><strong>C4</strong>: 따로 그리지 않고 <a href="link-status.html">상태 줄</a>의 한 부분으로 {{value.link-status.c4.size}}px 로 적습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>받은 이름을 그대로 적고, 이름이 없으면 자리를 비웁니다.</li>
+    <li>나타나고 사라질 때 움직임이 없습니다.</li>
+    <li>빠져나가야 하는 곳이면 방향과 거리는 <a href="turn-guide.html">회전 안내</a>가 맡습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>이름 하나만 짧게</li><li>다른 글자처럼 외곽선만으로 읽히게 하기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>색이 있는 판이나 테두리 두르기</li><li>남은 거리나 방향을 함께 적기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:junction-badge}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="turn-guide.html">회전 안내</a><a href="link-status.html">GPS·NAVI·ROUTE·APN</a><a href="set-speed.html">설정속도</a></div>
+</section>

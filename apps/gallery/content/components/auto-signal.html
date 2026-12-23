@@ -1,0 +1,71 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>자동 방향지시등</h1>
+  <p class="doc-lead">운전자가 켜지 않은 방향지시등이 켜지면 놀랍니다. 당근이 차선변경을 준비할 때부터 끝날 때까지 어느 쪽인지, 실제 램프가 켜졌는지 두 줄로 알립니다.</p>
+  {{component:auto-signal}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="auto" data-play>
+    <figcaption>준비, 점등 요청, 점등 확인, 종료. 램프가 실제로 켜진 단계에서만 초록이 되고 오른쪽 옆빛이 함께 깜박입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="auto" data-only="auto-signal" data-crop="430 190 1300 220">
+    <figure data-at="1"><figcaption>준비. 조건을 기다리며 램프는 꺼져 있습니다.</figcaption></figure>
+    <figure data-at="5"><figcaption>점등 요청. 램프는 아직 꺼져 있습니다.</figcaption></figure>
+    <figure data-at="8"><figcaption>점등 확인. 램프가 켜진 것을 확인했습니다.</figcaption></figure>
+    <figure data-at="12"><figcaption>종료. 한 단계 어두워지고 사라집니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-scene="auto" data-at="8">
+    <figure data-device="c4" data-crop="0 0 476 238"><figcaption>C4. 표지판과 속도 사이에 작게 두 줄로 적습니다.</figcaption></figure>
+    <figure data-device="c3" data-only="alert auto-signal" data-crop="200 170 1760 420" data-patch='{"alert":{"size":2,"status":1,"text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>C3에서 경고와 함께일 때. 경고 두 줄 아래로 내려갑니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>첫 줄 색</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>준비, 점등 요청</td><td>{{swatch.auto-signal.common.color}}</td><td>아직 램프가 켜지지 않음</td></tr>
+        <tr><td>점등 확인</td><td>{{swatch.auto-signal.common.confirmed}}</td><td>방향지시등과 같은 초록. 다른 차에도 보이는 상태</td></tr>
+        <tr><td>종료</td><td>{{swatch.auto-signal.common.ended}}</td><td>끝났거나 취소됨</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>첫 줄</strong>: 방향, 기능, 단계입니다. C3 {{value.auto-signal.c3.size}}px, C4 {{value.auto-signal.c4.size}}px.</li>
+    <li><strong>꺾쇠</strong>: C3는 가려는 쪽 끝에 <code>‹</code> 나 <code>›</code> 를 붙입니다. 글자를 읽기 전에 방향을 압니다.</li>
+    <li><strong>둘째 줄</strong>: 기다리는 조건과 차량 램프의 상태입니다. 색은 늘 아이보리입니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>초록은 요청했을 때가 아니라 램프가 켜진 것을 확인했을 때만 씁니다.</li>
+    <li>전체 화면 <a href="alert.html">경고</a>에서는 나오지 않습니다. C4는 모든 경고에서 자리를 내줍니다.</li>
+    <li>C4에서는 이 안내가 뜬 동안 <a href="speed-reason.html">속도 이유</a>를 숨깁니다. 두 글자가 같은 높이를 쓰기 때문입니다.</li>
+    <li>C3는 나타날 때 {{value.motion.show}}ms, 사라질 때 {{value.motion.hide}}ms가 걸립니다. 단계가 바뀔 때는 글자만 바뀝니다.</li>
+    <li>문구는 기기가 보낸 레거시 표기 그대로이며 번역하지 않습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>요청과 확인을 다른 단계로 나누어 보여 주기</li><li>방향을 글자와 꺾쇠, 옆빛으로 함께 알리기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>문구를 방향지시등처럼 깜박이기</li><li>운전자가 직접 켠 방향지시등에도 문구 띄우기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:auto-signal}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="side-light.html">옆빛</a><a href="alert.html">경고</a><a href="lane-guide.html">차로 안내</a><a href="../foundations/terminology.html">용어</a></div>
+</section>
