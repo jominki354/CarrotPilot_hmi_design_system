@@ -24,7 +24,7 @@
         <tr><td>위쪽 문구 자리</td><td><a href="../components/alert.html">경고</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
         <tr><td>왼쪽 아래</td><td><a href="../components/junction-badge.html">분기 배지</a>, <a href="../components/set-speed.html">설정속도</a>와 <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>와 <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/drive-mode.html">기어·주행모드</a>와 <a href="../components/driver-monitor.html">DM</a></td></tr>
         <tr><td>아래 가운데</td><td><a href="../components/lane-guide.html">차로 안내</a>, 바로 위에 <a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
-        <tr><td>오른쪽 아래</td><td><a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a> 순서로 오른쪽에서 왼쪽으로</td></tr>
+        <tr><td>오른쪽 아래</td><td>끝에 <a href="../components/speed-limit.html">제한속도</a>, 그 위에 <a href="../components/traffic-light.html">신호등</a>, 왼쪽에 <a href="../components/turn-guide.html">회전 안내</a>. 셋 다 자리가 고정입니다.</td></tr>
         <tr><td>화면 끝</td><td>위아래에 <a href="../components/state-glow.html">조향·크루즈 빛</a>, 양옆에 <a href="../components/side-light.html">옆빛</a></td></tr>
         <tr><td>도로 위</td><td><a href="../components/road-edge.html">도로 경계</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/path.html">경로</a>, <a href="../components/tire-trajectory.html">타이어 궤적</a>, <a href="../components/blindspot.html">BSD</a>, <a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/phase-label.html">주행 상태 문구</a>, <a href="../components/radar-target.html">레이더 표시</a>, <a href="../components/follow-line.html">TF</a>, <a href="../components/second-lead.html">앞앞차</a></td></tr>
         <tr><td>바탕</td><td><a href="../components/camera.html">카메라</a>, <a href="../components/scrim.html">위아래 음영</a></td></tr>
@@ -53,7 +53,7 @@
 <section class="doc-section">
   <h2>부딪힐 때 누가 물러나나</h2>
   <div class="hmi-states" data-device="c3">
-    <figure data-scene="turn" data-at="4" data-patch='{"trafficState":1,"trafficStateCarrot":1}'><figcaption>차로 안내와 회전 안내가 함께 있어 신호등이 제한속도 위로 올라갑니다.</figcaption></figure>
+    <figure data-scene="turn" data-at="4" data-patch='{"trafficState":1,"trafficStateCarrot":1}'><figcaption>차로, 회전, 제한속도, 신호등이 한꺼번에 나와도 서로 밀지 않습니다.</figcaption></figure>
     <figure data-scene="tire" data-at="3"><figcaption>쏠림 글자가 앞차 거리와 laneless 사이 빈자리에 들어갑니다.</figcaption></figure>
   </div>
   <div class="table-wrap">
@@ -65,7 +65,6 @@
         <tr><td>위쪽 문구와 앞차 박스</td><td>앞차 박스</td><td>윗변을 문구 아래로 내립니다. 앞차를 놓치지 않게 화면 위에서 580px까지만 내립니다.</td></tr>
         <tr><td>차로 안내와 앞차 박스</td><td>앞차 박스</td><td>아래 변을 바닥에서 {{value.lead-box.c3.floorOverLanes}}px 위까지만 내립니다.</td></tr>
         <tr><td>앞차 거리와 TF</td><td>TF</td><td>선과 글자를 뺍니다.</td></tr>
-        <tr><td>차로 안내와 신호등</td><td>신호등</td><td>제한속도 위로 올립니다.</td></tr>
         <tr><td>차로 안내와 lanemode·laneless</td><td>lanemode·laneless</td><td>차로 칸 바로 위로 올립니다. 안내가 없으면 바닥 줄에 섭니다.</td></tr>
         <tr><td>차로 안내와 회전 안내</td><td>회전 안내</td><td>글자를 놓는 폭을 줄입니다.</td></tr>
         <tr><td>세 자리 속도와 차간 막대</td><td>차간 막대</td><td>99.5에서 한 칸 오른쪽으로 옮기고 94.5 아래에서 돌아옵니다.</td></tr>

@@ -1,11 +1,11 @@
 /*
- * C3 오른쪽 아래. 회전 안내 → 제한속도 → 신호등 순서로 오른쪽에서 왼쪽으로 놓는다.
- * 차로 안내와 부딪히면 신호등을 표지판 위로 올린다.
+ * C3 오른쪽 아래. 표지판이 오른쪽 끝, 신호등이 그 위, 회전 안내가 표지판 왼쪽에 놓인다.
+ * 세 자리 모두 고정이다. 옆 내용이 길어지거나 사라져도 서로 밀지 않는다.
  */
 import { arrivalClock, formatDistance, formatDuration } from '../core/format.js';
 import { clamp } from '../core/number.js';
 import { speedLimit } from '../core/state.js';
-import { measureText, weight } from '../core/text.js';
+import { measureNumber, measureText, weight } from '../core/text.js';
 import { clockText } from './clock-text.js';
 import { layoutLaneDock } from './lane-dock.js';
 
@@ -34,38 +34,40 @@ function etaLine(ui, guide, status, maxWidth, t) {
   return { text, size, w: text ? Math.min(width(parts, size), maxWidth) : 0 };
 }
 
+/** 화살표 자리. 거리가 줄며 자릿수가 바뀌어도 화살표가 따라 움직이지 않게 세 자리 폭을 비워 둔다 */
+const distanceSlot = (ctx, distance, size) => (distance ? Math.max(...['000m', distance].map((text) => measureNumber(ctx, text, size, weight.value))) : 0);
+
+/** 표지판과 신호등이 서는 기둥. 내용과 상관없이 늘 같은 자리 */
+export function guideColumn(ui) {
+  const { screen } = ui;
+  const sign = ui.tokens('speed-limit');
+  const baseY = screen.height - screen.bottom;
+  const x = screen.width - screen.padX - sign.radius;
+  return { x, baseY, signY: baseY - sign.lift, lightY: baseY - ui.tokens('traffic-light').lift, turnRight: x - sign.radius - ui.tokens('turn-guide').gap };
+}
+
 export function layoutGuideBlock(ui) {
   const { ctx, frame, screen } = ui;
   const dock = layoutLaneDock(ui);
   const center = screen.width / 2;
   const centerRight = dock.count ? center + dock.width / 2 + 28 : center + 170;
-  const baseY = screen.height - screen.bottom;
-  let right = screen.width - screen.padX;
+  const column = guideColumn(ui);
+  const { baseY, turnRight: right } = column;
 
   let turn = null;
   if (frame.tbt) {
     const t = ui.tokens('turn-guide');
     const guide = frame.tbt;
     const status = guideStatus(ui);
-    const maxWidth = dock.count ? clamp(right - centerRight - 220, 320, 480) : t.maxWidth;
+    const maxWidth = dock.count ? clamp(right - centerRight, 320, 480) : t.maxWidth;
     const distance = guide.xDistToTurn > 0 ? formatDistance(guide.xDistToTurn) : '';
-    const distanceW = distance ? measureText(ctx, distance, t.distanceSize, weight.value) : 0;
+    const distanceW = distanceSlot(ctx, distance, t.distanceSize);
     const road = guide.mainText || guide.roadName || '';
-    const roadW = road ? Math.min(measureText(ctx, road, t.roadSize, weight.text), maxWidth) : 0;
     const eta = etaLine(ui, guide, status, maxWidth, t);
-    const hasGlyph = guide.xTurnInfo > 0;
-    turn = { right, maxWidth, distance, distanceW, road, eta, status, code: hasGlyph ? guide.xTurnInfo : 0 };
-    right -= Math.max(hasGlyph ? distanceW + t.glyphGap : distanceW, roadW, eta.w, t.minWidth) + t.gap;
+    turn = { right, maxWidth, distance, distanceW, road, eta, status, code: guide.xTurnInfo > 0 ? guide.xTurnInfo : 0 };
   }
 
-  const signT = ui.tokens('speed-limit');
-  const lightT = ui.tokens('traffic-light');
   const limit = speedLimit(frame);
-  const signX = right - signT.radius;
-  const sign = limit.value > 0 ? { ...limit, x: signX, y: baseY - signT.lift } : null;
-  if (sign) right -= signT.radius * 2 + signT.gap;
-  const light = sign && right - 68 < centerRight
-    ? { x: signX, y: baseY - (limit.camera ? lightT.liftOverCam : lightT.liftOverSign) }
-    : { x: right - 36, y: baseY - lightT.lift };
-  return { turn, sign, light, baseY };
+  const sign = limit.value > 0 ? { ...limit, x: column.x, y: column.signY } : null;
+  return { turn, sign, light: { x: column.x, y: column.lightY }, baseY };
 }

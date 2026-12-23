@@ -1,6 +1,6 @@
 import { formatDistance } from '../core/format.js';
 import { phase, presence } from '../core/motion.js';
-import { drawText, weight } from '../core/text.js';
+import { drawNumber, drawText, weight } from '../core/text.js';
 import { layoutGuideBlock, guideStatus } from '../layout/guide-block.js';
 import { drawTurnArrow } from './turn-arrow.js';
 
@@ -27,7 +27,7 @@ export function drawTurnGuide(ui) {
   ctx.save();
   ctx.globalAlpha *= presence(shown);
   const right = { align: 'right' };
-  if (turn.distance) drawText(ui, turn.distance, turn.right, baseY - t.distanceLift, { size: t.distanceSize, weight: weight.value, color: t.color, ...right });
+  if (turn.distance) drawNumber(ui, turn.distance, turn.right, baseY - t.distanceLift, { size: t.distanceSize, weight: weight.value, color: t.color, ...right });
   if (turn.code) drawTurnArrow(ui, turn.code, turn.right - turn.distanceW - t.glyphGap / 2, baseY - t.glyphLift, t.glyph, turn.status.color, { size: t.arriveSize, width: t.glyphGap - 16 });
   if (turn.road) drawText(ui, turn.road, turn.right, baseY - t.roadLift, { size: t.roadSize, color: t.color, maxWidth: turn.maxWidth, ...right });
   if (turn.eta.text) {

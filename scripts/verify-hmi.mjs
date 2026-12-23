@@ -101,6 +101,16 @@ async function inspect({ device, minCamera, part, parts }) {
   }
   expect(near(one.pixels(), two.pixels()), '같은 기록인데 그림이 다릅니다');
 
+  // 제한속도와 신호등은 옆 안내의 길이가 바뀌어도 같은 자리에 있다
+  const guide = (mainText, xDistToTurn) => ({ tbt: { xTurnInfo: 2, xDistToTurn, nGoPosDist: 4100, nGoPosTime: 480, atcType: 'prepare', mainText } });
+  const lanesAhead = { laneInfo: { count: 6, turnInfo: [2, 8, 8, 8, 8, 32], available: [2, 8, 8, 8, 8, 32], etcInfo: [0, 0, 0, 0, 0, 0] } };
+  const contents = [{ tbt: null, laneInfo: null }, guide('삼성역', 277), guide('올림픽대로 잠실종합운동장 방면', 1200), guide('삼성역', 9), { ...guide('삼성역', 90), ...lanesAhead }];
+  const signs = contents.map((set, i) => {
+    main.hmi.render({ ...still, trafficState: 1, trafficStateCarrot: 1, ...set }, options(base, 1, { only: ['camera', 'speed-limit', 'traffic-light'], epoch: `sign ${i}` }));
+    return main.pixels();
+  });
+  expect(!same(signs[0], plain) && signs.every((sign) => near(sign, signs[0])), '옆 안내에 따라 제한속도나 신호등 자리가 움직입니다');
+
   // 가까운 차선은 화면 맨 아래까지 이어진다
   main.hmi.render(still, options(base, 1, { only: ['camera', 'lane-line'], epoch: 'lane' }));
   const lanes = main.pixels();

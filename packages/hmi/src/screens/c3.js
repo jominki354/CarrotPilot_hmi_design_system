@@ -1,7 +1,7 @@
 /* C3 2160 × 1080 전체 화면 */
 import { num } from '../core/number.js';
 import { RoadProjection } from '../core/projection.js';
-import { isFullAlert, speedLimit, trafficSignal } from '../core/state.js';
+import { isFullAlert, trafficSignal } from '../core/state.js';
 import { measureText, weight } from '../core/text.js';
 import { drawCarrotMark } from '../drive/carrot-mark.js';
 import { drawDriveMode } from '../drive/drive-mode.js';
@@ -16,7 +16,7 @@ import { drawLaneMode } from '../guide/lane-mode.js';
 import { drawSpeedLimit } from '../guide/speed-limit.js';
 import { drawTrafficLight } from '../guide/traffic-light.js';
 import { drawTurnGuide } from '../guide/turn-guide.js';
-import { formatDistance } from '../core/format.js';
+import { layoutGuideBlock } from '../layout/guide-block.js';
 import { layoutLaneDock } from '../layout/lane-dock.js';
 import { speedBlockAreas } from '../layout/speed-block.js';
 import { drawCamera } from '../road/camera.js';
@@ -40,22 +40,17 @@ function hudAreas(ui) {
   const areas = speedBlockAreas(ui);
   const dock = layoutLaneDock(ui);
   const lane = ui.tokens('lane-guide');
-  const sign = ui.tokens('speed-limit');
-  const light = ui.tokens('traffic-light');
-  const baseY = screen.height - screen.bottom;
-  const limit = speedLimit(frame);
-  let right = screen.width - screen.padX;
+  const { turn, sign, light, baseY } = layoutGuideBlock(ui);
+  const lamp = ui.tokens('traffic-light');
   if (dock.count) areas.push({ x: (screen.width - dock.width) / 2 - 6, y: screen.height - lane.bottom - lane.height - 4, w: dock.width + 12, h: 200 });
-  if (frame.tbt) {
+  if (turn) {
     const t = ui.tokens('turn-guide');
-    const distance = frame.tbt.xDistToTurn > 0 ? measureText(ctx, formatDistance(frame.tbt.xDistToTurn), t.distanceSize, weight.value) + t.glyphGap : 0;
-    const road = Math.min(t.maxWidth, measureText(ctx, frame.tbt.mainText || frame.tbt.roadName || '', t.roadSize, weight.text));
-    const width = Math.max(distance, road, t.minWidth);
-    areas.push({ x: right - width - 24, y: baseY - 236, w: width + 200, h: 420 });
-    right -= width + t.gap;
+    const road = Math.min(turn.maxWidth, measureText(ctx, turn.road, t.roadSize, weight.text));
+    const width = Math.max(turn.distanceW + (turn.code ? t.glyphGap : 0), road, turn.eta.w);
+    areas.push({ x: turn.right - width - 24, y: baseY - 236, w: width + 24, h: 420 });
   }
-  if (trafficSignal(frame) && dock.count && frame.tbt) areas.push({ x: right - sign.radius - 40, y: baseY - (limit.camera ? light.liftOverCam : light.liftOverSign) - 84, w: 80, h: 168 });
-  if (limit.camera) areas.push({ x: right - 146, y: baseY - 240, w: 148, h: 72 });
+  if (trafficSignal(frame)) areas.push({ x: light.x - lamp.width / 2 - 10, y: light.y - lamp.height / 2 - 10, w: lamp.width + 20, h: lamp.height + 20 });
+  if (sign?.camera) areas.push({ x: sign.x - 74, y: baseY - 240, w: 148, h: 72 });
   return areas;
 }
 

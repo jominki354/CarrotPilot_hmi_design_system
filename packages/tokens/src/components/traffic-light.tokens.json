@@ -89,17 +89,8 @@
       },
       "lift": {
         "$type": "dimension",
-        "$value": 96
-      },
-      "liftOverSign": {
-        "$type": "dimension",
-        "$value": 296,
-        "$description": "표지판 위에 놓을 때"
-      },
-      "liftOverCam": {
-        "$type": "dimension",
         "$value": 356,
-        "$description": "CAM 글자까지 있을 때"
+        "$description": "표지판 위 고정 자리. CAM 글자까지 비켜선다"
       },
       "glow": {
         "$type": "dimension",
