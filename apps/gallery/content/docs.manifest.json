@@ -33,6 +33,7 @@
     { "section": "guidelines", "slug": "human-factors", "title": "인문·인간공학", "summary": "이미 배운 뜻, 문화, 운전의 주인, 읽는 순서와 말투" },
     { "section": "guidelines", "slug": "readability", "title": "가독성", "summary": "글자 크기, 굵기, 외곽선, 숫자" },
     { "section": "guidelines", "slug": "contrast", "title": "대비", "summary": "영상 위에서의 밝기 차이와 계산 방법" },
+    { "section": "guidelines", "slug": "outside-light", "title": "밖의 밝기", "summary": "눈부신 낮과 밤에 저절로 달라지는 것" },
     { "section": "guidelines", "slug": "consistency", "title": "일관성", "summary": "같은 뜻은 같은 색, 자리, 말로" },
     { "section": "guidelines", "slug": "attention", "title": "시선과 주의", "summary": "눈길을 끄는 것의 수를 줄이는 법" },
     { "section": "guidelines", "slug": "alert-priority", "title": "경고 우선순위", "summary": "경고 단계와 함께 숨기는 것" },

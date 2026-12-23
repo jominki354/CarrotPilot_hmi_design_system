@@ -1,0 +1,87 @@
+<header class="doc-head">
+  <p class="doc-kicker">Guideline</p>
+  <h1>밖의 밝기</h1>
+  <p class="doc-lead">하얀 하늘 앞에서는 글자가 묻히고, 깜깜한 밤에는 하얀 글자가 눈부십니다. 화면은 카메라가 잰 밝기를 읽어 외곽선, 음영, 하얀 글자를 천천히 맞춥니다. 설정할 것은 없습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">자동</span><span class="doc-tag">색은 그대로</span><span class="doc-tag">번쩍임 없음</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="tunnel" data-play>
+    <figcaption>어두운 곳과 햇빛을 오갑니다. 영상이 바뀐 뒤 글자가 뒤따라 천천히 맞춰집니다.</figcaption>
+  </figure>
+  <div class="hmi-states" data-device="c3" data-scene="white" data-crop="0 0 1080 240">
+    <figure data-patch='{"light":null}'><figcaption>눈부실 때, 맞추기 전</figcaption></figure>
+    <figure data-patch='{}'><figcaption>눈부실 때, 맞춘 뒤. 외곽선과 그림자, 위쪽 음영이 진합니다.</figcaption></figure>
+  </div>
+  <div class="hmi-states" data-device="c3" data-scene="tunnel" data-at="0" data-crop="0 580 1080 500">
+    <figure data-patch='{"light":null}'><figcaption>어두울 때, 맞추기 전</figcaption></figure>
+    <figure data-patch='{}'><figcaption>어두울 때, 맞춘 뒤. 하얀 숫자만 눌리고 상태색은 같습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>무엇을 보고 정하나</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>판단</th><th>읽는 값</th><th>시작</th><th>최대</th></tr></thead>
+      <tbody>
+        <tr><td>눈부심</td><td>도로 카메라 영상 위에서 8~36% 높이의 평균 밝기</td><td>{{value.ambient.glare.from}}</td><td>{{value.ambient.glare.to}}</td></tr>
+        <tr><td>어두움</td><td>광각 카메라의 <code>exposureValPercent</code></td><td>{{value.ambient.dark.from}}%</td><td>{{value.ambient.dark.to}}%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>노출값만으로는 하늘만 하얀 경우를 알 수 없습니다. 카메라가 화면 전체에 노출을 맞추기 때문입니다. 그래서 위쪽 글자가 놓이는 자리의 밝기를 따로 봅니다. 어두움에는 기기가 화면 밝기를 정할 때 쓰는 노출값을 그대로 씁니다.</p>
+  <p>기준은 주행 기록 15개, 각 1분에서 잰 값으로 정했습니다. 낮 기록의 노출값은 1.2~4%였고, 밤 기록은 대부분 80%를 넘었습니다. 위쪽 밝기는 낮에 0.24~0.68, 밤에 0.12 이하였습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>무엇이 달라지나</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>항목</th><th>기본</th><th>눈부실 때</th><th>어두울 때</th></tr></thead>
+      <tbody>
+        <tr><td>외곽선 두께</td><td>1배</td><td>{{value.ambient.outlineGrow}}배</td><td>같음</td></tr>
+        <tr><td>외곽선 진하기</td><td>{{value.outline.alpha}}</td><td>{{value.ambient.outlineAlpha}}</td><td>같음</td></tr>
+        <tr><td>그림자 진하기</td><td>{{value.shadow.alpha}}</td><td>{{value.ambient.shadowAlpha}}</td><td>같음</td></tr>
+        <tr><td>위쪽 음영</td><td>{{value.scrim.common.strength}}</td><td>{{value.scrim.common.glare}}</td><td>{{value.scrim.common.night}}</td></tr>
+        <tr><td>아래쪽 음영</td><td>{{value.scrim.common.strength}}</td><td>같음</td><td>{{value.scrim.common.night}}</td></tr>
+        <tr><td>하얀 글자, 표지판, 갈 차로 칸</td><td>1배</td><td>같음</td><td>밝기 {{value.ambient.ink}}배</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>밤에는 영상이 이미 어두워 음영이 덜 필요합니다. 옅게 해서 어두운 길을 더 보여 줍니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>{{value.ambient.settle}}ms에 걸쳐 따라갑니다. 기기의 화면 밝기가 바뀌는 속도와 같아 둘이 따로 놀지 않습니다.</li>
+    <li>{{value.ambient.hold}}보다 작은 변화는 무시합니다. 나무 그늘이나 가로등을 지날 때마다 글자가 변하지 않습니다.</li>
+    <li>엠버, 앰버, 크림슨, 세이지는 밤에도 그대로입니다. 뜻이 있는 색은 늘 같은 색이어야 합니다.</li>
+    <li>전체 화면 경고에서는 글자를 누르지 않습니다.</li>
+    <li>밝기 값이 없으면 기본 화면을 그립니다. 값이 끊겨도 글자는 읽힙니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>이미 있는 외곽선과 음영의 세기만 바꾸기</li><li>운전자가 바뀌는 순간을 알아차리지 못하게 하기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>글자 색을 검정으로 뒤집기</li><li>눈부실 때만 뒤에 판 깔기</li><li>글자마다 따로 밝기를 재서 굵기를 다르게 하기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>기기에 옮길 때</h2>
+  <ul>
+    <li>위쪽 밝기는 영상의 모든 점을 읽지 않고 드문드문 뽑아 평균을 냅니다. 초당 두 번이면 충분합니다. 이 사이트의 기록도 그 간격입니다.</li>
+    <li>외곽선, 그림자, 음영은 세기만 바뀌므로 셰이더에 숫자로 넘깁니다. 글자를 다시 굽지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>아직 확인하지 않은 것</h2>
+  <ul>
+    <li>실제 기기의 햇빛 반사와 밤의 눈부심에서 이 세기가 맞는지 보지 않았습니다.</li>
+    <li>밤에는 기기가 화면 밝기도 함께 낮춥니다. 기록에서는 4%까지 내려갔습니다. 여기에 글자까지 누르면 너무 어두운지 실차에서 확인해야 합니다.</li>
+    <li>터널을 지나는 기록은 없습니다. 위의 장면은 낮 영상의 밝기를 바꾼 것입니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../foundations/legibility.html">외곽선과 음영</a><a href="contrast.html">대비</a><a href="../components/scrim.html">위아래 음영</a><a href="camera-visibility.html">카메라 영상 가리지 않기</a></div>
+</section>

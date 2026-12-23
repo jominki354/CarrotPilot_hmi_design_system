@@ -42,13 +42,14 @@
     <figure data-patch='{"alert":{"text1":"핸들을 잡아주세요","text2":"","size":1,"status":2,"visual":0,"type":""}}'><figcaption>같은 자리의 위험 문구.</figcaption></figure>
   </div>
   <figure class="hmi-demo" data-device="c3" data-scene="tunnel" data-crop="0 380 1200 700" data-play>
-    <figcaption>영상 밝기가 바뀌어도 글자와 외곽선 사이의 대비는 같습니다.</figcaption>
+    <figcaption>하얘지면 외곽선이 진해져 대비가 조금 오르고, 어두워지면 하얀 글자가 살짝 눌립니다.</figcaption>
   </figure>
 </section>
 
 <section class="doc-section">
   <h2>외곽선과 영상</h2>
   <p>하얀 하늘 위의 외곽선과 하늘 사이는 11.92:1 입니다. 글자는 밝고 외곽선은 어두우니, 하얀 영상에서는 외곽선이 글자 모양을 그리고 어두운 영상에서는 글자가 모양을 그립니다. 중간 밝기에서도 둘 중 하나는 영상과 차이가 납니다.</p>
+  <p>눈부신 낮에는 외곽선이 {{value.ambient.outlineAlpha}}까지 진해져 아이보리 글자와의 비율이 17.29:1로 오릅니다. 밤에 살짝 누른 아이보리는 어두운 바탕과 13.44:1입니다.</p>
 </section>
 
 <section class="doc-section">
@@ -103,5 +104,5 @@
     <li>C4의 크림슨 글자는 {{value.device-status.c4.size}}px 까지 작아집니다. 이 크기에서 읽히는지 확인하지 않았습니다.</li>
     <li>그림자가 더하는 효과는 계산에 넣지 않았습니다.</li>
   </ul>
-  <div class="doc-links"><a href="../foundations/legibility.html">외곽선과 음영</a><a href="accessibility.html">접근성</a><a href="camera-visibility.html">카메라 영상 가리지 않기</a></div>
+  <div class="doc-links"><a href="../foundations/legibility.html">외곽선과 음영</a><a href="outside-light.html">밖의 밝기</a><a href="accessibility.html">접근성</a><a href="camera-visibility.html">카메라 영상 가리지 않기</a></div>
 </section>
