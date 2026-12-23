@@ -1,0 +1,19 @@
+{
+  "name": "@carrot-hmi/hmi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CarrotPilot onroad HMI canvas components driven by @carrot-hmi/tokens",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./meta": "./src/meta.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": { "check": "node scripts/check.mjs" },
+  "dependencies": {
+    "@carrot-hmi/brand": "workspace:*",
+    "@carrot-hmi/tokens": "workspace:*"
+  }
+}
