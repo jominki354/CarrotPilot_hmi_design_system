@@ -1,0 +1,47 @@
+{
+  "follow-line": {
+    "$description": "TF 목표 앞차 거리",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "under": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "half": {
+        "$type": "number",
+        "$value": 0.96,
+        "$description": "선 반폭 m"
+      },
+      "alpha": {
+        "$type": "number",
+        "$value": 0.92
+      },
+      "underAlpha": {
+        "$type": "number",
+        "$value": 0.42
+      }
+    },
+    "c3": {
+      "stroke": {
+        "$type": "dimension",
+        "$value": 7
+      },
+      "underStroke": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.tag}"
+      },
+      "hold": {
+        "$type": "dimension",
+        "$value": 10,
+        "$description": "이만큼 벗어날 때까지 움직이지 않는다"
+      }
+    }
+  }
+}

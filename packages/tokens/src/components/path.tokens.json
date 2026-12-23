@@ -1,0 +1,171 @@
+{
+  "path": {
+    "$description": "경로",
+    "common": {
+      "on": {
+        "$type": "color",
+        "$value": "{color.road.path}"
+      },
+      "override": {
+        "$type": "color",
+        "$value": "{color.road.pathOverride}"
+      },
+      "off": {
+        "$type": "color",
+        "$value": "{color.road.pathOff}"
+      },
+      "brake": {
+        "$type": "color",
+        "$value": "{color.status.danger}",
+        "$description": "브레이크등이 켜지면 가장자리만"
+      },
+      "sweep": {
+        "$type": "color",
+        "$value": "{color.road.pathOverride}",
+        "$description": "켜질 때 앞으로 나아가는 빛"
+      },
+      "sweepOff": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "꺼질 때 돌아오는 빛"
+      },
+      "width": {
+        "$type": "number",
+        "$value": 0.98,
+        "$description": "길 폭 배율"
+      },
+      "outerWidth": {
+        "$type": "number",
+        "$value": 1.14,
+        "$description": "색이 흐르는 범위 폭 배율"
+      },
+      "lift": {
+        "$type": "number",
+        "$value": 1.22,
+        "$description": "카메라 높이 m"
+      },
+      "leadGap": {
+        "$type": "number",
+        "$value": 0.35,
+        "$description": "앞차 앞에서 멈추는 거리 m"
+      },
+      "fillOnNear": {
+        "$type": "number",
+        "$value": 0.24,
+        "$description": "켜짐 · 가까운 곳"
+      },
+      "fillOnMid": {
+        "$type": "number",
+        "$value": 0.18,
+        "$description": "켜짐 · 중간"
+      },
+      "fillOnFar": {
+        "$type": "number",
+        "$value": 0.07,
+        "$description": "켜짐 · 먼 곳"
+      },
+      "fillHoldNear": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "개입 · 가까운 곳"
+      },
+      "fillHoldMid": {
+        "$type": "number",
+        "$value": 0.15,
+        "$description": "개입 · 중간"
+      },
+      "fillHoldFar": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "개입 · 먼 곳"
+      },
+      "fillOffNear": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "꺼짐 · 가까운 곳"
+      },
+      "fillOffMid": {
+        "$type": "number",
+        "$value": 0.09,
+        "$description": "꺼짐 · 중간"
+      },
+      "fillOffFar": {
+        "$type": "number",
+        "$value": 0.03,
+        "$description": "꺼짐 · 먼 곳"
+      },
+      "edgeSteps": {
+        "$type": "number",
+        "$value": 14,
+        "$description": "가장자리로 갈수록 진해지는 겹 수"
+      },
+      "edgeAlpha": {
+        "$type": "number",
+        "$value": 0.15,
+        "$description": "한 겹이 더하는 진하기 비율"
+      },
+      "edgeStep": {
+        "$type": "number",
+        "$value": 0.021,
+        "$description": "한 겹의 폭 비율 (laneless)"
+      },
+      "laneInset": {
+        "$type": "number",
+        "$value": 0.16,
+        "$description": "차선에서 안쪽으로 띄우는 거리 m (lanemode)"
+      },
+      "laneStep": {
+        "$type": "number",
+        "$value": 0.047,
+        "$description": "한 겹의 폭 m (lanemode)"
+      },
+      "railFar": {
+        "$type": "number",
+        "$value": 0.34,
+        "$description": "가장자리 선 · 먼 끝"
+      },
+      "railMid": {
+        "$type": "number",
+        "$value": 0.84,
+        "$description": "가장자리 선 · 중간"
+      },
+      "railOff": {
+        "$type": "number",
+        "$value": 0.72,
+        "$description": "가장자리 선 · 꺼졌을 때"
+      },
+      "sweepAlpha": {
+        "$type": "number",
+        "$value": 0.72,
+        "$description": "지나가는 빛"
+      },
+      "sweepReach": {
+        "$type": "number",
+        "$value": 0.34,
+        "$description": "빛 덩어리 길이 비율"
+      }
+    },
+    "c3": {
+      "rail": {
+        "$type": "dimension",
+        "$value": 12.825,
+        "$description": "가장자리 선 굵기"
+      },
+      "sweepPad": {
+        "$type": "dimension",
+        "$value": 34
+      }
+    },
+    "c4": {
+      "rail": {
+        "$type": "dimension",
+        "$value": 4.86,
+        "$description": "가장자리 선 굵기"
+      },
+      "sweepPad": {
+        "$type": "dimension",
+        "$value": 10
+      }
+    }
+  }
+}

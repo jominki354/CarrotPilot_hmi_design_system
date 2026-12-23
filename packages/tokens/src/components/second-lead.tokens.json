@@ -1,0 +1,68 @@
+{
+  "second-lead": {
+    "$description": "앞앞차",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "carHalf": {
+        "$type": "number",
+        "$value": 1.04,
+        "$description": "차 반폭 m"
+      },
+      "minGap": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "앞차보다 이만큼 멀어야 그린다 m"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "stroke": {
+        "$type": "dimension",
+        "$value": 5.88,
+        "$description": "테두리 굵기"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "minHalf": {
+        "$type": "dimension",
+        "$value": 46
+      },
+      "minHeight": {
+        "$type": "dimension",
+        "$value": 86
+      },
+      "maxHeight": {
+        "$type": "dimension",
+        "$value": 250
+      },
+      "strokeBottom": {
+        "$type": "number",
+        "$value": 0.72
+      },
+      "strokeMid": {
+        "$type": "number",
+        "$value": 0.52
+      },
+      "strokeTop": {
+        "$type": "number",
+        "$value": 0.36
+      },
+      "tintNear": {
+        "$type": "number",
+        "$value": 0.06
+      },
+      "tintMid": {
+        "$type": "number",
+        "$value": 0.02
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "side-light": {
+    "$description": "옆빛",
+    "common": {
+      "blinker": {
+        "$type": "color",
+        "$value": "{color.status.go}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "blinkerAlpha": {
+        "$type": "number",
+        "$value": 0.62
+      },
+      "blindspotAlpha": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "sweepAlpha": {
+        "$type": "number",
+        "$value": 0.42,
+        "$description": "방향지시등이 바깥으로 흐르는 빛"
+      },
+      "passAlpha": {
+        "$type": "number",
+        "$value": 0.85,
+        "$description": "BSD 가 켜지고 꺼질 때 지나가는 빛"
+      }
+    },
+    "c3": {
+      "reach": {
+        "$type": "dimension",
+        "$value": 330
+      },
+      "rim": {
+        "$type": "dimension",
+        "$value": 10,
+        "$description": "화면 끝의 밝은 결"
+      }
+    },
+    "c4": {
+      "reach": {
+        "$type": "dimension",
+        "$value": 78
+      },
+      "rim": {
+        "$type": "dimension",
+        "$value": 4,
+        "$description": "화면 끝의 밝은 결"
+      }
+    }
+  }
+}

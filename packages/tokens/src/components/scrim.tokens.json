@@ -1,0 +1,31 @@
+{
+  "scrim": {
+    "$description": "위아래 음영",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "strength": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "화면 끝에서 가장 진한 정도"
+      },
+      "topReach": {
+        "$type": "number",
+        "$value": 0.34,
+        "$description": "위에서 내려오는 높이 비율"
+      },
+      "bottomReach": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "아래에서 올라오는 높이 비율"
+      },
+      "steps": {
+        "$type": "number",
+        "$value": 6,
+        "$description": "부드러운 곡선을 나누는 수"
+      }
+    }
+  }
+}

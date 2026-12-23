@@ -1,0 +1,47 @@
+{
+  "speed-block": {
+    "$description": "왼쪽 아래 속도 묶음의 자리",
+    "common": {
+      "cap": {
+        "$type": "number",
+        "$value": 0.727,
+        "$description": "글자 크기 대비 숫자가 차지하는 높이"
+      }
+    },
+    "c3": {
+      "row": {
+        "$type": "dimension",
+        "$value": 86,
+        "$description": "맨 아랫줄에서 현재속도까지"
+      },
+      "lift": {
+        "$type": "dimension",
+        "$value": 44,
+        "$description": "현재속도에서 설정속도까지"
+      }
+    },
+    "c4": {
+      "x": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "row": {
+        "$type": "dimension",
+        "$value": 33
+      },
+      "lift": {
+        "$type": "dimension",
+        "$value": 12
+      },
+      "liftBase": {
+        "$type": "dimension",
+        "$value": 100,
+        "$description": "설정속도 높이를 정하는 기준 크기"
+      }
+    }
+  }
+}

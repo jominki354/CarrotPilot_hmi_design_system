@@ -1,0 +1,108 @@
+{
+  "clock": {
+    "$description": "시각과 날짜",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "recording": {
+        "$type": "color",
+        "$value": "{color.status.danger}",
+        "$description": "녹화 점"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.title}"
+      },
+      "dateSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": -2
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 128
+      },
+      "dateY": {
+        "$type": "dimension",
+        "$value": 196
+      },
+      "dateOnlyY": {
+        "$type": "dimension",
+        "$value": 118
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": 12
+      },
+      "dotGap": {
+        "$type": "dimension",
+        "$value": 28
+      },
+      "dotY": {
+        "$type": "dimension",
+        "$value": 90
+      }
+    },
+    "c4": {
+      "x": {
+        "$type": "dimension",
+        "$value": 94
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": 36
+      },
+      "dateSize": {
+        "$type": "dimension",
+        "$value": 20
+      },
+      "sizeAlone": {
+        "$type": "dimension",
+        "$value": 44
+      },
+      "dateSizeAlone": {
+        "$type": "dimension",
+        "$value": 28
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": -1
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 35
+      },
+      "yAlone": {
+        "$type": "dimension",
+        "$value": 45
+      },
+      "dateY": {
+        "$type": "dimension",
+        "$value": 58
+      },
+      "dateYAlone": {
+        "$type": "dimension",
+        "$value": 42
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": 5
+      },
+      "dotX": {
+        "$type": "dimension",
+        "$value": 12
+      },
+      "dotY": {
+        "$type": "dimension",
+        "$value": 12
+      }
+    }
+  }
+}

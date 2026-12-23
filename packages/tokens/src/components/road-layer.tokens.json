@@ -1,0 +1,82 @@
+{
+  "road-layer": {
+    "$description": "글자 뒤 도로 그림 덜어내기",
+    "common": {
+      "holeStrength": {
+        "$type": "number",
+        "$value": 0.94,
+        "$description": "앞차 박스 안을 비우는 정도"
+      }
+    },
+    "c3": {
+      "road": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "차선 · 경로를 덜어내는 정도"
+      },
+      "blindspot": {
+        "$type": "number",
+        "$value": 0.72,
+        "$description": "BSD 를 덜어내는 정도. 안전 정보라 일부를 남긴다"
+      },
+      "lead": {
+        "$type": "number",
+        "$value": 0.9,
+        "$description": "앞차 테두리를 덜어내는 정도"
+      },
+      "maskScale": {
+        "$type": "number",
+        "$value": 0.25,
+        "$description": "흐린 마스크를 굽는 배율"
+      },
+      "maskBlur": {
+        "$type": "dimension",
+        "$value": 5.5
+      },
+      "maskRadius": {
+        "$type": "dimension",
+        "$value": 9
+      },
+      "textPad": {
+        "$type": "dimension",
+        "$value": 12,
+        "$description": "글자 둘레로 더 비우는 폭"
+      }
+    },
+    "c4": {
+      "road": {
+        "$type": "number",
+        "$value": 0.84,
+        "$description": "차선 · 경로를 덜어내는 정도"
+      },
+      "blindspot": {
+        "$type": "number",
+        "$value": 0.6,
+        "$description": "BSD 를 덜어내는 정도"
+      },
+      "lead": {
+        "$type": "number",
+        "$value": 0.9,
+        "$description": "앞차 테두리를 덜어내는 정도"
+      },
+      "maskScale": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "흐린 마스크를 굽는 배율"
+      },
+      "maskBlur": {
+        "$type": "dimension",
+        "$value": 6
+      },
+      "maskRadius": {
+        "$type": "dimension",
+        "$value": 10
+      },
+      "textPad": {
+        "$type": "dimension",
+        "$value": 3,
+        "$description": "글자 둘레로 더 비우는 폭"
+      }
+    }
+  }
+}

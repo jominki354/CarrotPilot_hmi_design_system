@@ -1,0 +1,90 @@
+{
+  "carrot-mark": {
+    "$description": "당근",
+    "common": {
+      "on": {
+        "$type": "color",
+        "$value": "{color.status.go}",
+        "$description": "조향이 켜짐"
+      },
+      "limit": {
+        "$type": "color",
+        "$value": "{color.status.engaged}",
+        "$description": "조향 힘이 한계에 가까움"
+      },
+      "off": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "under": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "underAlpha": {
+        "$type": "number",
+        "$value": 0.75
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": 114
+      },
+      "centerY": {
+        "$type": "dimension",
+        "$value": 102
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 36,
+        "$description": "공기압이 없을 때 왼쪽 글자까지"
+      },
+      "dimAlpha": {
+        "$type": "number",
+        "$value": 0.72,
+        "$description": "지금 켤 수 없을 때"
+      },
+      "shadowBlur": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "shadowY": {
+        "$type": "dimension",
+        "$value": 3
+      },
+      "shadowAlpha": {
+        "$type": "number",
+        "$value": 0.82
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": 46
+      },
+      "centerX": {
+        "$type": "dimension",
+        "$value": 47
+      },
+      "centerY": {
+        "$type": "dimension",
+        "$value": 35
+      },
+      "laneLift": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "차선 그림을 올리는 비율"
+      },
+      "underOffset": {
+        "$type": "dimension",
+        "$value": 1.196,
+        "$description": "밑그림 두께"
+      },
+      "limitAt": {
+        "$type": "number",
+        "$value": 0.875,
+        "$description": "이 힘부터 한계 표시"
+      }
+    }
+  }
+}

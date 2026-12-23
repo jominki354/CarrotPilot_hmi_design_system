@@ -1,0 +1,63 @@
+{
+  "tire-pressure": {
+    "$description": "타이어 공기압",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "low": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "empty": {
+        "$type": "color",
+        "$value": "{color.text.dim}"
+      },
+      "lowLimit": {
+        "$type": "number",
+        "$value": 31,
+        "$description": "이보다 낮으면 빨강 psi"
+      },
+      "min": {
+        "$type": "number",
+        "$value": 5,
+        "$description": "이보다 낮으면 값 없음"
+      },
+      "max": {
+        "$type": "number",
+        "$value": 60,
+        "$description": "이보다 높으면 값 없음"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 26,
+        "$description": "당근에서 띄우는 폭"
+      },
+      "topOffset": {
+        "$type": "dimension",
+        "$value": -12
+      },
+      "bottomOffset": {
+        "$type": "dimension",
+        "$value": 52
+      },
+      "reserve": {
+        "$type": "dimension",
+        "$value": 92,
+        "$description": "오른쪽 숫자 자리"
+      },
+      "leftReserve": {
+        "$type": "dimension",
+        "$value": 128,
+        "$description": "왼쪽 숫자 자리"
+      }
+    }
+  }
+}

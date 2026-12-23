@@ -1,0 +1,95 @@
+{
+  "device-status": {
+    "$description": "기기 상태",
+    "common": {
+      "value": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "name": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "nameAlpha": {
+        "$type": "number",
+        "$value": 0.9
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "cpuLimit": {
+        "$type": "number",
+        "$value": 80,
+        "$description": "넘으면 빨강 °C"
+      },
+      "memoryLimit": {
+        "$type": "number",
+        "$value": 85,
+        "$description": "넘으면 빨강 %"
+      },
+      "diskFree": {
+        "$type": "number",
+        "$value": 15,
+        "$description": "남은 공간이 이보다 적으면 빨강 %"
+      },
+      "voltageLimit": {
+        "$type": "number",
+        "$value": 11.8,
+        "$description": "낮으면 빨강 V"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "nameSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.tag}"
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 114
+      },
+      "nameGap": {
+        "$type": "dimension",
+        "$value": 9
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 22
+      },
+      "carrotGap": {
+        "$type": "dimension",
+        "$value": 6
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": 18
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 32
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 10
+      },
+      "minCpu": {
+        "$type": "dimension",
+        "$value": 56
+      },
+      "clockGap": {
+        "$type": "dimension",
+        "$value": 16
+      },
+      "value": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      }
+    }
+  }
+}

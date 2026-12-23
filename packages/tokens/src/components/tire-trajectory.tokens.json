@@ -1,0 +1,116 @@
+{
+  "tire-trajectory": {
+    "$description": "타이어 궤적",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "offset": {
+        "$type": "number",
+        "$value": 0.76,
+        "$description": "길 가운데에서 바퀴까지 m"
+      },
+      "half": {
+        "$type": "number",
+        "$value": 0.17,
+        "$description": "자국 반폭 m"
+      },
+      "far": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "먼 끝 진하기"
+      },
+      "treadAlpha": {
+        "$type": "number",
+        "$value": 0.92,
+        "$description": "바퀴 무늬 진하기"
+      },
+      "treadFar": {
+        "$type": "number",
+        "$value": 34,
+        "$description": "바퀴 무늬를 그리는 거리 m"
+      },
+      "cautionAt": {
+        "$type": "number",
+        "$value": 0.38,
+        "$description": "차선까지 남은 폭 대비 쏠림 · 주의"
+      },
+      "dangerAt": {
+        "$type": "number",
+        "$value": 0.85,
+        "$description": "차선까지 남은 폭 대비 쏠림 · 위험"
+      },
+      "minDrift": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "색을 바꾸기 시작하는 쏠림 m"
+      },
+      "carHalf": {
+        "$type": "number",
+        "$value": 0.9,
+        "$description": "차 반폭 m"
+      },
+      "laneWidth": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "한쪽 차선만 보일 때 쓰는 차로 폭 m"
+      }
+    },
+    "c3": {
+      "near": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "가까운 곳 진하기"
+      },
+      "mid": {
+        "$type": "number",
+        "$value": 0.42
+      },
+      "labelSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "gaugeWidth": {
+        "$type": "dimension",
+        "$value": 140,
+        "$description": "쏠림 눈금 폭"
+      },
+      "gaugeHeight": {
+        "$type": "dimension",
+        "$value": 4
+      },
+      "gaugeDot": {
+        "$type": "dimension",
+        "$value": 7
+      },
+      "gaugeAlpha": {
+        "$type": "number",
+        "$value": 0.28
+      },
+      "gaugeCenterAlpha": {
+        "$type": "number",
+        "$value": 0.52
+      }
+    },
+    "c4": {
+      "near": {
+        "$type": "number",
+        "$value": 0.72,
+        "$description": "가까운 곳 진하기"
+      },
+      "mid": {
+        "$type": "number",
+        "$value": 0.58
+      }
+    }
+  }
+}

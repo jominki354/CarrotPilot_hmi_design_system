@@ -1,0 +1,38 @@
+{
+  "speed-reason": {
+    "$description": "속도 이유",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}",
+        "$description": "감속 중"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 30,
+        "$description": "설정속도에서 띄우는 폭"
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": 23
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 12.5,
+        "$description": "설정속도에서 띄우는 폭"
+      }
+    }
+  }
+}

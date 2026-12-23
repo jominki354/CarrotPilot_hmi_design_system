@@ -1,0 +1,93 @@
+{
+  "speed-limit": {
+    "$description": "제한속도",
+    "common": {
+      "face": {
+        "$type": "color",
+        "$value": "{color.sign.face}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{color.sign.ring}"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "{color.sign.ink}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "labelOver": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      },
+      "over": {
+        "$type": "number",
+        "$value": 2,
+        "$description": "이만큼 넘으면 켜진다 km/h"
+      },
+      "ringOuter": {
+        "$type": "number",
+        "$value": 0.955,
+        "$description": "반지름 대비"
+      },
+      "ringInner": {
+        "$type": "number",
+        "$value": 0.735,
+        "$description": "반지름 대비"
+      },
+      "digitWidth": {
+        "$type": "number",
+        "$value": 1.02,
+        "$description": "반지름 대비"
+      },
+      "digitWidth3": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "세 자리일 때"
+      },
+      "overScale": {
+        "$type": "number",
+        "$value": 1.16,
+        "$description": "넘었을 때 숫자 크기"
+      },
+      "shadowAlpha": {
+        "$type": "number",
+        "$value": 0.5
+      }
+    },
+    "c3": {
+      "radius": {
+        "$type": "dimension",
+        "$value": 88
+      },
+      "lift": {
+        "$type": "dimension",
+        "$value": 96
+      },
+      "labelSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 24
+      }
+    },
+    "c4": {
+      "radius": {
+        "$type": "dimension",
+        "$value": 29
+      },
+      "insetX": {
+        "$type": "dimension",
+        "$value": 39
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 40
+      }
+    }
+  }
+}

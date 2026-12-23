@@ -1,0 +1,137 @@
+{
+  "palette": {
+    "$description": "화면이 쓰는 모든 색의 원본. 컴포넌트는 직접 쓰지 않고 semantic 색을 거친다",
+    "charcoal": {
+      "800": {
+        "$type": "color",
+        "$value": "#161513",
+        "$description": "영상이 없을 때 하늘"
+      },
+      "850": {
+        "$type": "color",
+        "$value": "#121110",
+        "$description": "표지판 숫자"
+      },
+      "870": {
+        "$type": "color",
+        "$value": "#0D0C0B",
+        "$description": "영상이 없을 때 땅"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#100F0E",
+        "$description": "판"
+      },
+      "930": {
+        "$type": "color",
+        "$value": "#0A0A09",
+        "$description": "신호등 몸통"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#080707",
+        "$description": "화면 바탕"
+      },
+      "990": {
+        "$type": "color",
+        "$value": "#050504",
+        "$description": "외곽선과 음영"
+      }
+    },
+    "ivory": {
+      "50": {
+        "$type": "color",
+        "$value": "#F7F5F2",
+        "$description": "가장 밝은 글자"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#F6F4EF",
+        "$description": "표지판 흰 판"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#E6E2DA",
+        "$description": "보조 글자"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#D4CFC5",
+        "$description": "꺼진 경로"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#B8B2A7",
+        "$description": "도로 경계"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#9A948A",
+        "$description": "값 없음"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#6F6A62",
+        "$description": "갈 수 없는 차로"
+      }
+    },
+    "ember": {
+      "300": {
+        "$type": "color",
+        "$value": "#F3B285",
+        "$description": "켜질 때 지나가는 빛"
+      },
+      "450": {
+        "$type": "color",
+        "$value": "#F58A45",
+        "$description": "노면 위 당근색. 어두운 길에서 갈색으로 죽지 않게 조금 밝다"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#F0823E",
+        "$description": "당근색 기준"
+      }
+    },
+    "sage": {
+      "500": {
+        "$type": "color",
+        "$value": "#42C285",
+        "$description": "신호등 초록 · 방향지시등"
+      }
+    },
+    "amber": {
+      "500": {
+        "$type": "color",
+        "$value": "#F5C84C",
+        "$description": "주의"
+      }
+    },
+    "crimson": {
+      "500": {
+        "$type": "color",
+        "$value": "#F0384E",
+        "$description": "위험"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#A3211E",
+        "$description": "표지판 빨강"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#220606",
+        "$description": "위험 경고 바탕"
+      }
+    },
+    "black": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "C4 오른쪽 열 바탕"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "신호등 렌즈 반사"
+    }
+  }
+}

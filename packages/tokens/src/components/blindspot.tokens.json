@@ -1,0 +1,82 @@
+{
+  "blindspot": {
+    "$description": "BSD",
+    "common": {
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}",
+        "$description": "하나만 잡음"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.status.danger}",
+        "$description": "차량 센서와 카메라가 함께 잡음"
+      },
+      "under": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "near": {
+        "$type": "number",
+        "$value": 2.4,
+        "$description": "시작 거리 m"
+      },
+      "far": {
+        "$type": "number",
+        "$value": 27,
+        "$description": "끝나는 거리 m"
+      },
+      "rise": {
+        "$type": "number",
+        "$value": 0.78,
+        "$description": "빛이 올라가는 높이 m"
+      },
+      "steps": {
+        "$type": "number",
+        "$value": 16,
+        "$description": "올라가며 옅어지는 겹 수"
+      },
+      "veilAlpha": {
+        "$type": "number",
+        "$value": 0.062,
+        "$description": "한 겹의 진하기"
+      },
+      "underAlpha": {
+        "$type": "number",
+        "$value": 0.3
+      },
+      "laneOffset": {
+        "$type": "number",
+        "$value": 0.26,
+        "$description": "차선 바깥으로 띄우는 폭 m"
+      },
+      "pathOffset": {
+        "$type": "number",
+        "$value": 1.82,
+        "$description": "차선이 없을 때 길 가운데에서 m"
+      }
+    },
+    "c3": {
+      "line": {
+        "$type": "dimension",
+        "$value": 10,
+        "$description": "바닥 선 굵기"
+      },
+      "underLine": {
+        "$type": "dimension",
+        "$value": 15
+      }
+    },
+    "c4": {
+      "line": {
+        "$type": "dimension",
+        "$value": 3.6,
+        "$description": "바닥 선 굵기"
+      },
+      "underLine": {
+        "$type": "dimension",
+        "$value": 5.4
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "side-column": {
+    "$description": "C4 오른쪽 열 (원본)",
+    "common": {
+      "background": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "원본 그대로"
+      }
+    },
+    "c4": {
+      "redTop": {
+        "$type": "color",
+        "$value": "#FF5050",
+        "$description": "빨간불 위"
+      },
+      "redBottom": {
+        "$type": "color",
+        "$value": "#FF0000",
+        "$description": "빨간불 아래"
+      },
+      "greenTop": {
+        "$type": "color",
+        "$value": "#78FF78",
+        "$description": "초록불 위"
+      },
+      "greenBottom": {
+        "$type": "color",
+        "$value": "#00FF00",
+        "$description": "초록불 아래"
+      },
+      "pausedFill": {
+        "$type": "color",
+        "$value": "#4B5055",
+        "$description": "신호 감지 멈춤"
+      },
+      "pausedRing": {
+        "$type": "color",
+        "$value": "#D7DCE1"
+      },
+      "pausedBar": {
+        "$type": "color",
+        "$value": "#EBEBEB"
+      },
+      "ringNone": {
+        "$type": "color",
+        "$value": "#A0A5AA"
+      },
+      "ringRed": {
+        "$type": "color",
+        "$value": "#FF4B4B"
+      },
+      "ringGreen": {
+        "$type": "color",
+        "$value": "#3CFF78"
+      },
+      "ringAmber": {
+        "$type": "color",
+        "$value": "#FFB928"
+      },
+      "dotUnder": {
+        "$type": "color",
+        "$value": "#14191E"
+      },
+      "highTop": {
+        "$type": "color",
+        "$value": "#00FFCC",
+        "$description": "신뢰도 높음"
+      },
+      "highBottom": {
+        "$type": "color",
+        "$value": "#00FF26"
+      },
+      "midTop": {
+        "$type": "color",
+        "$value": "#FFC800",
+        "$description": "신뢰도 보통"
+      },
+      "midBottom": {
+        "$type": "color",
+        "$value": "#FF7300"
+      },
+      "lowTop": {
+        "$type": "color",
+        "$value": "#FF0015",
+        "$description": "신뢰도 낮음"
+      },
+      "lowBottom": {
+        "$type": "color",
+        "$value": "#FF0059"
+      },
+      "overrideTop": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "운전자 개입"
+      },
+      "overrideBottom": {
+        "$type": "color",
+        "$value": "#525252"
+      },
+      "offTop": {
+        "$type": "color",
+        "$value": "#323232",
+        "$description": "꺼짐"
+      },
+      "offBottom": {
+        "$type": "color",
+        "$value": "#0D0D0D"
+      },
+      "battery": {
+        "$type": "color",
+        "$value": "#C8FFD7",
+        "$description": "배터리 값"
+      },
+      "regen": {
+        "$type": "color",
+        "$value": "#FFA03C",
+        "$description": "회생 제동"
+      },
+      "tire": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "타이어 값"
+      },
+      "tireLow": {
+        "$type": "color",
+        "$value": "#FF4646",
+        "$description": "공기압 낮음"
+      },
+      "unit": {
+        "$type": "color",
+        "$value": "#AAAAAA",
+        "$description": "단위"
+      },
+      "centerX": {
+        "$type": "dimension",
+        "$value": 512
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": 24
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": 24.48,
+        "$description": "카메라 모서리 둥글기"
+      },
+      "highAt": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "midAt": {
+        "$type": "number",
+        "$value": 0.2
+      }
+    }
+  }
+}

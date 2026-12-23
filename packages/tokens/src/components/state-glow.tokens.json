@@ -1,0 +1,98 @@
+{
+  "state-glow": {
+    "$description": "조향 · 크루즈 켜짐 빛",
+    "common": {
+      "on": {
+        "$type": "color",
+        "$value": "{color.status.engaged}"
+      },
+      "override": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "sweep": {
+        "$type": "color",
+        "$value": "{color.road.pathOverride}",
+        "$description": "켜질 때 흐르는 빛"
+      },
+      "core": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "흐르는 빛의 심"
+      },
+      "overrideStrength": {
+        "$type": "number",
+        "$value": 0.72
+      },
+      "wideAlpha": {
+        "$type": "number",
+        "$value": 0.46,
+        "$description": "넓은 번짐"
+      },
+      "rimAlpha": {
+        "$type": "number",
+        "$value": 0.8,
+        "$description": "가장자리의 밝은 결"
+      },
+      "sweepAlpha": {
+        "$type": "number",
+        "$value": 0.85
+      },
+      "coreAlpha": {
+        "$type": "number",
+        "$value": 0.75
+      },
+      "rise": {
+        "$type": "duration",
+        "$value": 120,
+        "$description": "밝아지는 빠르기"
+      },
+      "fall": {
+        "$type": "duration",
+        "$value": 280,
+        "$description": "어두워지는 빠르기"
+      }
+    },
+    "c3": {
+      "wideX": {
+        "$type": "number",
+        "$value": 0.56,
+        "$description": "화면 폭 대비"
+      },
+      "wideY": {
+        "$type": "dimension",
+        "$value": 190
+      },
+      "rimX": {
+        "$type": "number",
+        "$value": 0.44,
+        "$description": "화면 폭 대비"
+      },
+      "rimY": {
+        "$type": "dimension",
+        "$value": 46
+      },
+      "travel": {
+        "$type": "number",
+        "$value": 0.46,
+        "$description": "흐르는 거리. 화면 폭 대비"
+      },
+      "sweepX": {
+        "$type": "dimension",
+        "$value": 330
+      },
+      "sweepY": {
+        "$type": "dimension",
+        "$value": 120
+      },
+      "coreX": {
+        "$type": "dimension",
+        "$value": 210
+      },
+      "coreY": {
+        "$type": "dimension",
+        "$value": 30
+      }
+    }
+  }
+}

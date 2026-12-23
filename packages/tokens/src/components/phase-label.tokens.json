@@ -1,0 +1,36 @@
+{
+  "phase-label": {
+    "$description": "주행 상태 문구",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "restY": {
+        "$type": "dimension",
+        "$value": 760,
+        "$description": "앞차가 없을 때 글자 자리"
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": 30
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 130
+      }
+    }
+  }
+}

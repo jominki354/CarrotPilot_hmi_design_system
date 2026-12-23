@@ -1,0 +1,82 @@
+{
+  "lane-guide": {
+    "$description": "차로 안내",
+    "common": {
+      "cell": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "cellAlpha": {
+        "$type": "number",
+        "$value": 0.62
+      },
+      "pick": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "갈 차로 바탕"
+      },
+      "pickInk": {
+        "$type": "color",
+        "$value": "{color.sign.ink}",
+        "$description": "갈 차로 화살표"
+      },
+      "open": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "갈 수 있는 차로"
+      },
+      "closed": {
+        "$type": "color",
+        "$value": "{color.sign.off}",
+        "$description": "갈 수 없는 차로"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "outlineAlpha": {
+        "$type": "number",
+        "$value": 0.8
+      }
+    },
+    "c3": {
+      "height": {
+        "$type": "dimension",
+        "$value": 148
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "maxCell": {
+        "$type": "dimension",
+        "$value": 124
+      },
+      "maxWidth": {
+        "$type": "dimension",
+        "$value": 780
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": 18
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 10
+      },
+      "gapTight": {
+        "$type": "dimension",
+        "$value": 6
+      },
+      "border": {
+        "$type": "dimension",
+        "$value": 4
+      },
+      "arrow": {
+        "$type": "number",
+        "$value": 0.74,
+        "$description": "칸 높이 대비 화살표"
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "radar-target": {
+    "$description": "레이더로 잡은 차",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}",
+        "$description": "내 차보다 느린 차"
+      },
+      "stillSpeed": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "이보다 느리면 멈춘 물체 m/s"
+      },
+      "closing": {
+        "$type": "number",
+        "$value": 2.5,
+        "$description": "내 차보다 이만큼 느리면 주의 m/s"
+      },
+      "carHeight": {
+        "$type": "number",
+        "$value": 1.75,
+        "$description": "숫자를 놓는 높이 m"
+      },
+      "stillHeight": {
+        "$type": "number",
+        "$value": 0.6,
+        "$description": "멈춘 물체 높이 m"
+      },
+      "barAlpha": {
+        "$type": "number",
+        "$value": 0.78
+      },
+      "barMid": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "haloAlpha": {
+        "$type": "number",
+        "$value": 0.36
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "rowHeight": {
+        "$type": "dimension",
+        "$value": 62
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 10
+      },
+      "bar": {
+        "$type": "dimension",
+        "$value": 4
+      },
+      "barMin": {
+        "$type": "dimension",
+        "$value": 28
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c4.sub}"
+      },
+      "rowHeight": {
+        "$type": "dimension",
+        "$value": 22
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 4
+      },
+      "bar": {
+        "$type": "dimension",
+        "$value": 2
+      },
+      "barMin": {
+        "$type": "dimension",
+        "$value": 10
+      }
+    }
+  }
+}

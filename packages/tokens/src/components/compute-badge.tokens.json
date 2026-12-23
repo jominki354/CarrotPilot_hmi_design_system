@@ -1,0 +1,87 @@
+{
+  "compute-badge": {
+    "$description": "eGPU · Jetson",
+    "common": {
+      "active": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "ready": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "busy": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "under": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "underAlpha": {
+        "$type": "number",
+        "$value": 0.8
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.tag}"
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 221
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": 58
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "dotGap": {
+        "$type": "dimension",
+        "$value": 16
+      },
+      "maxWidth": {
+        "$type": "dimension",
+        "$value": 660
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": 18
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 56
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": 20
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": 4.6
+      },
+      "dotX": {
+        "$type": "dimension",
+        "$value": 5
+      },
+      "dotY": {
+        "$type": "dimension",
+        "$value": 50
+      },
+      "textX": {
+        "$type": "dimension",
+        "$value": 15
+      }
+    }
+  }
+}

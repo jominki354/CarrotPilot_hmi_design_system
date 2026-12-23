@@ -1,0 +1,25 @@
+{
+  "junction-badge": {
+    "$description": "분기 배지",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "lift": {
+        "$type": "dimension",
+        "$value": 412
+      },
+      "maxWidth": {
+        "$type": "dimension",
+        "$value": 420
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "link-status": {
+    "$description": "GPS · NAVI · ROUTE · APN",
+    "common": {
+      "on": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "off": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "offAlpha": {
+        "$type": "number",
+        "$value": 0.65,
+        "$description": "꺼진 항목"
+      },
+      "glowAlpha": {
+        "$type": "number",
+        "$value": 0.42,
+        "$description": "켜지는 순간"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.tag}"
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 180
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 42
+      },
+      "glowY": {
+        "$type": "dimension",
+        "$value": 62
+      },
+      "glowPad": {
+        "$type": "dimension",
+        "$value": 30
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": 18
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 56
+      },
+      "rightInset": {
+        "$type": "dimension",
+        "$value": 84
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 12
+      }
+    }
+  }
+}

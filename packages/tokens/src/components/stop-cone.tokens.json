@@ -1,0 +1,32 @@
+{
+  "stop-cone": {
+    "$description": "정지 콘",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.road.cone}"
+      },
+      "stripe": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "ratio": {
+        "$type": "number",
+        "$value": 1.48,
+        "$description": "폭 대비 높이"
+      }
+    },
+    "c3": {
+      "width": {
+        "$type": "dimension",
+        "$value": 76
+      }
+    },
+    "c4": {
+      "width": {
+        "$type": "dimension",
+        "$value": 26
+      }
+    }
+  }
+}

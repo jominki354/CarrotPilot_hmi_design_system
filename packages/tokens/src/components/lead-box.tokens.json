@@ -1,0 +1,368 @@
+{
+  "lead-box": {
+    "$description": "앞차 박스와 거리",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.road.lead}"
+      },
+      "vision": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "카메라로만 잡은 차"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "거리 숫자. 위험해도 색을 바꾸지 않는다"
+      },
+      "under": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "carHalf": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "차 반폭 m"
+      },
+      "ratio": {
+        "$type": "number",
+        "$value": 1.6,
+        "$description": "반폭 대비 높이"
+      },
+      "minDistance": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "이보다 가까우면 그리지 않는다 m"
+      },
+      "cautionDistance": {
+        "$type": "number",
+        "$value": 11,
+        "$description": "주의 거리 m"
+      },
+      "dangerDistance": {
+        "$type": "number",
+        "$value": 6.5,
+        "$description": "위험 거리 m"
+      },
+      "cautionTime": {
+        "$type": "number",
+        "$value": 6,
+        "$description": "주의 충돌 예상 시간 s"
+      },
+      "dangerTime": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "위험 충돌 예상 시간 s"
+      },
+      "smoothing": {
+        "$type": "number",
+        "$value": 0.28,
+        "$description": "한 프레임에 따라가는 비율"
+      },
+      "digitInterval": {
+        "$type": "duration",
+        "$value": 200,
+        "$description": "거리 숫자를 바꾸는 간격"
+      },
+      "digitJump": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "이보다 크게 바뀌면 바로 m"
+      },
+      "underAlpha": {
+        "$type": "number",
+        "$value": 0.42,
+        "$description": "테두리 밑 어두운 선"
+      },
+      "shadowAlpha": {
+        "$type": "number",
+        "$value": 0.52
+      },
+      "tintNear": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "박스 안 아래쪽 색"
+      },
+      "tintMid": {
+        "$type": "number",
+        "$value": 0.04
+      },
+      "strokeBottom": {
+        "$type": "number",
+        "$value": 0.96
+      },
+      "strokeMid": {
+        "$type": "number",
+        "$value": 0.76
+      },
+      "strokeTop": {
+        "$type": "number",
+        "$value": 0.56
+      }
+    },
+    "c3": {
+      "stroke": {
+        "$type": "dimension",
+        "$value": 6.4,
+        "$description": "테두리 굵기"
+      },
+      "strokeDanger": {
+        "$type": "dimension",
+        "$value": 9.6,
+        "$description": "위험일 때 테두리 굵기"
+      },
+      "underGrow": {
+        "$type": "dimension",
+        "$value": 5
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": 20
+      },
+      "shadowBlur": {
+        "$type": "dimension",
+        "$value": 8
+      },
+      "shadowY": {
+        "$type": "dimension",
+        "$value": 2
+      },
+      "lift": {
+        "$type": "number",
+        "$value": 1.22,
+        "$description": "카메라 높이 보정 m"
+      },
+      "minX": {
+        "$type": "dimension",
+        "$value": 350
+      },
+      "maxX": {
+        "$type": "dimension",
+        "$value": 1750
+      },
+      "minY": {
+        "$type": "dimension",
+        "$value": 200
+      },
+      "maxY": {
+        "$type": "dimension",
+        "$value": 940
+      },
+      "minHalf": {
+        "$type": "dimension",
+        "$value": 60
+      },
+      "maxHalf": {
+        "$type": "dimension",
+        "$value": 400
+      },
+      "minTop": {
+        "$type": "dimension",
+        "$value": 90
+      },
+      "minHeight": {
+        "$type": "dimension",
+        "$value": 96
+      },
+      "floor": {
+        "$type": "dimension",
+        "$value": 905,
+        "$description": "아래 변이 내려올 수 있는 끝"
+      },
+      "floorOverLanes": {
+        "$type": "dimension",
+        "$value": 236,
+        "$description": "차로 안내가 있을 때 바닥에서 띄우는 폭"
+      },
+      "digitMin": {
+        "$type": "dimension",
+        "$value": 56
+      },
+      "digitMax": {
+        "$type": "dimension",
+        "$value": "{font.c3.body}"
+      },
+      "digitScale": {
+        "$type": "number",
+        "$value": 0.62,
+        "$description": "박스 반폭 대비 숫자 크기"
+      },
+      "digitGap": {
+        "$type": "dimension",
+        "$value": 36,
+        "$description": "숫자 양옆으로 비우는 폭"
+      },
+      "dropIn": {
+        "$type": "dimension",
+        "$value": 60,
+        "$description": "처음 잡을 때 여유가 이보다 작으면 숫자를 선 아래에 둔다"
+      },
+      "dropOut": {
+        "$type": "dimension",
+        "$value": 34,
+        "$description": "선 안에 있던 숫자는 여유가 이보다 작아질 때만 내린다"
+      },
+      "grip": {
+        "$type": "dimension",
+        "$value": 46,
+        "$description": "처음 잡을 때 바깥에서 조이는 폭"
+      },
+      "bandX": {
+        "$type": "dimension",
+        "$value": 6
+      },
+      "bandY": {
+        "$type": "dimension",
+        "$value": 9
+      },
+      "bandW": {
+        "$type": "dimension",
+        "$value": 5
+      },
+      "snapX": {
+        "$type": "dimension",
+        "$value": 220
+      },
+      "snapY": {
+        "$type": "dimension",
+        "$value": 150
+      },
+      "minBoxHeight": {
+        "$type": "dimension",
+        "$value": 110
+      }
+    },
+    "c4": {
+      "stroke": {
+        "$type": "dimension",
+        "$value": 2.8,
+        "$description": "테두리 굵기"
+      },
+      "strokeDanger": {
+        "$type": "dimension",
+        "$value": 4,
+        "$description": "위험일 때 테두리 굵기"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": 8
+      },
+      "shadowBlur": {
+        "$type": "dimension",
+        "$value": 3
+      },
+      "shadowY": {
+        "$type": "dimension",
+        "$value": 1
+      },
+      "bar": {
+        "$type": "dimension",
+        "$value": 3.64,
+        "$description": "아래 강조 선"
+      },
+      "barDanger": {
+        "$type": "dimension",
+        "$value": 5.2,
+        "$description": "위험일 때 아래 강조 선"
+      },
+      "lift": {
+        "$type": "number",
+        "$value": 1.04,
+        "$description": "카메라 높이 보정 m"
+      },
+      "minX": {
+        "$type": "dimension",
+        "$value": 48
+      },
+      "maxInset": {
+        "$type": "dimension",
+        "$value": 48
+      },
+      "minY": {
+        "$type": "dimension",
+        "$value": 50
+      },
+      "maxInsetY": {
+        "$type": "dimension",
+        "$value": 52
+      },
+      "minHalf": {
+        "$type": "dimension",
+        "$value": 30
+      },
+      "maxHalf": {
+        "$type": "dimension",
+        "$value": 190
+      },
+      "minTop": {
+        "$type": "dimension",
+        "$value": 66
+      },
+      "minHeight": {
+        "$type": "dimension",
+        "$value": 38
+      },
+      "floor": {
+        "$type": "dimension",
+        "$value": 184,
+        "$description": "아래 변이 내려올 수 있는 끝"
+      },
+      "rightInset": {
+        "$type": "dimension",
+        "$value": 84,
+        "$description": "오른쪽 표지판 자리"
+      },
+      "minWidth": {
+        "$type": "dimension",
+        "$value": 56
+      },
+      "digitMax": {
+        "$type": "dimension",
+        "$value": 38
+      },
+      "digitDrop": {
+        "$type": "dimension",
+        "$value": 34,
+        "$description": "박스 아래에서 숫자까지"
+      },
+      "grip": {
+        "$type": "dimension",
+        "$value": 14,
+        "$description": "처음 잡을 때 바깥에서 조이는 폭"
+      },
+      "bandX": {
+        "$type": "dimension",
+        "$value": 2.16
+      },
+      "bandY": {
+        "$type": "dimension",
+        "$value": 3.24
+      },
+      "bandW": {
+        "$type": "dimension",
+        "$value": 1.8
+      },
+      "snapX": {
+        "$type": "dimension",
+        "$value": 79.2
+      },
+      "snapY": {
+        "$type": "dimension",
+        "$value": 54
+      },
+      "minBoxHeight": {
+        "$type": "dimension",
+        "$value": 38
+      }
+    }
+  }
+}

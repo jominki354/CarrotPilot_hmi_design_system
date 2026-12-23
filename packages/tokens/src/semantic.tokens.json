@@ -1,0 +1,477 @@
+{
+  "color": {
+    "$description": "뜻으로 부르는 색. 한 색은 한 가지 뜻만 가진다",
+    "canvas": {
+      "$type": "color",
+      "$value": "{palette.charcoal.950}",
+      "$description": "카메라가 없을 때 바탕"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{palette.charcoal.900}",
+      "$description": "판 바탕"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{palette.charcoal.990}",
+      "$description": "외곽선 · 음영"
+    },
+    "alarm": {
+      "$type": "color",
+      "$value": "{palette.crimson.950}",
+      "$description": "위험 경고 바탕"
+    },
+    "skyFallback": {
+      "$type": "color",
+      "$value": "{palette.charcoal.800}",
+      "$description": "영상이 없을 때 하늘"
+    },
+    "groundFallback": {
+      "$type": "color",
+      "$value": "{palette.charcoal.870}",
+      "$description": "영상이 없을 때 땅"
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.ivory.50}",
+        "$description": "값과 핵심 글자"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.ivory.200}",
+        "$description": "이름표와 보조 글자"
+      },
+      "dim": {
+        "$type": "color",
+        "$value": "{palette.ivory.500}",
+        "$description": "값이 없을 때 --"
+      }
+    },
+    "status": {
+      "engaged": {
+        "$type": "color",
+        "$value": "{palette.ember.500}",
+        "$description": "당근이 운전 중"
+      },
+      "override": {
+        "$type": "color",
+        "$value": "{palette.ivory.50}",
+        "$description": "운전자가 개입 중"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{palette.amber.500}",
+        "$description": "주의"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.crimson.500}",
+        "$description": "위험"
+      },
+      "go": {
+        "$type": "color",
+        "$value": "{palette.sage.500}",
+        "$description": "신호등 초록 · 방향지시등"
+      }
+    },
+    "road": {
+      "path": {
+        "$type": "color",
+        "$value": "{palette.ember.450}",
+        "$description": "당근이 달리는 길"
+      },
+      "pathOverride": {
+        "$type": "color",
+        "$value": "{palette.ember.300}",
+        "$description": "운전자 개입 중 길 · 켜질 때 흐르는 빛"
+      },
+      "pathOff": {
+        "$type": "color",
+        "$value": "{palette.ivory.300}",
+        "$description": "꺼진 길"
+      },
+      "lane": {
+        "$type": "color",
+        "$value": "{palette.ivory.50}",
+        "$description": "흰 차선"
+      },
+      "laneYellow": {
+        "$type": "color",
+        "$value": "{palette.amber.500}",
+        "$description": "노란 차선"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{palette.ivory.400}",
+        "$description": "도로 경계"
+      },
+      "lead": {
+        "$type": "color",
+        "$value": "{palette.ivory.50}",
+        "$description": "앞차 테두리"
+      },
+      "cone": {
+        "$type": "color",
+        "$value": "{palette.amber.500}",
+        "$description": "정지 콘"
+      }
+    },
+    "sign": {
+      "face": {
+        "$type": "color",
+        "$value": "{palette.ivory.100}",
+        "$description": "표지판 흰 판"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "{palette.charcoal.850}",
+        "$description": "표지판 숫자"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{palette.crimson.800}",
+        "$description": "표지판 빨간 띠"
+      },
+      "off": {
+        "$type": "color",
+        "$value": "{palette.ivory.600}",
+        "$description": "갈 수 없는 차로 화살표"
+      }
+    },
+    "lens": {
+      "body": {
+        "$type": "color",
+        "$value": "{palette.charcoal.930}",
+        "$description": "신호등 몸통"
+      },
+      "shine": {
+        "$type": "color",
+        "$value": "{palette.white}",
+        "$description": "신호등 렌즈 반사"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": "\"Pretendard Variable\", Pretendard, \"Noto Sans KR\", \"Noto Sans SC\", system-ui, sans-serif",
+      "$description": "한글 · 영문 · 숫자 공용"
+    },
+    "weight": {
+      "label": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$description": "값 앞의 작은 이름표"
+      },
+      "text": {
+        "$type": "fontWeight",
+        "$value": 800,
+        "$description": "보조 글자"
+      },
+      "value": {
+        "$type": "fontWeight",
+        "$value": 900,
+        "$description": "한눈에 볼 값"
+      }
+    },
+    "c3": {
+      "hero": {
+        "$type": "dimension",
+        "$value": 232,
+        "$description": "현재속도"
+      },
+      "set": {
+        "$type": "dimension",
+        "$value": 128,
+        "$description": "설정속도"
+      },
+      "title": {
+        "$type": "dimension",
+        "$value": 108,
+        "$description": "시각 · 회전까지 거리 · 큰 경고"
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": 76,
+        "$description": "앞차 거리 · 경고 문구 · 도로 이름"
+      },
+      "sub": {
+        "$type": "dimension",
+        "$value": 60,
+        "$description": "날짜 · 상태 값 · 안내 두 번째 줄"
+      },
+      "tag": {
+        "$type": "dimension",
+        "$value": 48,
+        "$description": "가장 작은 글자. 이보다 작게 쓰지 않는다"
+      }
+    },
+    "c4": {
+      "hero": {
+        "$type": "dimension",
+        "$value": 100,
+        "$description": "현재속도 두 자리"
+      },
+      "heroWide": {
+        "$type": "dimension",
+        "$value": 88,
+        "$description": "현재속도 세 자리"
+      },
+      "title": {
+        "$type": "dimension",
+        "$value": 54,
+        "$description": "큰 경고"
+      },
+      "set": {
+        "$type": "dimension",
+        "$value": 50,
+        "$description": "설정속도"
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": 42,
+        "$description": "경고 문구"
+      },
+      "sub": {
+        "$type": "dimension",
+        "$value": 28,
+        "$description": "경고 두 번째 줄"
+      },
+      "tag": {
+        "$type": "dimension",
+        "$value": 18,
+        "$description": "상태 글자"
+      }
+    }
+  },
+  "outline": {
+    "$description": "카메라 위 글자와 그림에 두르는 얇은 어두운 테두리. 뒤에 판을 깔지 않는다",
+    "alpha": {
+      "$type": "number",
+      "$value": 0.8,
+      "$description": "진하기"
+    },
+    "c3": {
+      "ratio": {
+        "$type": "number",
+        "$value": 0.042,
+        "$description": "글자 크기 대비 한쪽 두께"
+      },
+      "min": {
+        "$type": "dimension",
+        "$value": 2.6
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": 5
+      }
+    },
+    "c4": {
+      "ratio": {
+        "$type": "number",
+        "$value": 0.028,
+        "$description": "글자 크기 대비 한쪽 두께"
+      },
+      "min": {
+        "$type": "dimension",
+        "$value": 1.2
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": 2.2
+      }
+    }
+  },
+  "shadow": {
+    "$description": "외곽선 오른쪽 아래로 떨어지는 옅은 그림자",
+    "alpha": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "진하기"
+    },
+    "ratio": {
+      "$type": "number",
+      "$value": 0.045,
+      "$description": "글자 크기 대비 거리"
+    },
+    "shiftX": {
+      "$type": "number",
+      "$value": 0.7,
+      "$description": "세로 대비 가로 거리"
+    },
+    "blur": {
+      "$type": "number",
+      "$value": 1.1,
+      "$description": "거리 대비 번짐"
+    },
+    "c3": {
+      "min": {
+        "$type": "dimension",
+        "$value": 2.5
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": 7
+      }
+    },
+    "c4": {
+      "min": {
+        "$type": "dimension",
+        "$value": 1
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": 2.4
+      }
+    }
+  },
+  "motion": {
+    "show": {
+      "$type": "duration",
+      "$value": 200,
+      "$description": "나타남"
+    },
+    "hide": {
+      "$type": "duration",
+      "$value": 250,
+      "$description": "사라짐"
+    },
+    "on": {
+      "$type": "duration",
+      "$value": 700,
+      "$description": "켜질 때 빛이 한 번 흐름"
+    },
+    "off": {
+      "$type": "duration",
+      "$value": 500,
+      "$description": "꺼질 때 빛이 한 번 모임"
+    },
+    "change": {
+      "$type": "duration",
+      "$value": 900,
+      "$description": "값이 바뀐 뒤 식는 시간"
+    },
+    "step": {
+      "$type": "duration",
+      "$value": 50,
+      "$description": "화면 한 번 갱신. 모든 시간은 이 값의 배수"
+    },
+    "gap": {
+      "$type": "duration",
+      "$value": 600,
+      "$description": "이보다 오래 끊기면 움직임 없이 끝 상태로"
+    },
+    "floor": {
+      "$type": "number",
+      "$value": 0.35,
+      "$description": "나타나는 첫 프레임의 진하기"
+    },
+    "blinkerHz": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "방향지시등 1초 반복 횟수"
+    },
+    "blinkerDuty": {
+      "$type": "number",
+      "$value": 0.65,
+      "$description": "한 번 깜박임에서 켜진 비율"
+    }
+  },
+  "layout": {
+    "c3": {
+      "width": {
+        "$type": "dimension",
+        "$value": 2160
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": 1080
+      },
+      "padX": {
+        "$type": "dimension",
+        "$value": 64,
+        "$description": "좌우 여백"
+      },
+      "padY": {
+        "$type": "dimension",
+        "$value": 42,
+        "$description": "위 여백"
+      },
+      "viewX": {
+        "$type": "dimension",
+        "$value": 30,
+        "$description": "원본 도로 좌표 왼쪽"
+      },
+      "viewY": {
+        "$type": "dimension",
+        "$value": 30,
+        "$description": "원본 도로 좌표 위"
+      },
+      "viewWidth": {
+        "$type": "dimension",
+        "$value": 2100
+      },
+      "viewHeight": {
+        "$type": "dimension",
+        "$value": 1020
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": 54,
+        "$description": "아래 기준선 여백"
+      },
+      "speedBottom": {
+        "$type": "dimension",
+        "$value": 44,
+        "$description": "속도 묶음 아래 여백"
+      }
+    },
+    "c4": {
+      "width": {
+        "$type": "dimension",
+        "$value": 536
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": 240
+      },
+      "contentWidth": {
+        "$type": "dimension",
+        "$value": 476,
+        "$description": "운전 정보가 놓이는 폭"
+      },
+      "railWidth": {
+        "$type": "dimension",
+        "$value": 60,
+        "$description": "원본 오른쪽 열"
+      }
+    }
+  },
+  "metric": {
+    "viewDistance": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "눈과 화면 사이 mm"
+    },
+    "capRatio": {
+      "$type": "number",
+      "$value": 0.707,
+      "$description": "글자 크기 대비 실제 글자 높이"
+    },
+    "c3": {
+      "mmPerPx": {
+        "$type": "number",
+        "$value": 0.0631,
+        "$description": "1px 의 실제 크기 mm"
+      }
+    },
+    "c4": {
+      "mmPerPx": {
+        "$type": "number",
+        "$value": 0.0847,
+        "$description": "1px 의 실제 크기 mm"
+      }
+    }
+  }
+}

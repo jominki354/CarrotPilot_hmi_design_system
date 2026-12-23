@@ -1,0 +1,49 @@
+{
+  "camera": {
+    "$description": "도로 카메라",
+    "common": {
+      "gamma": {
+        "$type": "number",
+        "$value": 0.78125,
+        "$description": "어두운 영상을 밝게 펴는 정도. 1 보다 작을수록 밝다"
+      },
+      "sky": {
+        "$type": "color",
+        "$value": "{color.skyFallback}",
+        "$description": "영상이 없을 때"
+      },
+      "ground": {
+        "$type": "color",
+        "$value": "{color.groundFallback}",
+        "$description": "영상이 없을 때"
+      },
+      "horizon": {
+        "$type": "number",
+        "$value": 0.47,
+        "$description": "하늘과 땅이 갈리는 높이"
+      }
+    },
+    "c4": {
+      "saturation": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "주행 중 색을 줄이는 정도"
+      },
+      "contrast": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "주행 중 대비"
+      },
+      "contrastOffset": {
+        "$type": "number",
+        "$value": -0.1,
+        "$description": "대비 뒤 밝기 보정"
+      },
+      "idleBrightness": {
+        "$type": "number",
+        "$value": 0.86,
+        "$description": "꺼져 있을 때 밝기"
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "driver-monitor": {
+    "$description": "DM",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "word": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "pupil": {
+        "$type": "color",
+        "$value": "{color.sign.ink}"
+      },
+      "under": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "underAlpha": {
+        "$type": "number",
+        "$value": 0.86
+      }
+    },
+    "c3": {
+      "radius": {
+        "$type": "dimension",
+        "$value": 34
+      },
+      "wordSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.tag}"
+      },
+      "wordGap": {
+        "$type": "dimension",
+        "$value": 17.28
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 37.2,
+        "$description": "왼쪽 글자에서 띄우는 폭"
+      }
+    },
+    "c4": {
+      "radius": {
+        "$type": "dimension",
+        "$value": 15
+      },
+      "insetX": {
+        "$type": "dimension",
+        "$value": 39
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": 92
+      }
+    }
+  }
+}

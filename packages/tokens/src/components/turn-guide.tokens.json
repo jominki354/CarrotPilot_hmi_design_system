@@ -1,0 +1,115 @@
+{
+  "turn-guide": {
+    "$description": "회전 안내",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "sub": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}",
+        "$description": "ATC 취소"
+      }
+    },
+    "c3": {
+      "distanceSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.title}"
+      },
+      "roadSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.body}"
+      },
+      "arriveSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}",
+        "$description": "화살표 대신 적는 도착"
+      },
+      "etaSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "etaMin": {
+        "$type": "dimension",
+        "$value": "{font.c3.tag}"
+      },
+      "glyph": {
+        "$type": "dimension",
+        "$value": 92
+      },
+      "glyphGap": {
+        "$type": "dimension",
+        "$value": 136,
+        "$description": "그림이 차지하는 폭"
+      },
+      "distanceLift": {
+        "$type": "dimension",
+        "$value": 144
+      },
+      "glyphLift": {
+        "$type": "dimension",
+        "$value": 184
+      },
+      "roadLift": {
+        "$type": "dimension",
+        "$value": 68
+      },
+      "etaLift": {
+        "$type": "dimension",
+        "$value": 4
+      },
+      "maxWidth": {
+        "$type": "dimension",
+        "$value": 620
+      },
+      "minWidth": {
+        "$type": "dimension",
+        "$value": 300
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 32,
+        "$description": "왼쪽 표지판까지"
+      }
+    },
+    "c4": {
+      "distanceSize": {
+        "$type": "dimension",
+        "$value": 44
+      },
+      "glyph": {
+        "$type": "dimension",
+        "$value": 44
+      },
+      "arriveSize": {
+        "$type": "dimension",
+        "$value": "{font.c4.sub}"
+      },
+      "glyphY": {
+        "$type": "dimension",
+        "$value": 152
+      },
+      "distanceY": {
+        "$type": "dimension",
+        "$value": 220
+      },
+      "insetX": {
+        "$type": "dimension",
+        "$value": 39
+      },
+      "textInset": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "maxWidth": {
+        "$type": "dimension",
+        "$value": 170
+      }
+    }
+  }
+}

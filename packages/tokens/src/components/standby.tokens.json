@@ -1,0 +1,43 @@
+{
+  "standby": {
+    "$description": "시동 대기",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "recording": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      }
+    },
+    "c3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c3.body}"
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": 14
+      }
+    },
+    "c4": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.c4.body}"
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": 48
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": 5
+      },
+      "dotInset": {
+        "$type": "dimension",
+        "$value": 14
+      }
+    }
+  }
+}

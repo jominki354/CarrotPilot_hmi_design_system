@@ -1,0 +1,104 @@
+{
+  "alert": {
+    "$description": "경고",
+    "common": {
+      "info": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "caution": {
+        "$type": "color",
+        "$value": "{color.status.caution}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.status.danger}"
+      },
+      "sub": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "frameNear": {
+        "$type": "number",
+        "$value": 0.46,
+        "$description": "전체 화면 경고 · 가장자리 색"
+      },
+      "frameMid": {
+        "$type": "number",
+        "$value": 0.16
+      }
+    },
+    "c3": {
+      "titleY": {
+        "$type": "dimension",
+        "$value": 286
+      },
+      "subY": {
+        "$type": "dimension",
+        "$value": 374
+      },
+      "smallSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.body}"
+      },
+      "midSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.title}"
+      },
+      "subSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.body}"
+      },
+      "maxWidth": {
+        "$type": "dimension",
+        "$value": 1740
+      },
+      "fullSize": {
+        "$type": "dimension",
+        "$value": 135
+      },
+      "frame": {
+        "$type": "dimension",
+        "$value": 26,
+        "$description": "전체 화면 테두리"
+      },
+      "reach": {
+        "$type": "dimension",
+        "$value": 300,
+        "$description": "테두리에서 안으로 번지는 폭"
+      }
+    },
+    "c4": {
+      "smallSize": {
+        "$type": "dimension",
+        "$value": "{font.c4.body}"
+      },
+      "minSize": {
+        "$type": "dimension",
+        "$value": 34
+      },
+      "fullSize": {
+        "$type": "dimension",
+        "$value": 50
+      },
+      "fullMinSize": {
+        "$type": "dimension",
+        "$value": 36
+      },
+      "subSize": {
+        "$type": "dimension",
+        "$value": "{font.c4.sub}"
+      },
+      "frame": {
+        "$type": "dimension",
+        "$value": 9,
+        "$description": "전체 화면 테두리"
+      },
+      "reach": {
+        "$type": "dimension",
+        "$value": 90,
+        "$description": "테두리에서 안으로 번지는 폭"
+      }
+    }
+  }
+}
