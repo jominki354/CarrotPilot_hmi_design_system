@@ -1,0 +1,87 @@
+/*
+ * 도로 위 그림. 아래에서 위로 이 순서로만 쌓는다.
+ *   도로 경계 · 차선 · 경로 · 타이어 궤적 → BSD → 정지 콘 → 앞차 → 주행 상태 문구
+ *   → 레이더 → TF → 앞앞차 → 쏠림 눈금
+ * 글자끼리는 먼저 그린 쪽이 자리를 갖는다(taken).
+ */
+import { drawThinned } from '../core/layer.js';
+import { phase, stay } from '../core/motion.js';
+import { blindspotOn, isDriving, isFullAlert } from '../core/state.js';
+import { topTextEnd } from '../layout/top-text.js';
+import { drawBlindspot } from '../safety/blindspot.js';
+import { drawFollowLine } from '../road/follow-line.js';
+import { drawLaneLine } from '../road/lane-line.js';
+import { drawLeadBox } from '../road/lead-box.js';
+import { compactTextEnds, leadHole } from '../road/lead-geometry.js';
+import { drawPath } from '../road/path.js';
+import { drawPhaseOnRoad } from '../road/phase-label.js';
+import { drawRadarTarget } from '../road/radar-target.js';
+import { drawRoadEdge } from '../road/road-edge.js';
+import { drawSecondLead } from '../road/second-lead.js';
+import { drawStopCone } from '../road/stop-cone.js';
+import { drawDriftGauge, drawTireTrajectory } from '../road/tire-trajectory.js';
+
+const list = (value, count) => (Array.isArray(value) ? value : Array.from({ length: count }, () => []));
+
+/** 도로 컴포넌트가 함께 쓰는 한 프레임의 장면 */
+export function createRoadScene(ui, { projection, view, scale, areas }) {
+  const { frame, big } = ui;
+  return {
+    projection, view, scale, areas,
+    path: list(frame.path, 0),
+    lanes: list(frame.laneLines, 4),
+    edges: list(frame.roadEdges, 2),
+    laneMode: isDriving(frame) && !!frame.activeLaneLine,
+    pathPhase: phase(ui, 'path', isDriving(frame)),
+    yielding: !!frame.alert && (!big || isFullAlert(frame)), // 경고 문구와 겹칠 자리면 도로 위 표시가 물러난다. 경로·차선·BSD 는 남는다
+    blindspots: ['left', 'right'].map((side) => {
+      const source = frame.blindspot?.[side];
+      return stay(ui, `blindspot:${side}`, blindspotOn(frame, side) ? { oem: source ? source.oem : true, vision: !!source?.vision } : null);
+    }),
+    compact: big ? null : compactTextEnds(ui),
+    lead: { drawn: false, y: 0, top: 0, half: 0, size: 0, textBottom: 0, x: 0 },
+    cone: null,
+    drift: null,
+    taken: [],
+  };
+}
+
+/** 다른 글자가 이미 쓰는 자리. 도로 위 글자는 여기를 피한다 */
+function reserveHud(ui, scene) {
+  const { frame, big } = ui;
+  const { taken, view } = scene;
+  if (!big) {
+    taken.push({ x: 0, y: 0, w: 150, h: 138 }, { x: view.w - 84, y: 0, w: 84, h: 80 });
+    return;
+  }
+  if (frame.alert || frame.indicator) taken.push({ x: 180, y: 170, w: 1740, h: topTextEnd(ui) - 170 });
+  if (frame.tbt && (frame.tbt.xDistToTurn > 0 || frame.tbt.mainText)) taken.push({ x: view.x + view.w - 760, y: 690, w: 760, h: 360 });
+}
+
+export function drawRoad(ui, scene, layer) {
+  const { ctx } = ui;
+  const { view, areas } = scene;
+  const thin = ui.tokens('road-layer');
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(view.x, view.y, view.w, view.h);
+  ctx.clip();
+  const hole = areas.length ? leadHole(ui, scene) : [];
+  drawThinned(ui, areas, thin.road, hole, () => {
+    layer('road-edge', () => drawRoadEdge(ui, scene));
+    layer('lane-line', () => drawLaneLine(ui, scene));
+    layer('path', () => drawPath(ui, scene));
+    layer('tire-trajectory', () => drawTireTrajectory(ui, scene));
+  });
+  if (scene.blindspots.some(Boolean)) drawThinned(ui, areas, thin.blindspot, hole, () => layer('blindspot', () => drawBlindspot(ui, scene)));
+  if (!scene.yielding) layer('stop-cone', () => drawStopCone(ui, scene));
+  layer('lead-box', () => drawLeadBox(ui, scene));
+  if (scene.yielding) { ctx.restore(); return; }
+  layer('phase-label', () => drawPhaseOnRoad(ui, scene));
+  reserveHud(ui, scene);
+  layer('radar-target', () => drawRadarTarget(ui, scene));
+  layer('follow-line', () => drawFollowLine(ui, scene));
+  layer('second-lead', () => drawSecondLead(ui, scene));
+  layer('tire-trajectory', () => drawDriftGauge(ui, scene));
+  ctx.restore();
+}
