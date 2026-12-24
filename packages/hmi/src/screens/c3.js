@@ -47,7 +47,7 @@ function hudAreas(ui) {
     const t = ui.tokens('turn-guide');
     const road = Math.min(turn.maxWidth, measureText(ctx, turn.road, t.roadSize, weight.text));
     const width = Math.max(turn.distanceW + (turn.code ? t.glyphGap : 0), road, turn.eta.w);
-    areas.push({ x: turn.right - width - 24, y: baseY - 236, w: width + 24, h: 420 });
+    areas.push({ x: turn.right - width - 24, y: baseY - 276, w: width + 24, h: 460 });
   }
   if (trafficSignal(frame)) areas.push({ x: light.x - lamp.width / 2 - 10, y: light.y - lamp.height / 2 - 10, w: lamp.width + 20, h: lamp.height + 20 });
   if (sign?.camera) areas.push({ x: sign.x - 74, y: baseY - 240, w: 148, h: 72 });

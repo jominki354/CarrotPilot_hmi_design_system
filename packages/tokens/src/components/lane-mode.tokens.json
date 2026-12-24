@@ -22,11 +22,11 @@
     "c3": {
       "size": {
         "$type": "dimension",
-        "$value": "{font.c3.sub}"
+        "$value": "{font.c3.tag}"
       },
       "gap": {
         "$type": "dimension",
-        "$value": 22,
+        "$value": 16,
         "$description": "차로 안내 위로 띄우는 폭"
       },
       "bottom": {

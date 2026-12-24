@@ -27,7 +27,7 @@ export function drawLaneGuide(ui) {
     const dock = layoutLaneDock(ui, info);
     const left = (ui.screen.width - dock.width) / 2;
     const top = dock.centerY - t.height / 2;
-    const gap = dock.step > 90 ? t.gap : t.gapTight;
+    const gap = dock.step > 50 ? t.gap : t.gapTight;
     const w = dock.step - gap;
     for (let i = 0; i < dock.count; i++) {
       const cell = laneCell(info, i);

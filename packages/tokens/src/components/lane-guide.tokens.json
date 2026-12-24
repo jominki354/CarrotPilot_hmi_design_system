@@ -42,7 +42,7 @@
     "c3": {
       "height": {
         "$type": "dimension",
-        "$value": 148
+        "$value": 74
       },
       "bottom": {
         "$type": "dimension",
@@ -50,7 +50,7 @@
       },
       "maxCell": {
         "$type": "dimension",
-        "$value": 124
+        "$value": 66
       },
       "maxWidth": {
         "$type": "dimension",
@@ -58,23 +58,23 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": 18
+        "$value": 10
       },
       "gap": {
         "$type": "dimension",
-        "$value": 10
+        "$value": 6
       },
       "gapTight": {
         "$type": "dimension",
-        "$value": 6
+        "$value": 4
       },
       "border": {
         "$type": "dimension",
-        "$value": 4
+        "$value": 3
       },
       "arrow": {
         "$type": "number",
-        "$value": 0.74,
+        "$value": 0.78,
         "$description": "칸 높이 대비 화살표"
       }
     }

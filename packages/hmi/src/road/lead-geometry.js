@@ -5,7 +5,6 @@
 import { pointAt } from '../core/geometry.js';
 import { clamp, mix, num } from '../core/number.js';
 import { digitWidth, weight } from '../core/text.js';
-import { layoutLaneDock } from '../layout/lane-dock.js';
 import { layoutSpeedBlock } from '../layout/speed-block.js';
 import { topTextEnd } from '../layout/top-text.js';
 
@@ -37,12 +36,12 @@ export function compactTextEnds(ui) {
   return { upper, all: Math.max(upper, end(speed) + 9, end(gear) + 9, end(mode) + 9, end(gap) + 9) };
 }
 
-/** 글자와 표지판을 피해 앉힌 자리 */
+/** 글자와 표지판을 피해 앉힌 자리. C3 아래쪽 안내는 박스 위에 그려지므로 피하지 않고 그 뒤로 들어간다 */
 function fitBox(ui, scene, raw, t) {
   if (ui.big) {
     const bleed = scene.scale;
-    const y = Math.min(raw.y, layoutLaneDock(ui).count ? scene.view.h - t.floorOverLanes : t.floor);
     const center = ui.screen.height / 2;
+    const y = Math.min(raw.y, t.floor);
     const limit = (topTextEnd(ui) - center) / bleed + center;
     return { x: raw.x, y, half: raw.half, top: Math.min(y - t.minHeight, Math.max(limit, y - Math.max(t.minHeight, raw.half * t.ratio))) };
   }

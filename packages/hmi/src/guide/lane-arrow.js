@@ -40,7 +40,7 @@ export function drawLaneArrow(ctx, code, cx, cy, height, color) {
   const bits = code > 0 && code <= 0x3f ? [1, 2, 4, 8, 16, 32].filter((b) => code & b) : [];
   const unit = height / 2;
   if (!bits.length) {
-    fillRounded(ctx, cx - unit * 0.3, cy - 5, unit * 0.6, 10, 5, color);
+    fillRounded(ctx, cx - unit * 0.3, cy - unit * 0.1, unit * 0.6, unit * 0.2, unit * 0.1, color);
     return;
   }
   const several = bits.length > 1;
@@ -65,7 +65,7 @@ export function drawLaneArrow(ctx, code, cx, cy, height, color) {
     const last = Math.hypot(end[0] - before[0], end[1] - before[1]) || 1;
     ctx.beginPath();
     points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-    ctx.lineTo(end[0] + ((end[0] - before[0]) / last) * 2, end[1] + ((end[1] - before[1]) / last) * 2);
+    ctx.lineTo(end[0] + ((end[0] - before[0]) / last), end[1] + ((end[1] - before[1]) / last));
     ctx.lineWidth = unit * (several ? 0.25 : 0.3);
     ctx.stroke();
     ctx.beginPath();
@@ -74,7 +74,7 @@ export function drawLaneArrow(ctx, code, cx, cy, height, color) {
     ctx.lineTo(end[0] - nx, end[1] - ny);
     ctx.closePath();
     ctx.fill();
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2;
     ctx.stroke();
   }
   ctx.restore();

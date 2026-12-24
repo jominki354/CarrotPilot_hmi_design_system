@@ -40,11 +40,11 @@
       },
       "glyph": {
         "$type": "dimension",
-        "$value": 92
+        "$value": 132
       },
       "glyphGap": {
         "$type": "dimension",
-        "$value": 136,
+        "$value": 156,
         "$description": "그림이 차지하는 폭"
       },
       "distanceLift": {
@@ -53,7 +53,7 @@
       },
       "glyphLift": {
         "$type": "dimension",
-        "$value": 184
+        "$value": 202
       },
       "roadLift": {
         "$type": "dimension",
@@ -84,7 +84,7 @@
       },
       "glyph": {
         "$type": "dimension",
-        "$value": 44
+        "$value": 50
       },
       "arriveSize": {
         "$type": "dimension",
