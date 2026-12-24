@@ -21,6 +21,16 @@
         "$type": "dimension",
         "$value": "{font.c3.sub}"
       },
+      "dateMin": {
+        "$type": "dimension",
+        "$value": 48,
+        "$description": "시각과 폭을 맞출 때 날짜의 가장 작은 크기"
+      },
+      "dateMax": {
+        "$type": "dimension",
+        "$value": 72,
+        "$description": "시각과 폭을 맞출 때 날짜의 가장 큰 크기"
+      },
       "tracking": {
         "$type": "dimension",
         "$value": -2
@@ -31,7 +41,7 @@
       },
       "dateY": {
         "$type": "dimension",
-        "$value": 196
+        "$value": 200
       },
       "dateOnlyY": {
         "$type": "dimension",
@@ -62,6 +72,16 @@
       "dateSize": {
         "$type": "dimension",
         "$value": 20
+      },
+      "dateMin": {
+        "$type": "dimension",
+        "$value": 18,
+        "$description": "시각과 폭을 맞출 때 날짜의 가장 작은 크기"
+      },
+      "dateMax": {
+        "$type": "dimension",
+        "$value": 24,
+        "$description": "시각과 폭을 맞출 때 날짜의 가장 큰 크기"
       },
       "sizeAlone": {
         "$type": "dimension",

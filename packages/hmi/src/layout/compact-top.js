@@ -6,7 +6,7 @@
 import { num } from '../core/number.js';
 import { fitLines, measureNumber, measureText, weight } from '../core/text.js';
 import { computeState } from './compute-state.js';
-import { clockText } from './clock-text.js';
+import { clockText, fitClock } from './clock-text.js';
 
 export const showsDebugRow = (ui) => num(ui.options.params?.ShowDebugUI) !== 0;
 
@@ -15,10 +15,9 @@ function clockWidth(ui, t) {
   const { ctx } = ui;
   const { time, date } = clockText(ui);
   const mode = num(ui.frame.showDateTime, 1);
-  const size = mode === 1 ? t.size : t.sizeAlone;
-  const timeW = mode === 1 || mode === 2 ? measureNumber(ctx, time, size, weight.value) + t.tracking * (time.length - 1) : 0;
-  const dateW = mode === 1 || mode === 3 ? measureText(ctx, date, mode === 1 ? t.dateSize : t.dateSizeAlone, weight.text) : 0;
-  return Math.max(timeW, dateW);
+  if (mode === 1) return fitClock(ui, t, weight.value).width;
+  if (mode === 2) return measureNumber(ctx, time, t.sizeAlone, weight.value) + t.tracking * (time.length - 1);
+  return mode === 3 ? measureText(ctx, date, t.dateSizeAlone, weight.text) : 0;
 }
 
 export function layoutCompactTop(ui) {

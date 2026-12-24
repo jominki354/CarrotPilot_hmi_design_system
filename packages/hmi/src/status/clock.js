@@ -1,7 +1,7 @@
 import { num } from '../core/number.js';
 import { fillCircle } from '../core/shape.js';
 import { drawNumber, drawText, weight } from '../core/text.js';
-import { clockText } from '../layout/clock-text.js';
+import { clockText, fitClock } from '../layout/clock-text.js';
 
 export const clockMeta = {
   id: 'clock', name: '시각·날짜', group: 'status', devices: ['c3', 'c4'], tokens: ['clock'],
@@ -14,18 +14,19 @@ const DATE_ONLY = 3;
 function drawWide(ui, t, showTime, showDate) {
   const { ctx, screen, frame } = ui;
   const { time, date } = clockText(ui);
+  const both = showTime && showDate ? fitClock(ui, t, weight.text) : null;
   if (showTime) {
-    const width = drawNumber(ui, time, screen.padX, t.y, { size: t.size, color: t.color, tracking: t.tracking });
+    const width = drawNumber(ui, time, screen.padX - (both ? both.slack : 0), t.y, { size: t.size, color: t.color, tracking: t.tracking });
     if (frame.recording) fillCircle(ctx, screen.padX + width + t.dotGap, t.dotY, t.dot, t.recording);
   }
-  if (showDate) drawText(ui, date, screen.padX + 2, showTime ? t.dateY : t.dateOnlyY, { size: t.dateSize, color: t.color });
+  if (showDate) drawText(ui, date, screen.padX + 2, both ? t.dateY : t.dateOnlyY, { size: both ? both.dateSize : t.dateSize, color: t.color });
 }
 
 function drawCompact(ui, t, showTime, showDate) {
   const { time, date } = clockText(ui);
-  const both = showTime && showDate;
-  if (showTime) drawNumber(ui, time, t.x, both ? t.y : t.yAlone, { size: both ? t.size : t.sizeAlone, weight: weight.value, color: t.color, tracking: t.tracking });
-  if (showDate) drawText(ui, date, t.x, both ? t.dateY : t.dateYAlone, { size: both ? t.dateSize : t.dateSizeAlone, color: t.color });
+  const both = showTime && showDate ? fitClock(ui, t, weight.value) : null;
+  if (showTime) drawNumber(ui, time, t.x - (both ? both.slack : 0), both ? t.y : t.yAlone, { size: both ? t.size : t.sizeAlone, weight: weight.value, color: t.color, tracking: t.tracking });
+  if (showDate) drawText(ui, date, t.x, both ? t.dateY : t.dateYAlone, { size: both ? both.dateSize : t.dateSizeAlone, color: t.color });
   if (ui.frame.recording) fillCircle(ui.ctx, t.dotX, t.dotY, t.dot, t.recording);
 }
 
