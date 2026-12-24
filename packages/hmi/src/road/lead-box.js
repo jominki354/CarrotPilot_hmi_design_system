@@ -5,6 +5,7 @@ import { holdValue, phase, presence, settled } from '../core/motion.js';
 import { clamp, mix, num } from '../core/number.js';
 import { hysteresis } from '../core/state.js';
 import { drawNumber, measureNumber, measureText, weight } from '../core/text.js';
+import { layoutLaneDock } from '../layout/lane-dock.js';
 import { drawCarFrame } from './car-frame.js';
 import { leadBox } from './lead-geometry.js';
 
@@ -12,6 +13,8 @@ export const leadBoxMeta = {
   id: 'lead-box', name: '앞차 박스', group: 'road', devices: ['c3', 'c4'], tokens: ['lead-box'],
   summary: '앞차를 네 변으로 감싸고 거리를 0.1 m 까지 적습니다. 테두리 색은 무엇으로 잡은 차인지, 숫자 색과 테두리 굵기는 얼마나 위험한지 알립니다.',
 };
+
+const ABOVE_MODE = 76; // 주행 방식 글자의 기준선에서 숫자의 기준선까지
 
 /** 단계. 가깝거나 부딪힐 때까지 남은 시간이 짧으면 위험 */
 export function leadLevel(ui, lead, t) {
@@ -96,7 +99,9 @@ export function drawLeadBox(ui, scene) {
   // 바로 앞에 서면 아래 변이 화면 아래 글자와 겹친다. 그때는 숫자를 박스 안으로 올리고 변 가운데를 비운다
   const inside = big ? lowered(ui, 'leadInside', box.y, t.digitInsideAt, t.digitInsideOut) : 0;
   const open = big ? lowered(ui, 'leadOpen', box.y, t.openAt, t.openOut) : 0;
-  const y = big ? mix(box.y + size * (0.36 + 0.78 * drop), Math.min(box.y - t.digitInsideRise, t.digitInsideMax), inside) : box.y + t.digitDrop;
+  // 차로 안내가 나오면 주행 방식 글자가 올라온다. 숫자는 늘 그 위에 둔다
+  const lowest = big ? layoutLaneDock(ui).labelY - scene.view.y - ABOVE_MODE : Infinity;
+  const y = big ? Math.min(mix(box.y + size * (0.36 + 0.78 * drop), Math.min(box.y - t.digitInsideRise, t.digitInsideMax), inside), lowest) : box.y + t.digitDrop;
   const x = big ? box.x : compactDigitX(ui, scene, box, y, width, size);
   Object.assign(scene.lead, { drawn: true, x, y: box.y, top: box.top, half: box.half, size, textBottom: y });
 

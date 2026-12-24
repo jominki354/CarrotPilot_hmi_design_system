@@ -77,7 +77,7 @@ export function drawCurveWall(ui, scene) {
       const k = power(x, sign);
       if (k < 0.2) continue;
       const { low, high, long } = ARROW;
-      const show = smooth((k - 0.2) / 0.25) * fade(x + 1); // 툭 나타나지 않게
+      const show = smooth((k - 0.2) / 0.25) * smooth((x - 9) / 4) * tip(x + 1); // 바로 앞에서는 화살이 크게 일그러져 보이므로 먼저 사라진다
       // 벽은 앞뒤로 놓여 있어, 앞쪽을 가리키면 화면에서는 꺾는 쪽을 가리킨다
       const shape = [[0, low], [1, (low + high) / 2], [0, high], [0.75, high], [1.75, (low + high) / 2], [0.75, low]]
         .map(([ahead, h]) => at(ui, scene, x + ahead * long, y, h * tall(x + long)));

@@ -38,10 +38,10 @@ async function inspect({ device, minCamera, part, parts }) {
   const base = await loadClip(baseScene.clip, { video: false });
   const options = (clip, time, more) => ({ time, vehicle: clip.vehicle, params: clip.params, video: camera, clock: { hm: '14:32', date: '12-23(수)' }, ...more });
   const same = (a, b) => a.every((value, i) => value === b[i]);
-  // 반투명 겹침은 그릴 때마다 1 정도 다르게 반올림될 수 있다
+  // 반투명을 한 겹 칠할 때마다 1 정도 다르게 반올림될 수 있다. 앞차 박스 둘레는 네 겹까지 겹친다
   const near = (a, b) => {
     const [x, y] = [a, b].map(({ buffer }) => new Uint8Array(buffer));
-    return x.every((value, i) => Math.abs(value - y[i]) <= 2);
+    return x.every((value, i) => Math.abs(value - y[i]) <= 4);
   };
 
   const screens = Object.fromEntries(await Promise.all(locales.map(async (locale) => [locale, await makeScreen(locale)])));
