@@ -4,7 +4,7 @@
  *   stay   사라진 뒤에도 마지막 값을 잠깐 들고 있다가 놓아준다
  *   change 값이 바뀐 순간 1 에서 0 으로 식는다
  *   fadeIn stay 로 한 덩어리를 그린다
- * 지키는 것: 한 번 움직이고 멈춘다(반복은 방향지시등뿐) · 정보는 첫 프레임부터 읽힌다 ·
+ * 지키는 것: 한 번 움직이고 멈춘다(반복은 방향지시등, 앞차 둘레의 옅은 빛, 끼어들기 길을 흐르는 빛뿐) · 정보는 첫 프레임부터 읽힌다 ·
  *           화면을 건너뛰면 바로 끝 상태가 된다 · 전체 화면 경고 중에는 흐름을 쓰지 않는다
  */
 import { motion } from '@carrot-hmi/tokens';
@@ -72,4 +72,17 @@ export function holdValue(ui, key, value, interval, jump) {
   const dt = m ? time - m.time : 9;
   if (!m || dt < 0 || dt >= interval || Math.abs(value - m.value) > jump) memory[key] = { time, value };
   return memory[key].value;
+}
+
+/**
+ * 켜졌다 꺼졌다 하는 상태를 굳힌다. 새 값은 wait(값) 초 동안 이어져야 받아들이고, 받아들인 뒤에는 fade 초에 걸쳐 바뀐다.
+ * 돌려주는 k 는 새 값이 얼마나 나왔는지. from 이 물러나는 값이다.
+ */
+export function settled(ui, key, value, wait, fade = 0.25) {
+  const { memory, time } = ui; const id = `settled:${key}`; const m = memory[id]; const dt = m ? time - m.time : 9;
+  if (!m || jumped(dt)) return (memory[id] = { value, from: value, k: 1, want: value, run: 0, time });
+  m.time = time; m.k = Math.min(1, m.k + Math.max(0, dt) / fade);
+  m.run = value === m.want ? m.run + Math.max(0, dt) : 0; m.want = value;
+  if (value !== m.value && m.run >= wait(value, m.value) - 1e-6) Object.assign(m, { from: m.value, value, k: 0 });
+  return m;
 }

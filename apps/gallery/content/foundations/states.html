@@ -30,11 +30,11 @@
     <table class="doc-table">
       <thead><tr><th>부품</th><th>주의</th><th>위험</th></tr></thead>
       <tbody>
-        <tr><td><a href="../components/lead-box.html">앞차 박스</a></td><td>거리 {{value.lead-box.common.cautionDistance}}m 미만 또는 충돌까지 {{value.lead-box.common.cautionTime}}초 미만</td><td>거리 {{value.lead-box.common.dangerDistance}}m 미만 또는 충돌까지 {{value.lead-box.common.dangerTime}}초 미만</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a> 의 거리 숫자</td><td>거리 {{value.lead-box.common.cautionDistance}}m 미만 또는 충돌까지 {{value.lead-box.common.cautionTime}}초 미만</td><td>거리 {{value.lead-box.common.dangerDistance}}m 미만 또는 충돌까지 {{value.lead-box.common.dangerTime}}초 미만</td></tr>
         <tr><td><a href="../components/blindspot.html">BSD</a></td><td>차량 센서나 카메라 중 하나만 잡음</td><td>둘이 함께 잡음</td></tr>
         <tr><td><a href="../components/tire-trajectory.html">타이어 궤적</a></td><td>차선까지 남은 폭의 {{value.tire-trajectory.common.cautionAt}}배 넘게 쏠림</td><td>{{value.tire-trajectory.common.dangerAt}}배 넘게 쏠림</td></tr>
         <tr><td><a href="../components/radar-target.html">레이더 표시</a></td><td>내 차보다 {{value.radar-target.common.closing}}m/s 넘게 느린 차</td><td>없음</td></tr>
-        <tr><td><a href="../components/speed-limit.html">제한속도</a></td><td>단속 카메라 구간에서 초과하면 <code>CAM</code> 글자</td><td>제한속도보다 {{value.speed-limit.common.over}}km/h 넘으면 표지판 전체</td></tr>
+        <tr><td><a href="../components/speed-limit.html">제한속도</a></td><td>제한속도보다 {{value.speed-limit.common.over}}km/h 넘으면 표지판 위에 <code>+11</code></td><td>단속 카메라 앞에서 넘으면 <code>CAM +7</code></td></tr>
         <tr><td><a href="../components/tire-pressure.html">타이어 공기압</a></td><td>없음</td><td>{{value.tire-pressure.common.lowLimit}}psi 미만</td></tr>
         <tr><td><a href="../components/device-status.html">기기 상태</a></td><td>없음</td><td>CPU {{value.device-status.common.cpuLimit}}°C 초과, 메모리 {{value.device-status.common.memoryLimit}}% 초과, 남은 저장 공간 {{value.device-status.common.diskFree}}% 미만, 전압 {{value.device-status.common.voltageLimit}}V 미만</td></tr>
         <tr><td><a href="../components/alert.html">경고</a></td><td>차량이 보낸 등급 1</td><td>차량이 보낸 등급 2</td></tr>
@@ -50,12 +50,14 @@
     <table class="doc-table">
       <thead><tr><th>부품</th><th>켜짐</th><th>꺼짐</th></tr></thead>
       <tbody>
-        <tr><td><a href="../components/speed-limit.html">제한속도</a> 초과</td><td>제한속도 + {{value.speed-limit.common.over}} 를 넘을 때</td><td>제한속도 아래로 내려갈 때</td></tr>
+        <tr><td><a href="../components/speed-limit.html">제한속도</a> 초과</td><td>제한속도 + {{value.speed-limit.common.over}} 를 넘을 때</td><td>제한속도까지 내려올 때</td></tr>
         <tr><td><a href="../components/gap-bar.html">차간 막대</a> 자리 옮김</td><td>속도가 세 자리가 될 때</td><td>90대 중반으로 내려온 뒤</td></tr>
         <tr><td><a href="../components/lead-box.html">앞차 박스</a> 거리 숫자</td><td>박스가 좁아 숫자가 선에 안 들어가면 선 아래로</td><td>선 안에 넉넉히 들어갈 만큼 넓어진 뒤에 선 안으로</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a> 숫자를 박스 안으로</td><td>아래 변이 {{value.lead-box.c3.digitInsideAt}}px보다 내려올 때</td><td>{{value.lead-box.c3.digitInsideOut}}px보다 올라간 뒤</td></tr>
       </tbody>
     </table>
   </div>
+  <p>값이 짧게 오가는 것은 시간으로 거릅니다. <a href="motion.html">움직임</a> 의 "깜박임과 떨림 줄이기"에 있습니다.</p>
 </section>
 
 <section class="doc-section">
@@ -65,12 +67,13 @@
       <thead><tr><th>상황</th><th>보이는 모습</th></tr></thead>
       <tbody>
         <tr><td>설정속도가 없음</td><td><code>--</code> 를 흐린 색으로</td></tr>
-        <tr><td>공기압이 {{value.tire-pressure.common.min}}~{{value.tire-pressure.common.max}}psi 밖</td><td><code>--</code></td></tr>
-        <tr><td>차선 확신이 {{value.lane-line.common.minProbability}} 아래</td><td>그 차선을 그리지 않음</td></tr>
-        <tr><td>도로 경계 확신이 낮음</td><td>선을 점점 옅게</td></tr>
-        <tr><td>신호 판단이 오래됨</td><td><a href="../components/traffic-light.html">신호등</a> 의 테두리를 옅게</td></tr>
+        <tr><td>공기압이 {{value.tire-pressure.common.min}}~{{value.tire-pressure.common.max}}psi 밖</td><td><code>--</code> 를 어두운 색으로</td></tr>
+        <tr><td>차선 확신이 낮음</td><td>그 차선을 서서히 지움</td></tr>
+        <tr><td>도로 경계 확신이 낮음</td><td>선을 점점 옅게 하고, 아주 낮으면 그리지 않음</td></tr>
+        <tr><td>신호를 잠깐 놓침</td><td><a href="../components/traffic-light.html">신호등</a> 의 색을 {{value.traffic-light.common.waitLost}}ms 까지 그대로 둠</td></tr>
         <tr><td>신호 감지를 멈춤</td><td>신호등에 일시정지 막대</td></tr>
-        <tr><td>카메라로만 잡은 앞차</td><td>박스 선을 한 단계 어두운 아이보리로</td></tr>
+        <tr><td>운전자를 살피지 않음</td><td><a href="../components/driver-monitor.html">DM</a> 을 같은 자리에 어둡게</td></tr>
+        <tr><td>카메라로만 잡은 앞차</td><td>박스를 {{swatch.color.road.leadVision}} 로</td></tr>
       </tbody>
     </table>
   </div>

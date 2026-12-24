@@ -43,8 +43,8 @@
   </div>
   <ul>
     <li><strong>채움</strong>: 노면이 비치는 옅은 면입니다. 가장자리로 갈수록 진해져 길의 폭이 느껴집니다.</li>
-    <li><strong>가장자리 선</strong>: C3 {{value.path.c3.rail}}px, C4 {{value.path.c4.rail}}px. laneless에서만 그립니다.</li>
-    <li><strong>끝</strong>: 앞차가 있으면 앞차 {{value.path.common.leadGap}}m 앞에서 멈춥니다. 앞차가 2m 안쪽이면 이 규칙을 쓰지 않습니다.</li>
+    <li><strong>가장자리 선</strong>: 가까운 곳은 C3 {{value.path.c3.rail}}px, C4 {{value.path.c4.rail}}px이고 멀수록 C3 {{value.path.c3.railMin}}px, C4 {{value.path.c4.railMin}}px까지 가늘어집니다. 먼 끝 C3 {{value.path.c3.railVanish}}px, C4 {{value.path.c4.railVanish}}px은 서서히 사라져 뭉툭하게 끊기지 않습니다. laneless에서만 그립니다.</li>
+    <li><strong>끝</strong>: 앞차가 있으면 앞차 {{value.path.common.leadGap}}m 앞에서 멈춥니다. 앞차가 2m 안쪽이면 이 규칙을 쓰지 않습니다. 앞차가 잡히거나 사라질 때 끝은 한 번에 뛰지 않고 미끄러집니다.</li>
   </ul>
 </section>
 

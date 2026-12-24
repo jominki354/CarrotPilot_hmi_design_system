@@ -46,6 +46,7 @@ export function drawRoadEdge(ui, scene) {
   const t = ui.tokens('road-edge');
   scene.edges.forEach((line, side) => {
     if (!line || line.length < 2) return;
-    drawEdge(ui, scene.projection, line, side ? 1 : -1, confidence(ui, side, ui.frame.roadEdgeStds?.[side], t), t);
+    const shown = ui.frame.edgeShow?.[side] ?? 1;
+    if (shown > 0.01) drawEdge(ui, scene.projection, line, side ? 1 : -1, shown * confidence(ui, side, ui.frame.roadEdgeStds?.[side], t), t);
   });
 }

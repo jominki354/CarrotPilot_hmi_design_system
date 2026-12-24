@@ -2,80 +2,107 @@
   "lane-guide": {
     "$description": "차로 안내",
     "common": {
-      "cell": {
+      "ink": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "차선과 화살표"
+      },
+      "under": {
         "$type": "color",
         "$value": "{color.scrim}"
       },
-      "cellAlpha": {
+      "underAlpha": {
         "$type": "number",
-        "$value": 0.62
+        "$value": 0.4,
+        "$description": "차선 밑"
       },
-      "pick": {
-        "$type": "color",
-        "$value": "{color.text.primary}",
-        "$description": "갈 차로 바탕"
+      "shadeAlpha": {
+        "$type": "number",
+        "$value": 0.55,
+        "$description": "화살표 그림자"
       },
-      "pickInk": {
-        "$type": "color",
-        "$value": "{color.sign.ink}",
-        "$description": "갈 차로 화살표"
+      "lineFar": {
+        "$type": "number",
+        "$value": 0.35,
+        "$description": "차선 위 끝"
       },
-      "open": {
-        "$type": "color",
-        "$value": "{color.text.primary}",
+      "lineNear": {
+        "$type": "number",
+        "$value": 0.75,
+        "$description": "차선 아래 끝"
+      },
+      "pickFar": {
+        "$type": "number",
+        "$value": 0.7,
+        "$description": "갈 차로 위 끝"
+      },
+      "pickNear": {
+        "$type": "number",
+        "$value": 0.95,
+        "$description": "갈 차로 아래 끝"
+      },
+      "pickEdge": {
+        "$type": "number",
+        "$value": 0.75,
+        "$description": "갈 차로 옆선에 흰색을 섞는 양"
+      },
+      "openAlpha": {
+        "$type": "number",
+        "$value": 0.9,
         "$description": "갈 수 있는 차로"
       },
-      "closed": {
-        "$type": "color",
-        "$value": "{color.sign.off}",
+      "closedAlpha": {
+        "$type": "number",
+        "$value": 0.5,
         "$description": "갈 수 없는 차로"
       },
-      "outline": {
-        "$type": "color",
-        "$value": "{color.scrim}"
-      },
-      "outlineAlpha": {
+      "far": {
         "$type": "number",
-        "$value": 0.8
+        "$value": 0.72,
+        "$description": "위 끝 폭 배율"
+      },
+      "near": {
+        "$type": "number",
+        "$value": 0.84,
+        "$description": "아래 끝 폭 배율"
       }
     },
     "c3": {
       "height": {
         "$type": "dimension",
-        "$value": 74
+        "$value": 84,
+        "$description": "바닥에서 위 끝까지"
       },
-      "bottom": {
+      "flat": {
         "$type": "dimension",
-        "$value": 14
+        "$value": 80,
+        "$description": "눕힌 뒤 판 높이"
+      },
+      "depth": {
+        "$type": "dimension",
+        "$value": 112,
+        "$description": "눕히기 전 판 높이"
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": 4,
+        "$description": "판 위아래 여백"
       },
       "maxCell": {
         "$type": "dimension",
-        "$value": 66
+        "$value": 98
       },
       "maxWidth": {
         "$type": "dimension",
-        "$value": 780
-      },
-      "radius": {
-        "$type": "dimension",
-        "$value": 10
-      },
-      "gap": {
-        "$type": "dimension",
-        "$value": 6
-      },
-      "gapTight": {
-        "$type": "dimension",
-        "$value": 4
-      },
-      "border": {
-        "$type": "dimension",
-        "$value": 3
+        "$value": 880
       },
       "arrow": {
-        "$type": "number",
-        "$value": 0.78,
-        "$description": "칸 높이 대비 화살표"
+        "$type": "dimension",
+        "$value": 78
+      },
+      "arrowPicked": {
+        "$type": "dimension",
+        "$value": 86
       }
     }
   }

@@ -25,7 +25,7 @@ class Rig {
     this.api = await loadApi();
     if (!this.renderers.has(device)) {
       const canvas = document.createElement('canvas');
-      this.renderers.set(device, { canvas, renderer: this.api.createRenderer(canvas, { device, locale: 'ko' }) });
+      this.renderers.set(device, { canvas, renderer: this.api.createRenderer(canvas, { device, locale: 'ko' }), steady: this.api.createSteadier() });
     }
     if (!this.clips.has(scene.clip)) this.clips.set(scene.clip, this.api.loadClip(scene.clip, { shared: false }));
     const [clip] = await Promise.all([this.clips.get(scene.clip), this.renderers.get(device).renderer.ready]);
@@ -33,10 +33,10 @@ class Rig {
   }
 
   paint(demo, clip) {
-    const { canvas, renderer } = this.renderers.get(demo.device);
+    const { canvas, renderer, steady } = this.renderers.get(demo.device);
     const { sceneFrame, sceneExposure, exposeVideo } = this.api;
     const { scene, time } = demo;
-    renderer.render({ ...sceneFrame(scene, clip, time), ...demo.patch }, {
+    renderer.render({ ...steady(sceneFrame(scene, clip, time), demo.epoch), ...demo.patch }, {
       time,
       video: exposeVideo(clip.video, sceneExposure(scene, time)),
       vehicle: clip.vehicle,

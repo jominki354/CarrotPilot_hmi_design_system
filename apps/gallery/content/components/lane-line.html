@@ -18,10 +18,13 @@
   <div class="hmi-states" data-device="c3" data-scene="lane" data-at="4" data-only="lane-line" data-crop="180 480 1080 600">
     <figure data-patch='{"leftLaneLine":0}'><figcaption>흰 점선</figcaption></figure>
     <figure data-patch='{"leftLaneLine":1}'><figcaption>흰 실선. 종류를 모를 때도 이 모양입니다.</figcaption></figure>
-    <figure data-patch='{"leftLaneLine":4}'><figcaption>겹선. 왼쪽 차선에서만 나옵니다.</figcaption></figure>
+    <figure data-patch='{"leftLaneLine":24}'><figcaption>노란 겹선. 두 줄 모두 실선입니다.</figcaption></figure>
+    <figure data-patch='{"leftLaneLine":25}'><figcaption>노란 겹선. 내 차 쪽만 점선입니다.</figcaption></figure>
+    <figure data-patch='{"leftLaneLine":17}'><figcaption>점 표지. 짧게 끊어 칠합니다.</figcaption></figure>
     <figure data-patch='{"leftLaneLine":21}'><figcaption>노란 실선. 흰 차선보다 조금 굵습니다.</figcaption></figure>
+    <figure data-patch='{"leftLaneLine":31}'><figcaption>파란 실선. 버스 전용차로의 선입니다.</figcaption></figure>
     <figure data-patch='{"leftLaneLine":21,"activeLaneLine":true}'><figcaption>lanemode. 따라가는 두 줄 둘레에 경로 색 띠가 생깁니다.</figcaption></figure>
-    <figure data-patch='{"laneLineProbs":[0.06,0.1,0.99,0.92]}'><figcaption>왼쪽 차선을 놓침. 추측해서 그리지 않습니다.</figcaption></figure>
+    <figure data-patch='{"laneLineProbs":[0.06,0.1,0.99,0.92],"laneShow":[0,0,1,1]}'><figcaption>왼쪽 차선을 놓침. 추측해서 그리지 않습니다.</figcaption></figure>
   </div>
   <div class="hmi-states" data-device="c4" data-scene="lane" data-at="4" data-only="lane-line" data-crop="0 0 476 240">
     <figure data-patch='{"leftLaneLine":21}'><figcaption>C4, 왼쪽 노란 실선과 오른쪽 흰 점선</figcaption></figure>
@@ -30,13 +33,35 @@
 </section>
 
 <section class="doc-section">
+  <h2>종류와 색</h2>
+  <p>차가 보내는 번호의 끝자리가 종류, 앞자리가 색입니다. 21은 노란 실선, 30은 파란 점선입니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>끝자리</th><th>종류</th><th>모양</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>점선</td><td>{{value.lane-line.common.dash}}m 칠하고 {{value.lane-line.common.gap}}m 비움</td></tr>
+        <tr><td>1</td><td>실선</td><td>한 줄</td></tr>
+        <tr><td>2, 3, 8</td><td>모름, 도로 끝, 방호벽</td><td>실선과 같음</td></tr>
+        <tr><td>4, 6</td><td>겹선. 안쪽이 실선이거나 모름</td><td>실선 두 줄</td></tr>
+        <tr><td>5</td><td>겹선. 안쪽이 점선</td><td>바깥은 실선, 안쪽은 점선</td></tr>
+        <tr><td>7</td><td>점 표지</td><td>{{value.lane-line.common.dot}}m 칠하고 {{value.lane-line.common.dotGap}}m 비움</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>앞자리 2는 {{swatch.lane-line.common.yellow}}, 3은 {{swatch.lane-line.common.blue}}, 나머지는 {{swatch.lane-line.common.white}} 입니다. 겹선의 바깥 줄은 내 차 반대쪽에 서고, 왼쪽과 오른쪽 모두 나옵니다.</p>
+  <figure class="hmi-demo" data-device="c3" data-scene="lane-kind" data-only="lane-line" data-crop="360 360 1440 720" data-play>
+    <figcaption>종류가 차례로 바뀝니다. 보여 주려고 넣은 값이라 영상 속 차선과 다릅니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
   <h2>구성</h2>
   <div class="table-wrap">
     <table class="doc-table">
       <thead><tr><th>줄</th><th>반폭</th><th>모양</th></tr></thead>
       <tbody>
-        <tr><td>내 차로, 흰색</td><td>{{value.lane-line.common.halfEgo}}m</td><td>실선, 점선, 왼쪽만 겹선</td></tr>
-        <tr><td>내 차로, 노란색</td><td>{{value.lane-line.common.halfEgoYellow}}m</td><td>위와 같음</td></tr>
+        <tr><td>내 차로, 흰색</td><td>{{value.lane-line.common.halfEgo}}m</td><td>실선, 점선, 겹선, 점 표지</td></tr>
+        <tr><td>내 차로, 노란색과 파란색</td><td>{{value.lane-line.common.halfEgoYellow}}m</td><td>위와 같음</td></tr>
         <tr><td>옆 차로</td><td>{{value.lane-line.common.halfSide}}m</td><td>종류를 알 수 없어 늘 흰 실선</td></tr>
         <tr><td>어두운 밑그림자</td><td>차선의 {{value.lane-line.common.underScale}}배</td><td>밝은 노면에서 흰 줄을 지킵니다.</td></tr>
         <tr><td>lanemode 색 띠</td><td>차선의 {{value.lane-line.common.lockScale}}배</td><td>내 차로 두 줄에만</td></tr>
@@ -49,10 +74,11 @@
 <section class="doc-section">
   <h2>규칙</h2>
   <ul>
-    <li>모델의 확신이 {{value.lane-line.common.minProbability}}보다 낮은 줄은 그리지 않습니다.</li>
-    <li>점선은 {{value.lane-line.common.dash}}m를 칠하고 {{value.lane-line.common.gap}}m를 비웁니다. 노면의 점선 하나하나를 따라가지 않으며, 달려도 흐르지 않습니다.</li>
+    <li>모델의 확신이 {{value.lane-line.common.minProbability}} 근처에서 오르내려도 깜박이지 않습니다. 켜질 때와 꺼질 때의 기준을 다르게 두고 서서히 나타나고 사라지게 합니다.</li>
+    <li>차선의 종류가 바뀌면 {{value.lane-line.common.blend}}ms 동안 앞의 모양이 물러나며 새 모양이 나옵니다.</li>
+    <li>점선은 노면의 점선 하나하나를 따라가지 않으며, 달려도 흐르지 않습니다.</li>
     <li>lanemode 색 띠는 당근이 운전 중일 때만 나옵니다. 운전자가 개입하면 {{swatch.path.common.override}}, 브레이크등이 켜지면 {{swatch.path.common.brake}} 로 바뀝니다.</li>
-    <li>노란 차선은 실제 차선의 색을 옮긴 것이며 주의의 뜻이 아닙니다.</li>
+    <li>노란 차선과 파란 차선은 실제 차선의 색을 옮긴 것이며 주의나 다른 상태의 뜻이 아닙니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>보이는 차선 위에 그대로 겹치기</li><li>놓친 차선은 비워 두기</li></ul></div>

@@ -2,14 +2,42 @@
   "lead-box": {
     "$description": "앞차 박스와 거리",
     "common": {
-      "color": {
-        "$type": "color",
-        "$value": "{color.road.lead}"
-      },
       "vision": {
         "$type": "color",
-        "$value": "{color.text.secondary}",
-        "$description": "카메라로만 잡은 차"
+        "$value": "{color.road.leadVision}",
+        "$description": "카메라로만 본 차"
+      },
+      "visionTop": {
+        "$type": "color",
+        "$value": "{color.road.leadVisionTop}"
+      },
+      "scc": {
+        "$type": "color",
+        "$value": "{color.road.leadScc}",
+        "$description": "차 레이더가 잡은 차"
+      },
+      "sccTop": {
+        "$type": "color",
+        "$value": "{color.road.leadSccTop}"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.road.leadTrack}",
+        "$description": "레이더 트랙이 잡은 차"
+      },
+      "trackTop": {
+        "$type": "color",
+        "$value": "{color.road.leadTrackTop}"
+      },
+      "sourceAfter": {
+        "$type": "duration",
+        "$value": 300,
+        "$description": "색을 바꾸기 전에 이어져야 하는 시간"
+      },
+      "sourceBlend": {
+        "$type": "duration",
+        "$value": 300,
+        "$description": "색을 섞는 시간"
       },
       "caution": {
         "$type": "color",
@@ -22,7 +50,7 @@
       "text": {
         "$type": "color",
         "$value": "{color.text.primary}",
-        "$description": "거리 숫자. 위험해도 색을 바꾸지 않는다"
+        "$description": "거리 숫자. 가까우면 주의·위험 색이 된다"
       },
       "under": {
         "$type": "color",
@@ -87,42 +115,61 @@
         "$type": "number",
         "$value": 0.52
       },
-      "tintNear": {
-        "$type": "number",
-        "$value": 0.12,
-        "$description": "박스 안 아래쪽 색"
-      },
-      "tintMid": {
-        "$type": "number",
-        "$value": 0.04
-      },
       "strokeBottom": {
         "$type": "number",
-        "$value": 0.96
+        "$value": 1
       },
       "strokeMid": {
         "$type": "number",
-        "$value": 0.76
+        "$value": 0.92
       },
       "strokeTop": {
         "$type": "number",
-        "$value": 0.56
+        "$value": 0.86
+      },
+      "inner": {
+        "$type": "color",
+        "$value": "{color.surface}",
+        "$description": "박스 안을 옅게 누르는 색"
+      },
+      "glowPeriod": {
+        "$type": "duration",
+        "$value": 3600,
+        "$description": "둘레 빛이 한 번 숨쉬는 시간"
+      },
+      "glowLineMin": {
+        "$type": "number",
+        "$value": 0.08,
+        "$description": "둘레 선 진하기"
+      },
+      "glowLineMax": {
+        "$type": "number",
+        "$value": 0.16
+      },
+      "glowAlphaMin": {
+        "$type": "number",
+        "$value": 0.22,
+        "$description": "둘레 선이 번지는 빛"
+      },
+      "glowAlphaMax": {
+        "$type": "number",
+        "$value": 0.5
       }
     },
     "c3": {
       "stroke": {
         "$type": "dimension",
-        "$value": 6.4,
+        "$value": 4.6,
         "$description": "테두리 굵기"
       },
       "strokeDanger": {
         "$type": "dimension",
-        "$value": 9.6,
+        "$value": 7,
         "$description": "위험일 때 테두리 굵기"
       },
       "underGrow": {
         "$type": "dimension",
-        "$value": 5
+        "$value": 3.6
       },
       "radius": {
         "$type": "dimension",
@@ -155,7 +202,7 @@
       },
       "maxY": {
         "$type": "dimension",
-        "$value": 940
+        "$value": 975
       },
       "minHalf": {
         "$type": "dimension",
@@ -175,20 +222,20 @@
       },
       "floor": {
         "$type": "dimension",
-        "$value": 940,
+        "$value": 975,
         "$description": "아래 변이 내려올 수 있는 끝"
       },
       "digitMin": {
         "$type": "dimension",
-        "$value": "{font.c3.tag}"
+        "$value": 38
       },
       "digitMax": {
         "$type": "dimension",
-        "$value": 64
+        "$value": 50
       },
       "digitScale": {
         "$type": "number",
-        "$value": 0.54,
+        "$value": 0.432,
         "$description": "박스 반폭 대비 숫자 크기"
       },
       "digitGap": {
@@ -234,6 +281,63 @@
       "minBoxHeight": {
         "$type": "dimension",
         "$value": 110
+      },
+      "drop": {
+        "$type": "number",
+        "$value": 0.16,
+        "$description": "바퀴 아래까지 더 내리는 정도. 반폭 대비"
+      },
+      "digitInsideAt": {
+        "$type": "dimension",
+        "$value": 905,
+        "$description": "박스가 이보다 내려오면 숫자를 안으로 올린다"
+      },
+      "digitInsideOut": {
+        "$type": "dimension",
+        "$value": 885,
+        "$description": "이보다 올라가야 숫자를 다시 내린다"
+      },
+      "digitInsideRise": {
+        "$type": "dimension",
+        "$value": 26,
+        "$description": "안으로 올린 숫자와 아래 변 사이"
+      },
+      "digitInsideMax": {
+        "$type": "dimension",
+        "$value": 928
+      },
+      "openAt": {
+        "$type": "dimension",
+        "$value": 938,
+        "$description": "아래 변이 이보다 내려오면 가운데를 비워 주행 방식 글자가 앉는다"
+      },
+      "openOut": {
+        "$type": "dimension",
+        "$value": 925
+      },
+      "openWidth": {
+        "$type": "dimension",
+        "$value": 330
+      },
+      "glowBlurMin": {
+        "$type": "dimension",
+        "$value": 10
+      },
+      "glowBlurMax": {
+        "$type": "dimension",
+        "$value": 20
+      },
+      "innerBottom": {
+        "$type": "number",
+        "$value": 0.24
+      },
+      "innerMid": {
+        "$type": "number",
+        "$value": 0.12
+      },
+      "innerTop": {
+        "$type": "number",
+        "$value": 0.2
       }
     },
     "c4": {
@@ -357,6 +461,26 @@
       "minBoxHeight": {
         "$type": "dimension",
         "$value": 38
+      },
+      "glowBlurMin": {
+        "$type": "dimension",
+        "$value": 4
+      },
+      "glowBlurMax": {
+        "$type": "dimension",
+        "$value": 8
+      },
+      "innerBottom": {
+        "$type": "number",
+        "$value": 0.12
+      },
+      "innerMid": {
+        "$type": "number",
+        "$value": 0.06
+      },
+      "innerTop": {
+        "$type": "number",
+        "$value": 0.1
       }
     }
   }

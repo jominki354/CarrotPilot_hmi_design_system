@@ -47,14 +47,29 @@
         "$value": 1.2,
         "$description": "세 자리일 때"
       },
-      "overScale": {
-        "$type": "number",
-        "$value": 1.16,
-        "$description": "넘었을 때 숫자 크기"
-      },
       "shadowAlpha": {
         "$type": "number",
         "$value": 0.5
+      },
+      "labelCamera": {
+        "$type": "color",
+        "$value": "{color.status.danger}",
+        "$description": "카메라 앞에서 넘은 만큼"
+      },
+      "labelLift": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "글자를 표지판 가운데에서 위로 띄우는 거리. 반지름 대비"
+      },
+      "overInterval": {
+        "$type": "duration",
+        "$value": 500,
+        "$description": "넘은 만큼은 이 간격으로만 바꾼다"
+      },
+      "overJump": {
+        "$type": "number",
+        "$value": 5,
+        "$description": "이보다 크게 바뀌면 바로 바꾼다"
       }
     },
     "c3": {

@@ -1,0 +1,60 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>커브 벽</h1>
+  <p class="doc-lead">몸이 쏠릴 만큼 급한 커브가 앞에 있으면 길 바깥쪽에 붉은 벽이 섭니다. 벽에 붙은 화살이 꺾이는 쪽을 가리켜, 커브에 들어서기 전에 얼마나 급한지 짐작할 수 있습니다.</p>
+  {{component:curve-wall}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="curve-wall" data-only="curve-wall path lane-line" data-crop="360 360 1440 720" data-play>
+    <figcaption>커브가 다가오면 벽이 서고, 지나가면 내려갑니다. 화살은 도로에 붙어 있어 달리면 뒤로 지나갑니다. 쏠리는 세기는 예시 값입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="curve-wall path" data-crop="360 360 1440 720">
+    <figure data-patch='{"curve":{"travelled":0,"lateral":[1.4,1.4]},"leadOne":null}'><figcaption>오른쪽 커브, 조금 쏠림. 낮고 옅습니다.</figcaption></figure>
+    <figure data-patch='{"curve":{"travelled":0,"lateral":[2.2,2.2]},"leadOne":null}'><figcaption>오른쪽 커브, 많이 쏠림. 벽은 왼쪽에 섭니다.</figcaption></figure>
+    <figure data-patch='{"curve":{"travelled":0,"lateral":[-2.2,-2.2]},"leadOne":null}'><figcaption>왼쪽 커브. 벽은 오른쪽에 섭니다.</figcaption></figure>
+  </div>
+  <figure class="hmi-demo" data-device="c4" data-scene="base" data-only="curve-wall path" data-crop="0 0 476 240" data-patch='{"curve":{"travelled":0,"lateral":[2.2,2.2]},"leadOne":null}'>
+    <figcaption>C4. 같은 벽을 작게 그립니다.</figcaption>
+  </figure>
+  <p>위의 값은 모양을 보여 주려고 넣은 것이며 영상 속 길은 이만큼 굽지 않았습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>벽</strong>: {{swatch.curve-wall.common.color}}. <a href="path.html">경로</a>의 바깥쪽 선 위에 서고, 가장 높을 때 {{value.curve-wall.common.height}}m입니다. 아래가 진하고 위로 갈수록 옅어 뒤가 비칩니다.</li>
+    <li><strong>바닥</strong>: 벽이 선 구간의 경로를 붉게 물들입니다.</li>
+    <li><strong>화살</strong>: {{swatch.curve-wall.common.arrow}}. 꺾이는 쪽을 가리키며 {{value.curve-wall.common.arrowStep}}m마다 벽에 붙어 있습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>높이와 진하기는 앞길에서 몸이 옆으로 쏠리는 세기를 따릅니다. {{value.curve-wall.common.from}}m/s²부터 서기 시작해 {{value.curve-wall.common.over}}m/s² 더 쏠리면 다 섭니다. 같은 커브도 빨리 달리면 더 높습니다.</li>
+    <li>쏠리는 자리에만 섭니다. 커브가 멀리 있으면 벽도 멀리 있습니다.</li>
+    <li>74m 앞까지만 그리고, 앞차가 있으면 경로와 함께 앞차 앞에서 끝납니다. 먼 끝과 내 차 쪽은 높이를 그대로 두고 서서히 옅어집니다.</li>
+    <li>교차로에서 도는 것처럼 아주 좁게 돌 때는 그리지 않습니다. 운전자가 이미 아는 일입니다.</li>
+    <li>속도를 줄인다는 뜻이 아닙니다. 줄이는 이유는 <a href="speed-reason.html">속도 이유</a>가 알립니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>벽은 몸이 쏠리는 바깥쪽에만</li><li>화살로 방향을 함께 알려 색을 못 봐도 구분</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>벽을 깜박이기</li><li>완만한 길에도 늘 세워 두기</li><li>벽을 불투명하게 칠해 옆 차로를 가리기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:curve-wall}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="path.html">경로</a><a href="cut-in.html">끼어들기 예고 길</a><a href="speed-reason.html">속도 이유</a><a href="../foundations/frame-data.html">화면 데이터</a></div>
+</section>

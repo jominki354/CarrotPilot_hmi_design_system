@@ -1,6 +1,7 @@
 /* C3 2160 × 1080 전체 화면 */
 import { num } from '../core/number.js';
 import { RoadProjection } from '../core/projection.js';
+import { pathInk, roadShift } from '../core/road-paint.js';
 import { isFullAlert, trafficSignal } from '../core/state.js';
 import { measureText, weight } from '../core/text.js';
 import { drawCarrotMark } from '../drive/carrot-mark.js';
@@ -42,15 +43,15 @@ function hudAreas(ui) {
   const lane = ui.tokens('lane-guide');
   const { turn, sign, light, baseY } = layoutGuideBlock(ui);
   const lamp = ui.tokens('traffic-light');
-  if (dock.count) areas.push({ x: (screen.width - dock.width) / 2 - 6, y: screen.height - lane.bottom - lane.height - 4, w: dock.width + 12, h: 200 });
+  if (dock.count) areas.push({ x: (screen.width - dock.width) / 2 - 6, y: screen.height - lane.height - 4, w: dock.width + 12, h: 200 });
   if (turn) {
     const t = ui.tokens('turn-guide');
     const road = Math.min(turn.maxWidth, measureText(ctx, turn.road, t.roadSize, weight.text));
     const width = Math.max(turn.distanceW + (turn.code ? t.glyphGap : 0), road, turn.eta.w);
     areas.push({ x: turn.right - width - 24, y: baseY - 276, w: width + 24, h: 460 });
   }
-  if (trafficSignal(frame)) areas.push({ x: light.x - lamp.width / 2 - 10, y: light.y - lamp.height / 2 - 10, w: lamp.width + 20, h: lamp.height + 20 });
-  if (sign?.camera) areas.push({ x: sign.x - 74, y: baseY - 240, w: 148, h: 72 });
+  if (trafficSignal(frame) || ui.memory['settled:signal']?.value) areas.push({ x: light.x - lamp.width / 2 - 10, y: light.y - lamp.height / 2 - 10, w: lamp.width + 20, h: lamp.height + 20 });
+  if (sign?.camera || (sign && num(frame.speedKph) > sign.value)) areas.push({ x: sign.x - 74, y: baseY - 240, w: 148, h: 72 });
   return areas;
 }
 
@@ -78,7 +79,11 @@ export function drawC3(ui, layer) {
   });
   withRoadScale(ui, () => layer('camera', () => drawCamera(ui, projection, { x: 0, y: 0, w: screen.width, h: screen.height })));
   layer('scrim', () => drawScrim(ui, screen.width, screen.height));
-  withRoadScale(ui, (scale) => drawRoad(ui, createRoadScene(ui, { projection, view, scale, areas: options.only ? [] : hudAreas(ui) }), layer));
+  let road;
+  withRoadScale(ui, (scale) => {
+    road = createRoadScene(ui, { projection, view, scale, areas: options.only ? [] : hudAreas(ui) });
+    drawRoad(ui, road, layer);
+  });
   if (isFullAlert(frame)) { layer('alert', () => drawFullAlert(ui, screen.width)); return; }
 
   // 빛은 글자 아래에 깔아 글자색이 물들지 않게 한다
@@ -100,8 +105,9 @@ export function drawC3(ui, layer) {
   layer('drive-mode', () => drawDriveMode(ui));
   layer('gap-bar', () => drawGapBar(ui));
 
-  layer('lane-mode', () => drawLaneMode(ui));
-  layer('lane-guide', () => drawLaneGuide(ui));
+  const shift = road.path.length > 1 ? roadShift(ui, road) : 0; // 길 위에 눕힌 것은 길을 따라 옆으로 옮긴다
+  layer('lane-mode', () => drawLaneMode(ui, shift));
+  layer('lane-guide', () => drawLaneGuide(ui, pathInk(ui, road), shift));
   layer('turn-guide', () => drawTurnGuide(ui));
   layer('speed-limit', () => drawSpeedLimit(ui));
   layer('traffic-light', () => drawTrafficLight(ui));

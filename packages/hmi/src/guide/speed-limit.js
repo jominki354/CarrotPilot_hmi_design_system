@@ -1,4 +1,5 @@
 import { alpha } from '../core/color.js';
+import { holdValue, presence, stay } from '../core/motion.js';
 import { num } from '../core/number.js';
 import { fillCircle } from '../core/shape.js';
 import { speedLimit } from '../core/state.js';
@@ -7,10 +8,10 @@ import { layoutGuideBlock } from '../layout/guide-block.js';
 
 export const speedLimitMeta = {
   id: 'speed-limit', name: '제한속도', group: 'guide', devices: ['c3', 'c4'], tokens: ['speed-limit'],
-  summary: '실제 표지판 모양의 제한속도. 넘으면 판 전체가 진한 빨강으로 바뀌고 깜박이지 않습니다.',
+  summary: '실제 표지판 모양의 제한속도. 표지판은 바뀌지 않고, 넘으면 위에 넘은 만큼(+11)을 적습니다. 카메라 앞에서는 빨강입니다.',
 };
 
-/** 제한속도 근처에서 색이 오락가락하지 않게: 2 km/h 넘으면 켜고, 제한속도 아래로 내려와야 끈다 */
+/** 제한속도 근처에서 넘은 표시가 오락가락하지 않게: 2 km/h 넘으면 켜고, 제한속도 아래로 내려와야 끈다 */
 function isOver(ui, limit, t) {
   const { memory, time } = ui;
   const kph = num(ui.frame.speedKph);
@@ -25,6 +26,15 @@ function signPlace(ui, t) {
   if (ui.big) return layoutGuideBlock(ui).sign;
   const limit = speedLimit(ui.frame);
   return limit.value > 0 ? { ...limit, x: ui.screen.contentWidth - t.insetX, y: t.y } : null;
+}
+
+/** 표지판 위 글자. 카메라 앞이면 CAM, 넘으면 넘은 만큼을 붙인다 */
+function drawLabel(ui, sign, over, x, y, t) {
+  const style = { size: t.labelSize, weight: weight.value, align: 'center' };
+  const extra = holdValue(ui, 'overBy', Math.round(num(ui.frame.speedKph) - sign.value), t.overInterval / 1000, t.overJump);
+  const label = stay(ui, 'overText', over && extra > 0 ? { text: `${sign.camera ? 'CAM ' : ''}+${extra}`, color: sign.camera ? t.labelCamera : t.labelOver } : null);
+  if (label && presence(label) > 0.01) drawText(ui, label.data.text, x, y, { ...style, color: label.data.color, alpha: presence(label) });
+  else if (sign.camera) drawText(ui, 'CAM', x, y, { ...style, color: t.label });
 }
 
 export function drawSpeedLimit(ui) {
@@ -43,9 +53,9 @@ export function drawSpeedLimit(ui) {
   fillCircle(ctx, x, y, r, face);
   ctx.shadowColor = 'transparent';
   fillCircle(ctx, x, y, r * t.ringOuter, t.ring);
-  if (!over) fillCircle(ctx, x, y, r * t.ringInner, face);
+  fillCircle(ctx, x, y, r * t.ringInner, face);
   const wide = String(sign.value).length > 2 ? t.digitWidth3 : t.digitWidth;
-  drawFittedNumber(ctx, sign.value, x, y, r * wide, r * t.digitWidth, over ? t.overScale : 1, over ? face : t.ink);
+  drawFittedNumber(ctx, sign.value, x, y, r * wide, r * t.digitWidth, t.ink);
   ctx.restore();
-  if (sign.camera && ui.big) drawText(ui, 'CAM', x, y - r * 1.24, { size: t.labelSize, weight: weight.value, color: over ? t.labelOver : t.label, align: 'center' });
+  if (ui.big) drawLabel(ui, sign, over, x, y - r * t.labelLift, t);
 }

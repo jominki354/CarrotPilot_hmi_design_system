@@ -1,0 +1,56 @@
+{
+  "cut-in": {
+    "$description": "끼어들기",
+    "common": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.status.caution}",
+        "$description": "들어올 차의 길"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "테두리와 흐르는 빛에 섞는 색"
+      },
+      "lightMix": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "alpha": {
+        "$type": "number",
+        "$value": 0.34,
+        "$description": "길 바탕"
+      },
+      "edgeAlpha": {
+        "$type": "number",
+        "$value": 0.15,
+        "$description": "가장자리로 갈수록 한 겹씩 더하는 진하기"
+      },
+      "flowAlpha": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "앞으로 흐르는 빛"
+      },
+      "railAlpha": {
+        "$type": "number",
+        "$value": 0.95,
+        "$description": "양쪽 선"
+      },
+      "railHalf": {
+        "$type": "number",
+        "$value": 0.045,
+        "$description": "양쪽 선 반폭. 길 반폭 대비"
+      },
+      "grow": {
+        "$type": "duration",
+        "$value": 550,
+        "$description": "옆에서 앞으로 자라나는 시간"
+      },
+      "flow": {
+        "$type": "duration",
+        "$value": 1300,
+        "$description": "빛이 흐르는 간격"
+      }
+    }
+  }
+}

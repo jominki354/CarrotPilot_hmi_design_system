@@ -1,8 +1,8 @@
 import { alpha, mixColor } from '../core/color.js';
 import { projectLine } from '../core/geometry.js';
 import { easeOut } from '../core/motion.js';
-import { mix, num } from '../core/number.js';
-import { fillPolygon, linearFade, strokeLine } from '../core/shape.js';
+import { clamp, mix, num } from '../core/number.js';
+import { fillPolygon, linearFade } from '../core/shape.js';
 import { driveState, isDriving } from '../core/state.js';
 import { pathSurface } from './path-surface.js';
 
@@ -56,6 +56,34 @@ function drawSweep(ui, surface, state, t) {
   fillPolygon(ui.ctx, middle, linearFade(ui.ctx, 0, y + reach, 0, y - reach, stops));
 }
 
+/** 가장자리 선. 멀수록 가늘어지고 먼 끝에서 사라진다. 굵기가 같으면 먼 끝에서 두 선이 붙어 뭉툭하다. strength 는 화면 높이마다의 진하기 */
+function drawRail(ctx, side, gaps, color, strength, t) {
+  const length = (p, q) => Math.hypot(q.x - p.x, q.y - p.y);
+  const spots = side.map((p, i) => ({ ...p, half: Math.min(t.rail, Math.max(t.railMin, gaps[i] * t.railSlope)) / 2, rest: 0 }));
+  for (let i = spots.length - 2; i >= 0; i--) spots[i].rest = spots[i + 1].rest + length(spots[i], spots[i + 1]);
+  const vanish = Math.min(t.railVanish, spots[0].rest);
+  if (vanish < 1) return;
+  // 사라지기 시작하는 자리에 줄을 하나 넣는다
+  let cut = spots.findIndex((s) => s.rest <= vanish);
+  if (cut > 0 && spots[cut].rest < vanish) {
+    const [a, b] = [spots[cut - 1], spots[cut]];
+    const k = (a.rest - vanish) / (a.rest - b.rest);
+    spots.splice(cut, 0, Object.fromEntries(Object.keys(a).map((key) => [key, mix(a[key], b[key], k)])));
+  }
+  const edges = spots.map((p, i) => {
+    const [a, b] = [spots[Math.max(0, i - 1)], spots[Math.min(spots.length - 1, i + 1)]];
+    const l = length(a, b) || 1;
+    const [nx, ny] = [(-(b.y - a.y) / l) * p.half, ((b.x - a.x) / l) * p.half];
+    return [{ x: p.x + nx, y: p.y + ny }, { x: p.x - nx, y: p.y - ny }];
+  });
+  // 색이 화면 높이를 따르는 몸통과 선을 따라 사라지는 끝을 이어 붙인다
+  const strip = (from, to) => [...edges.slice(from, to).map((e) => e[0]), ...edges.slice(from, to).map((e) => e[1]).reverse()];
+  const [near, start, end] = [spots[0], spots[cut], spots.at(-1)];
+  const ink = (y) => alpha(color, strength(y));
+  if (cut > 0) fillPolygon(ctx, strip(0, cut + 1), linearFade(ctx, 0, near.y, 0, start.y, [0, 0.25, 0.5, 0.75, 1].map((u) => [u, ink(mix(near.y, start.y, u))])));
+  fillPolygon(ctx, strip(cut, spots.length), linearFade(ctx, start.x, start.y, end.x, end.y, [0, 0.5, 1].map((u) => [u, alpha(color, strength(mix(start.y, end.y, u)) * (1 - u))])));
+}
+
 export function drawPath(ui, scene) {
   const { ctx, frame } = ui;
   const t = ui.tokens('path');
@@ -79,6 +107,10 @@ export function drawPath(ui, scene) {
 
   const rail = frame.brakeLights ? t.brake : color;
   const strength = isDriving(frame) ? 1 : t.railOff;
-  const ink = linearFade(ctx, 0, bottom, 0, top, [[0, alpha(rail, strength)], [0.75, alpha(rail, strength * t.railMid)], [1, alpha(rail, t.railFar)]]);
-  for (const side of [surface.left, surface.right]) strokeLine(ctx, side, ink, t.rail);
+  const at = (y) => {
+    const u = clamp((bottom - y) / Math.max(1, bottom - top), 0, 1);
+    return u < 0.75 ? strength * mix(1, t.railMid, u / 0.75) : mix(strength * t.railMid, t.railFar, (u - 0.75) / 0.25);
+  };
+  const gaps = surface.left.map((p, i) => Math.hypot(p.x - surface.right[i].x, p.y - surface.right[i].y));
+  for (const side of [surface.left, surface.right]) drawRail(ctx, side, gaps, rail, at, t);
 }

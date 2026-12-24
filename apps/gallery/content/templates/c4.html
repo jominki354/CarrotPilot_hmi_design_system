@@ -25,7 +25,7 @@
         <tr><td>왼쪽 아래</td><td><a href="../components/set-speed.html">설정속도</a>와 <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>, <a href="../components/drive-mode.html">기어·주행모드</a>와 <a href="../components/gap-bar.html">차간 막대</a></td></tr>
         <tr><td>가운데에 잠깐</td><td><a href="../components/alert.html">경고</a>, <a href="../components/auto-signal.html">자동 방향지시등</a>, <a href="../components/phase-label.html"><code>AUTOHOLD</code>·<code>SOFTHOLD</code></a></td></tr>
         <tr><td>양옆</td><td><a href="../components/side-light.html">옆빛</a>. 오른쪽 빛은 레거시 열 앞에서 끝납니다.</td></tr>
-        <tr><td>도로 위</td><td><a href="../components/road-edge.html">도로 경계</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/path.html">경로</a>, <a href="../components/tire-trajectory.html">타이어 궤적</a>, <a href="../components/blindspot.html">BSD</a>, <a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/radar-target.html">레이더 표시</a></td></tr>
+        <tr><td>도로 위</td><td><a href="../components/road-edge.html">도로 경계</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/path.html">경로</a>, <a href="../components/curve-wall.html">커브 벽</a>, <a href="../components/tire-trajectory.html">타이어 궤적</a>, <a href="../components/blindspot.html">BSD</a>, <a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/cut-in.html">끼어들기 예고 길</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/radar-target.html">레이더 표시</a></td></tr>
         <tr><td>오른쪽 열</td><td><a href="../components/side-column.html">C4 오른쪽 열</a></td></tr>
       </tbody>
     </table>
@@ -46,7 +46,7 @@
   <h2>그리는 순서</h2>
   <ol class="doc-steps">
     <li><strong>바탕</strong>: 카메라, 위아래 음영</li>
-    <li><strong>도로 위</strong>: 도로 경계, 차선, 경로, 타이어 궤적, BSD, 정지 콘, 앞차 박스, 레이더 표시</li>
+    <li><strong>도로 위</strong>: 도로 경계, 차선, 경로, 커브 벽, 타이어 궤적, BSD, 정지 콘, 끼어들기 예고 길, 앞차 박스, 레이더 표시</li>
     <li><strong>경고가 있어도 남는 것</strong>: 옆빛, 당근, 시각·날짜, 기기 상태, eGPU·Jetson, NAVI 줄</li>
     <li><strong>경고</strong>: 작은 안내나 중간 경고가 있으면 여기서 멈춥니다.</li>
     <li><strong>경고가 없을 때</strong>: 제한속도, 현재속도, 설정속도, 속도 이유, 기어·주행모드, 차간 막대, 자동 방향지시등, 주행 상태 문구, DM, 회전 안내</li>

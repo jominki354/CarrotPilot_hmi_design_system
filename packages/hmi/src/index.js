@@ -7,7 +7,9 @@
  */
 import { loadFont } from '@carrot-hmi/brand';
 import { layout } from '@carrot-hmi/tokens';
+import { aheadFrame } from './core/ahead.js';
 import { loadImages } from './core/images.js';
+import { calmFrame } from './core/steady.js';
 import { clearTextCache } from './core/text.js';
 import { createUi } from './core/ui.js';
 import { components, groups } from './meta.js';
@@ -27,6 +29,20 @@ function toSet(list) {
   if (!list) return null;
   for (const id of list) if (!ids.has(id)) throw new Error(`없는 컴포넌트입니다: ${id}`);
   return new Set(list);
+}
+
+/**
+ * 기록을 이어서 재생할 때 render 앞에 둔다. 도로 위 선과 앞차의 잔떨림을 줄이고 커브와 끼어들기 값을 만든다. 기기에서는 값을 읽는 쪽이 한다.
+ *   const steady = createSteadier();
+ *   hmi.render(steady(frame, epoch), { epoch, ... });
+ */
+export function createSteadier() {
+  let memory = {};
+  let epoch;
+  return (frame, now) => {
+    if (now !== epoch) { epoch = now; memory = {}; }
+    return calmFrame(memory, aheadFrame(memory, frame, frame.t), frame.t);
+  };
 }
 
 export function createRenderer(canvas, { device = 'c3', locale = 'ko' } = {}) {

@@ -12,7 +12,7 @@
       },
       "empty": {
         "$type": "color",
-        "$value": "{color.text.dim}"
+        "$value": "{color.text.off}"
       },
       "lowLimit": {
         "$type": "number",

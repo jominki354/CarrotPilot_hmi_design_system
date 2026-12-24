@@ -11,7 +11,7 @@
     <table class="doc-table">
       <thead><tr><th>이미 아는 것</th><th>화면이 따르는 방법</th><th>부품</th></tr></thead>
       <tbody>
-        <tr><td>빨강은 멈춤과 위험, 노랑은 조심</td><td>크림슨과 앰버를 그 뜻으로만 씁니다.</td><td><a href="../components/alert.html">경고</a>, <a href="../components/lead-box.html">앞차 박스</a></td></tr>
+        <tr><td>빨강은 멈춤과 위험, 노랑은 조심</td><td>상태를 알릴 때 크림슨과 앰버를 그 뜻으로만 씁니다.</td><td><a href="../components/alert.html">경고</a>, <a href="../components/lead-box.html">앞차 박스</a></td></tr>
         <tr><td>계기판의 방향지시등은 초록</td><td>방향지시등 옆빛을 세이지로 합니다.</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
         <tr><td>제한속도는 흰 판에 빨간 테두리</td><td>같은 모양을 씁니다. 숫자만 써도 되지만 표지판 모양이 더 빨리 구분됩니다.</td><td><a href="../components/speed-limit.html">제한속도</a></td></tr>
         <tr><td>신호등은 세로 세 칸, 위가 빨강</td><td>렌즈의 순서를 지킵니다. 색을 못 봐도 위치로 압니다.</td><td><a href="../components/traffic-light.html">신호등</a></td></tr>
@@ -28,7 +28,7 @@
   <p>색의 영향은 놓인 상황에 따라 달라진다는 연구가 있습니다. <a href="https://doi.org/10.1146/annurev-psych-010213-115035" target="_blank" rel="noopener">Elliot &amp; Maier, 2014<span class="sr-only"> (새 창)</span></a> 같은 빨강도 차에서는 위험이지만 가게에서는 할인입니다. 그래서 빨강을 두 곳에서 서로 다르게 씁니다.</p>
   <ul>
     <li>제한속도 표지판의 테두리는 어두운 빨강 {{swatch.color.sign.ring}} 입니다. 늘 보이는 물건이라 경고처럼 튀지 않게 합니다.</li>
-    <li>경고의 빨강은 {{swatch.color.status.danger}} 입니다. 평소에는 빨간 신호등, 녹화 점, 브레이크 때의 경로 가장자리에만 나옵니다.</li>
+    <li>경고의 빨강은 {{swatch.color.status.danger}} 입니다. 평소에는 빨간 신호등, 녹화 점, 브레이크 때의 경로 가장자리, 몸이 쏠릴 <a href="../components/curve-wall.html">커브 벽</a> 에만 나옵니다. SCC가 잡은 앞차의 테두리는 이보다 옅은 빨강 {{swatch.color.road.leadScc}} 입니다.</li>
   </ul>
   <p>엠버는 문화에서 온 뜻이 없습니다. 당근의 색이라서 "당근이 하고 있다"로 정했습니다. 앰버와 가까운 색이라 <a href="accessibility.html">접근성</a> 에서 모양과 자리로 한 번 더 나눕니다.</p>
 </section>
@@ -42,7 +42,7 @@
         <tr><td>누가 운전하는지 숨기지 않는다</td><td>당근이면 엠버, 운전자가 잡으면 아이보리</td><td>기계가 하는 줄 알고 손을 놓는 일을 줄입니다.</td></tr>
         <tr><td>개입은 잘못이 아니다</td><td>개입할 때 빨강을 쓰거나 화면이 따로 문구를 만들지 않습니다.</td><td>운전자가 잡는 것은 언제나 옳습니다.</td></tr>
         <tr><td>조향과 크루즈를 나눠 말한다</td><td>위 빛은 조향, 아래 빛은 크루즈</td><td>"켜짐" 하나로 말하면 한쪽만 켜진 것을 모릅니다.</td></tr>
-        <tr><td>본 것과 짐작한 것을 구분한다</td><td>레이더로 잡은 앞차와 카메라로만 잡은 앞차의 박스 진하기가 다릅니다.</td><td>기계의 확신을 실제보다 크게 보이지 않게 합니다.</td></tr>
+        <tr><td>본 것과 짐작한 것을 구분한다</td><td>레이더로 잡은 앞차와 카메라로만 잡은 앞차의 박스 색이 다릅니다.</td><td>기계의 확신을 실제보다 크게 보이지 않게 합니다.</td></tr>
         <tr><td>요청은 짧게, 이유는 아래에</td><td>경고 첫 줄은 할 일, 둘째 줄은 설명</td><td>첫 줄만 읽어도 움직일 수 있습니다.</td></tr>
       </tbody>
     </table>

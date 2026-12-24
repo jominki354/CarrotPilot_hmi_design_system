@@ -2,45 +2,79 @@
   "lane-mode": {
     "$description": "lanemode · laneless",
     "common": {
-      "on": {
+      "ink": {
         "$type": "color",
         "$value": "{color.text.primary}"
       },
-      "off": {
-        "$type": "color",
-        "$value": "{color.text.secondary}"
-      },
-      "offAlpha": {
+      "lightMix": {
         "$type": "number",
-        "$value": 0.7
+        "$value": 0.6,
+        "$description": "선 불빛에 흰색을 섞는 양"
+      },
+      "lightHalf": {
+        "$type": "number",
+        "$value": 0.04,
+        "$description": "불빛 반폭 m"
+      },
+      "lightAlpha": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "glowHalf": {
+        "$type": "number",
+        "$value": 0.075,
+        "$description": "번짐 반폭 m"
       },
       "glowAlpha": {
         "$type": "number",
-        "$value": 0.5
+        "$value": 0.16
+      },
+      "lightFresh": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "막 바뀌었을 때 더 밝게"
+      },
+      "far": {
+        "$type": "number",
+        "$value": 0.86,
+        "$description": "위 끝 폭 배율"
+      },
+      "near": {
+        "$type": "number",
+        "$value": 0.96,
+        "$description": "아래 끝 폭 배율"
       }
     },
     "c3": {
       "size": {
         "$type": "dimension",
-        "$value": "{font.c3.tag}"
+        "$value": 78,
+        "$description": "눕히기 전 글자 크기"
       },
       "gap": {
         "$type": "dimension",
-        "$value": 16,
+        "$value": 12,
         "$description": "차로 안내 위로 띄우는 폭"
       },
       "bottom": {
         "$type": "dimension",
-        "$value": 44,
+        "$value": 48,
         "$description": "차로 안내가 없을 때 바닥에서"
       },
-      "glowX": {
+      "depth": {
         "$type": "dimension",
-        "$value": 250
+        "$value": 124,
+        "$description": "눕히기 전 판 높이"
       },
-      "glowY": {
+      "height": {
         "$type": "dimension",
-        "$value": 80
+        "$value": 96,
+        "$description": "눕힌 뒤 판 높이"
+      },
+      "baseline": {
+        "$type": "dimension",
+        "$value": 88,
+        "$description": "판 안에서 글자 밑줄"
       }
     }
   }

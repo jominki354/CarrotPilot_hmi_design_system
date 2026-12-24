@@ -132,6 +132,40 @@
       "$type": "color",
       "$value": "#FFFFFF",
       "$description": "신호등 렌즈 반사"
+    },
+    "azure": {
+      "300": {
+        "$type": "color",
+        "$value": "#86C6F7"
+      },
+      "450": {
+        "$type": "color",
+        "$value": "#4F9DF7"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#4FA3FF"
+      }
+    },
+    "coral": {
+      "300": {
+        "$type": "color",
+        "$value": "#F58A86"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#F4576D"
+      }
+    },
+    "honey": {
+      "300": {
+        "$type": "color",
+        "$value": "#F8C577"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#F5A13C"
+      }
     }
   }
 }

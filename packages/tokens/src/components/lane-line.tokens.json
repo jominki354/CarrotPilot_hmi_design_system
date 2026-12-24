@@ -10,6 +10,11 @@
         "$type": "color",
         "$value": "{color.road.laneYellow}"
       },
+      "blue": {
+        "$type": "color",
+        "$value": "{color.road.laneBlue}",
+        "$description": "버스 전용차로"
+      },
       "under": {
         "$type": "color",
         "$value": "{color.scrim}"
@@ -32,7 +37,7 @@
       "halfEgoYellow": {
         "$type": "number",
         "$value": 0.145,
-        "$description": "내 차로 노란 차선 반폭 m"
+        "$description": "내 차로 노란·파란 차선 반폭 m"
       },
       "halfSide": {
         "$type": "number",
@@ -84,6 +89,16 @@
         "$value": 4.2,
         "$description": "점선 빈칸 m"
       },
+      "dot": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "점 표지 칠 길이 m"
+      },
+      "dotGap": {
+        "$type": "number",
+        "$value": 1.3,
+        "$description": "점 표지 빈칸 m"
+      },
       "doubleShift": {
         "$type": "number",
         "$value": 0.38,
@@ -98,6 +113,11 @@
         "$type": "number",
         "$value": 0.92,
         "$description": "lanemode 색 띠 진하기"
+      },
+      "blend": {
+        "$type": "duration",
+        "$value": 350,
+        "$description": "차선 종류가 바뀔 때 섞는 시간"
       }
     },
     "c3": {

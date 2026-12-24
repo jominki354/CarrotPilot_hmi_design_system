@@ -57,7 +57,7 @@ export function layoutSpeedBlock(ui) {
   }
 
   let monitor = null;
-  const state = big && !frame.alert ? monitorState(frame) : null;
+  const state = big ? monitorState(frame) : null;
   if (state) {
     const t = ui.tokens('driver-monitor');
     const word = monitorWord(state);

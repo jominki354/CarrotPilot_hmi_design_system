@@ -52,10 +52,21 @@ function exposedLight(light, exposure) {
   return { sky: Math.min(1, light.sky * exposure), exposure: Math.max(light.exposure, 100 * (1 - exposure)) };
 }
 
+const distances = new WeakMap();
+
+/** 클립 처음부터 그 프레임까지 달린 거리(m). 클립마다 한 번만 더한다 */
+function travelledTo(clip, frame) {
+  if (!distances.has(clip)) {
+    let sum = 0;
+    distances.set(clip, new Map(clip.frames.map((each) => [each, sum += (each.vEgoMps || 0) / clip.fps])));
+  }
+  return distances.get(clip).get(frame) ?? 0;
+}
+
 /** 장면의 값을 넣은 프레임. locale 은 장면이 만든 문장의 언어, exposure 는 장면 대신 쓸 카메라 밝기다. */
 export function sceneFrame(scene, clip, t, { locale = 'ko', exposure } = {}) {
   const frame = clip.frameAt(t);
-  const changes = scene?.change?.(frame, secondsIn(scene, frame.t), sceneStep(scene, frame.t));
+  const changes = scene?.change?.(frame, secondsIn(scene, frame.t), sceneStep(scene, frame.t), travelledTo(clip, frame));
   const light = exposedLight(frame.light, exposure ?? sceneExposure(scene, frame.t));
   return translateFrame({ ...frame, light, ...changes }, locale);
 }

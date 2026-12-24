@@ -1,0 +1,61 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>끼어들기 예고 길</h1>
+  <p class="doc-lead">옆 차로의 차가 내 앞으로 들어올 것 같으면 그 차가 지나올 길을 미리 그립니다. 옆 차로에서 흘러와 내 경로에 합쳐지는 모양이라, 어느 쪽에서 어디쯤 들어올지 한눈에 보입니다.</p>
+  {{component:cut-in}}
+</header>
+
+<section class="doc-section">
+  <h2>예시</h2>
+  <figure class="hmi-demo" data-device="c3" data-scene="cut-in" data-at="3.5" data-only="cut-in path lane-line lead-box" data-crop="360 360 1440 720" data-play>
+    <figcaption>옆 차로에서 앞으로 자라나 내 경로에 합쳐지고, 켜져 있는 동안 옅은 빛이 길을 따라 흐릅니다. 들어오는 쪽과 거리는 예시 값입니다.</figcaption>
+  </figure>
+</section>
+
+<section class="doc-section">
+  <h2>상태</h2>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="cut-in path" data-crop="360 360 1440 720">
+    <figure data-patch='{"cutIn":{"side":-1,"distance":18},"leadOne":null}'><figcaption>왼쪽에서 18m 앞으로</figcaption></figure>
+    <figure data-patch='{"cutIn":{"side":1,"distance":18},"leadOne":null}'><figcaption>오른쪽에서 18m 앞으로</figcaption></figure>
+    <figure data-patch='{"cutIn":{"side":1,"distance":36},"leadOne":null}'><figcaption>오른쪽에서 36m 앞으로. 멀수록 완만하게 합쳐집니다.</figcaption></figure>
+  </div>
+  <figure class="hmi-demo" data-device="c4" data-scene="base" data-only="cut-in path" data-crop="0 0 476 240" data-patch='{"cutIn":{"side":-1,"distance":18},"leadOne":null}'>
+    <figcaption>C4. 모양이 같습니다.</figcaption>
+  </figure>
+  <p>위의 값은 모양을 보여 주려고 넣은 것이며 영상 속 차가 실제로 들어온 것은 아닙니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>구성</h2>
+  <ol class="doc-steps">
+    <li><strong>길</strong>: {{swatch.cut-in.common.color}}. <a href="path.html">경로</a>와 같은 폭으로 합쳐지고, 가운데는 비치고 가장자리로 갈수록 진합니다.</li>
+    <li><strong>양쪽 선</strong>: 아이보리를 섞어 밝힌 앰버입니다. 길의 모양을 또렷하게 합니다.</li>
+    <li><strong>흐르는 빛</strong>: {{value.cut-in.common.flow}}ms마다 한 번 옆 차로에서 내 길 쪽으로 지나갑니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>켜지는 때, 들어오는 쪽, 합쳐지는 거리는 모델이 2초 뒤의 앞차로 본 값입니다. 화면은 어느 차인지 짚지 않고 들어올 길만 그립니다.</li>
+    <li>예상이 100ms 이어져야 켜고, 300ms 끊겨야 끕니다. 켜질 때 {{value.cut-in.common.grow}}ms에 걸쳐 앞으로 자라납니다.</li>
+    <li>45m보다 가까운 곳으로 들어올 때만 나오고, 거의 멈춰 있을 때는 나오지 않습니다.</li>
+    <li>빠르게 달리거나 먼 곳이면 길게 완만히 합쳐집니다.</li>
+    <li>차가 다 들어와 앞차가 되면 <a href="lead-box.html">앞차 박스</a>가 이어받습니다.</li>
+    <li>경고 문구가 도로 위 자리를 쓰는 동안에는 숨깁니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>내 경로와 같은 모양으로 그려 길로 읽히게 하기</li><li>들어오는 쪽을 자리로 알리기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>옆 차에 박스나 표시를 붙이기</li><li>위험색으로 칠하기. 아직 일어나지 않은 일입니다.</li><li>설명 문구를 함께 띄우기</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>토큰</h2>
+  {{tokens:cut-in}}
+</section>
+
+<section class="doc-section">
+  <h2>관련</h2>
+  <div class="doc-links"><a href="path.html">경로</a><a href="lead-box.html">앞차 박스</a><a href="curve-wall.html">커브 벽</a><a href="blindspot.html">BSD</a></div>
+</section>

@@ -27,5 +27,13 @@ export const FRAME_FIELDS = [
   'showDeviceState', 'showDateTime', 'showTpms', 'showRadarInfo',
 ];
 
+/**
+ * 장면만 넣을 수 있는 값. 기록에는 없고 기기가 셈하는 것이다.
+ *   laneShow[4] · edgeShow[2]          선마다 지금 보일 정도 0~1
+ *   curve { travelled, lateral[80] }   달린 거리(m)와 앞으로 1 m 칸마다의 쏠림(m/s², 오른쪽 커브가 양수)
+ *   cutIn { side, distance }           들어오는 쪽(-1 왼쪽, 1 오른쪽)과 내 길에 들어올 자리까지의 거리(m)
+ */
+export const SCENE_FIELDS = [...FRAME_FIELDS, 'laneShow', 'edgeShow', 'curve', 'cutIn'];
+
 export const VEHICLE_FIELDS = ['deviceType', 'roadSensor', 'maxLateralAccel', 'openpilotLongitudinalControl'];
 export const PARAM_FIELDS = ['ShowDebugUI', 'IsMetric'];

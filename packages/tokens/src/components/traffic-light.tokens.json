@@ -30,11 +30,6 @@
         "$type": "number",
         "$value": 0.34
       },
-      "assistRimAlpha": {
-        "$type": "number",
-        "$value": 0.42,
-        "$description": "신호 보조 테두리"
-      },
       "dimAlpha": {
         "$type": "number",
         "$value": 0.18,
@@ -56,14 +51,40 @@
         "$type": "number",
         "$value": 0.68
       },
-      "staleAlpha": {
-        "$type": "number",
-        "$value": 0.6
-      },
       "glowAlpha": {
         "$type": "number",
-        "$value": 0.8,
-        "$description": "신호가 바뀐 순간"
+        "$value": 0.4,
+        "$description": "켜져 있는 동안 은은한 빛"
+      },
+      "litScale": {
+        "$type": "number",
+        "$value": 1.1,
+        "$description": "켜진 렌즈 크기"
+      },
+      "waitRed": {
+        "$type": "duration",
+        "$value": 150,
+        "$description": "빨강을 받아들이기까지"
+      },
+      "waitColor": {
+        "$type": "duration",
+        "$value": 400,
+        "$description": "초록과 노랑을 받아들이기까지"
+      },
+      "waitPause": {
+        "$type": "duration",
+        "$value": 500,
+        "$description": "쉬는 상태를 받아들이기까지"
+      },
+      "waitLost": {
+        "$type": "duration",
+        "$value": 2000,
+        "$description": "색을 놓친 것을 받아들이기까지"
+      },
+      "fade": {
+        "$type": "duration",
+        "$value": 300,
+        "$description": "색이 바뀌는 시간"
       }
     },
     "c3": {
@@ -83,10 +104,6 @@
         "$type": "dimension",
         "$value": 2.5
       },
-      "assistWidth": {
-        "$type": "dimension",
-        "$value": 4.5
-      },
       "lift": {
         "$type": "dimension",
         "$value": 356,
@@ -94,7 +111,7 @@
       },
       "glow": {
         "$type": "dimension",
-        "$value": 190
+        "$value": 118
       },
       "shadowBlur": {
         "$type": "dimension",

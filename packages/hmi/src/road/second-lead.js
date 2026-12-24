@@ -29,7 +29,7 @@ export function drawSecondLead(ui, scene) {
   const half = Math.max(t.minHalf, Math.abs(right.x - left.x) * 0.52);
   const top = y - clamp(half * 1.4, t.minHeight, t.maxHeight);
   drawCarFrame(ui, { x, y, half, top }, {
-    t, color: t.color, stroke: t.stroke, radius: t.radius, minHeight: common.minBoxHeight,
+    t, color: t.color, middle: 0.55, inside: [[0, t.color, t.tintNear], [0.45, t.color, t.tintMid], [1, t.color, 0]], stroke: t.stroke, radius: t.radius, minHeight: common.minBoxHeight,
     shadow: { alpha: common.shadowAlpha, blur: common.shadowBlur, y: common.shadowY },
   });
 

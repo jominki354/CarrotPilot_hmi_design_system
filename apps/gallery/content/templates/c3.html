@@ -38,9 +38,9 @@
   <p>아래에서 위로 쌓습니다. 도로 위 글자끼리 부딪히면 먼저 그린 쪽이 자리를 갖고 나중 것이 비킵니다.</p>
   <ol class="doc-steps">
     <li><strong>바탕</strong>: 카메라, 위아래 음영</li>
-    <li><strong>노면</strong>: 도로 경계, 차선, 경로, 타이어 궤적</li>
+    <li><strong>노면</strong>: 도로 경계, 차선, 경로, 커브 벽, 타이어 궤적</li>
     <li><strong>옆차</strong>: BSD. 노면 그림보다 덜 덜어내려고 따로 그립니다.</li>
-    <li><strong>앞쪽</strong>: 정지 콘, 앞차 박스, 주행 상태 문구</li>
+    <li><strong>앞쪽</strong>: 정지 콘, 끼어들기 예고 길, 앞차 박스, 주행 상태 문구</li>
     <li><strong>자리를 피하는 것</strong>: 레이더 표시, TF, 앞앞차, 쏠림 글자와 눈금</li>
     <li><strong>빛</strong>: 조향·크루즈 빛, 옆빛. 글자보다 아래라 글자색이 물들지 않습니다.</li>
     <li><strong>위쪽</strong>: 시각·날짜, 당근, 타이어 공기압, 기기 상태, GPS·NAVI·ROUTE·APN, eGPU·Jetson, 분기 배지</li>
@@ -64,8 +64,8 @@
         <tr><td>차선·경로와 앞차</td><td>차선과 경로</td><td>박스 안을 {{value.road-layer.common.holeStrength}}만큼 비웁니다.</td></tr>
         <tr><td>위쪽 문구와 앞차 박스</td><td>앞차 박스</td><td>윗변을 문구 아래로 내립니다. 앞차를 놓치지 않게 화면 위에서 580px까지만 내립니다.</td></tr>
         <tr><td>차로 안내와 앞차 박스</td><td>앞차 박스</td><td>옮기지 않습니다. 박스와 거리 숫자가 차로 안내와 lanemode·laneless 뒤로 들어갑니다.</td></tr>
-        <tr><td>앞차 거리와 TF</td><td>TF</td><td>선과 글자를 뺍니다.</td></tr>
-        <tr><td>차로 안내와 lanemode·laneless</td><td>lanemode·laneless</td><td>차로 칸 바로 위로 올립니다. 안내가 없으면 바닥 줄에 섭니다.</td></tr>
+        <tr><td>앞차와 TF</td><td>TF</td><td>선과 글자가 함께 서서히 물러납니다.</td></tr>
+        <tr><td>차로 안내와 lanemode·laneless</td><td>lanemode·laneless</td><td>차로 안내 바로 위로 올립니다. 안내가 없으면 바닥 줄에 섭니다.</td></tr>
         <tr><td>차로 안내와 회전 안내</td><td>회전 안내</td><td>글자를 놓는 폭을 줄입니다.</td></tr>
         <tr><td>세 자리 속도와 차간 막대</td><td>차간 막대</td><td>99.5에서 한 칸 오른쪽으로 옮기고 94.5 아래에서 돌아옵니다.</td></tr>
         <tr><td>타이어 공기압과 당근</td><td>당근</td><td>숫자 폭만큼 안쪽으로 들어옵니다.</td></tr>
@@ -81,7 +81,7 @@
     <figure data-scene="lane" data-at="3"><figcaption>laneless. 경로에 가장자리 선이 있고 아래 글자가 <code>laneless</code>입니다.</figcaption></figure>
     <figure data-scene="lane" data-at="8"><figcaption>lanemode. 색이 양쪽 차선까지 닿고 차선 둘레에 띠가 생깁니다.</figcaption></figure>
     <figure data-scene="bsd" data-at="6"><figcaption>BSD. 차선 위의 빛과 화면 끝의 옆빛이 함께 켜집니다.</figcaption></figure>
-    <figure data-scene="alert" data-at="5"><figcaption>중간 경고. DM만 숨고 나머지는 그대로입니다.</figcaption></figure>
+    <figure data-scene="alert" data-at="5"><figcaption>중간 경고. 문구만 더해지고 나머지는 그대로입니다.</figcaption></figure>
     <figure data-scene="alert" data-at="9"><figcaption>전체 화면 경고. 문구와 테두리, 경로, 차선, BSD만 남습니다.</figcaption></figure>
     <figure data-scene="base" data-patch='{"engaged":false,"state":"disengaged","latActive":false,"setSpeedKph":null}'><figcaption>모두 꺼짐. 부품은 제자리에 있고 엠버만 사라집니다.</figcaption></figure>
   </div>

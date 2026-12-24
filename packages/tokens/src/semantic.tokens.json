@@ -46,6 +46,11 @@
         "$type": "color",
         "$value": "{palette.ivory.500}",
         "$description": "값이 없을 때 --"
+      },
+      "off": {
+        "$type": "color",
+        "$value": "{palette.ivory.600}",
+        "$description": "꺼진 항목. 자리는 지키고 눈에는 띄지 않게 한다"
       }
     },
     "status": {
@@ -115,6 +120,41 @@
         "$type": "color",
         "$value": "{palette.amber.500}",
         "$description": "정지 콘"
+      },
+      "laneBlue": {
+        "$type": "color",
+        "$value": "{palette.azure.500}",
+        "$description": "파란 차선"
+      },
+      "leadVision": {
+        "$type": "color",
+        "$value": "{palette.azure.450}",
+        "$description": "카메라로만 본 앞차"
+      },
+      "leadVisionTop": {
+        "$type": "color",
+        "$value": "{palette.azure.300}",
+        "$description": "카메라로만 본 앞차 · 위쪽"
+      },
+      "leadScc": {
+        "$type": "color",
+        "$value": "{palette.coral.500}",
+        "$description": "차 레이더(SCC)가 잡은 앞차"
+      },
+      "leadSccTop": {
+        "$type": "color",
+        "$value": "{palette.coral.300}",
+        "$description": "차 레이더(SCC)가 잡은 앞차 · 위쪽"
+      },
+      "leadTrack": {
+        "$type": "color",
+        "$value": "{palette.honey.500}",
+        "$description": "레이더 트랙이 잡은 앞차"
+      },
+      "leadTrackTop": {
+        "$type": "color",
+        "$value": "{palette.honey.300}",
+        "$description": "레이더 트랙이 잡은 앞차 · 위쪽"
       }
     },
     "sign": {

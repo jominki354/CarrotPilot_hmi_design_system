@@ -1,3 +1,4 @@
+import { settled } from '../core/motion.js';
 import { clamp, num } from '../core/number.js';
 import { drawText, measureText, weight } from '../core/text.js';
 import { topTextEnd } from '../layout/top-text.js';
@@ -24,14 +25,25 @@ export function phaseText(ui) {
   return null;
 }
 
+/** 상태 값이 짧게 오락가락해도 문구는 깜박이지 않는다. 앞의 문구가 다 물러난 뒤 새 문구가 나온다 */
+function settledPhase(ui, t) {
+  const want = phaseText(ui);
+  const wait = (key) => (key ? t.showAfter : t.hideAfter) / 1000;
+  const turn = settled(ui, 'phaseText', want ? `${want.text}|${want.color}` : '', wait, t.blend / 1000);
+  const using = turn.k < 0.5 ? turn.from : turn.value;
+  if (!using) return null;
+  const [text, color] = using.split('|');
+  return { text, color, seen: turn.from === turn.value ? 1 : Math.abs(turn.k * 2 - 1) };
+}
+
 /** C3: 앞차가 있으면 박스 안쪽 거리 위에, 없으면 도로 가운데에 */
 export function drawPhaseOnRoad(ui, scene) {
   if (!ui.big) return;
-  const label = phaseText(ui);
-  if (!label || scene.path.length < 3) return;
   const t = ui.tokens('phase-label');
+  const label = settledPhase(ui, t);
+  if (!label || scene.path.length < 3) return;
   const { view, lead } = scene;
-  const style = { size: t.size, color: label.color, align: 'center' };
+  const style = { size: t.size, color: label.color, align: 'center', alpha: label.seen };
   if (!lead.drawn) {
     drawText(ui, label.text, view.x + view.w / 2, t.restY, { ...style, weight: weight.value });
     return;

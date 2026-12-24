@@ -5,6 +5,8 @@ import { roadEdgeMeta } from './road/road-edge.js';
 import { laneLineMeta } from './road/lane-line.js';
 import { pathMeta } from './road/path.js';
 import { tireTrajectoryMeta } from './road/tire-trajectory.js';
+import { curveWallMeta } from './road/curve-wall.js';
+import { cutInMeta } from './road/cut-in.js';
 import { leadBoxMeta } from './road/lead-box.js';
 import { secondLeadMeta } from './road/second-lead.js';
 import { radarTargetMeta } from './road/radar-target.js';
@@ -52,6 +54,8 @@ export const components = [
   [laneLineMeta, 'road/lane-line.js'],
   [pathMeta, 'road/path.js'],
   [tireTrajectoryMeta, 'road/tire-trajectory.js'],
+  [curveWallMeta, 'road/curve-wall.js'],
+  [cutInMeta, 'road/cut-in.js'],
   [leadBoxMeta, 'road/lead-box.js'],
   [secondLeadMeta, 'road/second-lead.js'],
   [radarTargetMeta, 'road/radar-target.js'],

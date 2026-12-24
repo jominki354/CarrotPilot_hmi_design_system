@@ -33,10 +33,11 @@
         <tr><td>{{swatch.color.status.engaged}}</td><td>4.52</td><td>2.64</td><td>7.63</td></tr>
         <tr><td>{{swatch.color.text.dim}}</td><td>3.96</td><td>3.01</td><td>6.68</td></tr>
         <tr><td>{{swatch.color.status.danger}}</td><td>3.05</td><td>3.90</td><td>5.16</td></tr>
+        <tr><td>{{swatch.color.text.off}}</td><td>2.22</td><td>5.37</td><td>3.75</td></tr>
       </tbody>
     </table>
   </div>
-  <p>외곽선이 없으면 아이보리 글자는 하얀 하늘에서 거의 사라집니다. 외곽선과의 대비가 가장 낮은 색은 크림슨입니다. 그래서 전체 화면 경고의 제목은 크림슨이 아니라 아이보리로 쓰고, 크림슨은 테두리가 맡습니다. 앞차 거리 숫자도 위험할 때 아이보리로 둡니다.</p>
+  <p>외곽선이 없으면 아이보리 글자는 하얀 하늘에서 거의 사라집니다. 꺼진 항목을 빼면 외곽선과의 대비가 가장 낮은 색은 크림슨입니다. 그래서 전체 화면 경고의 제목은 크림슨이 아니라 아이보리로 쓰고, 크림슨은 테두리가 맡습니다. 앞차 거리 숫자도 위험할 때 크림슨 그대로가 아니라 아이보리를 섞어 밝힌 색으로 씁니다.</p>
   <div class="hmi-states" data-device="c3" data-scene="white" data-crop="380 0 1400 520">
     <figure data-patch='{"alert":{"text1":"핸들을 잡아주세요","text2":"","size":1,"status":1,"visual":0,"type":""}}'><figcaption>하얀 하늘 앞의 주의 문구. 앰버는 외곽선이 있어야 보입니다.</figcaption></figure>
     <figure data-patch='{"alert":{"text1":"핸들을 잡아주세요","text2":"","size":1,"status":2,"visual":0,"type":""}}'><figcaption>같은 자리의 위험 문구.</figcaption></figure>
@@ -53,19 +54,17 @@
 </section>
 
 <section class="doc-section">
-  <h2>표지판과 차로 칸</h2>
-  <p>이 둘은 자기 바탕이 있어 영상과 상관없이 계산됩니다.</p>
+  <h2>표지판</h2>
+  <p>표지판은 자기 바탕이 있어 영상과 상관없이 계산됩니다.</p>
   <div class="table-wrap">
     <table class="doc-table">
       <thead><tr><th>짝</th><th>비율</th><th>부품</th></tr></thead>
       <tbody>
-        <tr><td>흰 판 위 검은 숫자</td><td>17.16</td><td><a href="../components/speed-limit.html">제한속도</a> 평소</td></tr>
-        <tr><td>빨간 판 위 흰 숫자</td><td>6.84</td><td><a href="../components/speed-limit.html">제한속도</a> 초과</td></tr>
-        <tr><td>흰 칸 위 검은 화살표</td><td>17.33</td><td><a href="../components/lane-guide.html">차로 안내</a> 갈 차로</td></tr>
+        <tr><td>흰 판 위 검은 숫자</td><td>17.16</td><td><a href="../components/speed-limit.html">제한속도</a>. 넘어도 같음</td></tr>
       </tbody>
     </table>
   </div>
-  <p>갈 수 없는 차로의 화살표 {{swatch.color.sign.off}} 는 하얀 하늘 위 외곽선과 2.22:1 로 일부러 낮습니다. 눈에 덜 띄어야 하는 정보입니다.</p>
+  <p>꺼진 항목의 글자 {{swatch.color.text.off}} 는 하얀 하늘 위 외곽선과 2.22:1 로 일부러 낮습니다. 눈에 덜 띄어야 하는 정보입니다.</p>
 </section>
 
 <section class="doc-section">
@@ -82,6 +81,9 @@
         <tr><td>앰버와 크림슨</td><td>2.46</td></tr>
         <tr><td>아이보리와 엠버</td><td>2.42</td></tr>
         <tr><td>아이보리와 크림슨</td><td>3.59</td></tr>
+        <tr><td>앞차 박스의 파랑과 빨강</td><td>1.17</td></tr>
+        <tr><td>앞차 박스의 파랑과 주황</td><td>1.34</td></tr>
+        <tr><td>앞차 박스의 빨강과 주황</td><td>1.56</td></tr>
       </tbody>
     </table>
   </div>

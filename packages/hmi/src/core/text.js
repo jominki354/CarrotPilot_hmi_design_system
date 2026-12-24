@@ -125,10 +125,10 @@ export function drawNumber(ui, value, x, y, style) {
 }
 
 /** 외곽선 없이 도형 안에 꽉 차게 놓는 숫자 (표지판). 실제 글자 모양의 가운데를 맞춘다 */
-export function drawFittedNumber(ctx, value, cx, cy, maxWidth, maxSize, scale, color) {
+export function drawFittedNumber(ctx, value, cx, cy, maxWidth, maxSize, color) {
   const text = String(value);
   const probe = measureText(ctx, text, 100, weight.value);
-  const size = Math.min((100 * maxWidth) / probe, maxSize) * scale;
+  const size = Math.min((100 * maxWidth) / probe, maxSize);
   setFont(ctx, size, weight.value);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';

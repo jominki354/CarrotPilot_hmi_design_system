@@ -53,14 +53,37 @@
       <tbody>
         <tr><td>나타남과 사라짐</td><td>진하기만 바뀝니다. 읽을 글자의 자리는 옮기지 않습니다.</td><td><a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
         <tr><td>흐름</td><td>빛이 정해진 방향으로 한 번 지나갑니다.</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a>, <a href="../components/path.html">경로</a>, <a href="../components/blindspot.html">BSD</a></td></tr>
-        <tr><td>값 바뀜</td><td>바뀐 자리의 빛이 식습니다.</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, <a href="../components/lane-mode.html">lanemode·laneless</a>, <a href="../components/traffic-light.html">신호등</a></td></tr>
+        <tr><td>값 바뀜</td><td>바뀐 자리의 빛이 식습니다.</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, <a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
         <tr><td>커졌다 가라앉기</td><td>바뀐 숫자가 제자리에서 한 번 커졌다 제 크기로 돌아옵니다.</td><td><a href="../components/set-speed.html">설정속도</a> 하나</td></tr>
-        <tr><td>되풀이</td><td>방향지시등 하나</td><td><a href="../components/side-light.html">옆빛</a></td></tr>
-        <tr><td>따라가기</td><td>위치나 진하기가 갑자기 뛰지 않습니다.</td><td><a href="../components/lead-box.html">앞차 박스</a> 의 자리, <a href="../components/road-edge.html">도로 경계</a> 의 진하기, <a href="../guidelines/outside-light.html">밖의 밝기</a></td></tr>
+        <tr><td>되풀이</td><td>켜져 있는 동안 이어지는 빛. 셋뿐입니다.</td><td><a href="../components/side-light.html">옆빛</a> 의 방향지시등, <a href="../components/lead-box.html">앞차 박스</a> 둘레의 숨쉬는 옅은 빛, <a href="../components/cut-in.html">끼어들기 예고 길</a> 을 따라 흐르는 빛</td></tr>
+        <tr><td>따라가기</td><td>위치나 진하기가 갑자기 뛰지 않습니다.</td><td><a href="../components/lead-box.html">앞차 박스</a> 의 자리, <a href="../components/path.html">경로</a> 의 끝, <a href="../components/follow-line.html">TF</a> 의 자리, <a href="../components/road-edge.html">도로 경계</a> 의 진하기, <a href="../guidelines/outside-light.html">밖의 밝기</a></td></tr>
       </tbody>
     </table>
   </div>
   <p>부품마다 무엇이 움직이는지는 <a href="../guidelines/motion-behavior.html">움직임 사용</a> 에 있습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>깜박임과 떨림 줄이기</h2>
+  <p>값은 잠깐씩 끊기거나 오락가락할 수 있습니다. 화면이 그대로 따라가면 깜박입니다.</p>
+  <ul>
+    <li>새 값이 정해진 시간 동안 이어져야 바꿉니다. 그 전에 돌아오면 아무 일도 없었던 것처럼 둡니다.</li>
+    <li>신호등의 색과 주행 상태 문구는 앞의 것이 먼저 사라지고 새것이 나타납니다. 두 값이 겹쳐 보이지 않습니다. 앞차 박스의 테두리 색은 한 색에서 다른 색으로 서서히 섞입니다.</li>
+    <li>도로 위의 선은 앞 장면의 선을 차가 움직인 만큼 옮겨 새 선과 섞습니다. 잔떨림은 줄고 자리는 도로에 붙어 있습니다.</li>
+    <li>위험을 알리는 <a href="../components/alert.html">경고</a> 는 기다리지 않습니다.</li>
+  </ul>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부품</th><th>켜거나 바꾸기 전에</th><th>끄기 전에</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../components/traffic-light.html">신호등</a></td><td>빨강 {{value.traffic-light.common.waitRed}}ms, 초록·노랑 {{value.traffic-light.common.waitColor}}ms</td><td>{{value.traffic-light.common.waitLost}}ms</td></tr>
+        <tr><td><a href="../components/phase-label.html">주행 상태 문구</a> C3</td><td>{{value.phase-label.c3.showAfter}}ms</td><td>{{value.phase-label.c3.hideAfter}}ms</td></tr>
+        <tr><td><a href="../components/follow-line.html">TF</a></td><td>{{value.follow-line.common.showAfter}}ms</td><td>{{value.follow-line.common.hideAfter}}ms</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a></td><td>테두리 색 {{value.lead-box.common.sourceAfter}}ms. 새로 잡은 차는 바로</td><td>400ms</td></tr>
+        <tr><td><a href="../components/cut-in.html">끼어들기 예고 길</a></td><td>100ms</td><td>300ms</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section class="doc-section">
@@ -86,7 +109,7 @@
   <h2>아직 확인하지 않은 것</h2>
   <ul>
     <li>기기에서 화면이 실제로 {{value.motion.step}}ms 마다 빠짐없이 갱신되는지 재지 않았습니다.</li>
-    <li><a href="../components/driver-monitor.html">DM</a> 의 눈동자는 운전자를 찾는 동안 계속 좌우로 움직입니다. "되풀이는 방향지시등만"이라는 규칙과 맞지 않아 다시 정해야 합니다.</li>
+    <li><a href="../components/driver-monitor.html">DM</a> 의 눈동자는 운전자를 찾는 동안 계속 좌우로 움직입니다. 위에 적은 되풀이 셋에 들어 있지 않아 다시 정해야 합니다.</li>
   </ul>
   <div class="doc-links"><a href="../guidelines/motion-behavior.html">움직임 사용</a><a href="glow.html">빛</a><a href="../guidelines/attention.html">시선과 주의</a></div>
 </section>

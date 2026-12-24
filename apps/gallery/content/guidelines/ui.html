@@ -13,7 +13,7 @@
       <tbody>
         <tr><td>글자</td><td>값과 이름</td><td><a href="../components/speed.html">현재속도</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/device-status.html">기기 상태</a></td></tr>
         <tr><td>선</td><td>도로 위 물체의 자리와 테두리</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/road-edge.html">도로 경계</a></td></tr>
-        <tr><td>면</td><td>실제로 면인 것만. 표지판, 신호등 몸통, 차로 칸, 달릴 길</td><td><a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/path.html">경로</a></td></tr>
+        <tr><td>면</td><td>실제로 면인 것만. 표지판, 신호등 몸통, 갈 차로, 달릴 길</td><td><a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/path.html">경로</a></td></tr>
         <tr><td>빛</td><td>켜짐과 방향</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a>, <a href="../components/side-light.html">옆빛</a>, <a href="../components/blindspot.html">BSD</a></td></tr>
       </tbody>
     </table>
@@ -47,9 +47,9 @@
       <thead><tr><th>선</th><th>C3</th><th>C4</th><th>이유</th></tr></thead>
       <tbody>
         <tr><td>앞차 박스</td><td>{{value.lead-box.c3.stroke}}px</td><td>{{value.lead-box.c4.stroke}}px</td><td>차체를 가리지 않는 굵기</td></tr>
-        <tr><td>앞차 박스 위험</td><td>{{value.lead-box.c3.strokeDanger}}px</td><td>{{value.lead-box.c4.strokeDanger}}px</td><td>색을 못 봐도 굵기로 압니다.</td></tr>
+        <tr><td>앞차 박스 위험</td><td>{{value.lead-box.c3.strokeDanger}}px</td><td>{{value.lead-box.c4.strokeDanger}}px</td><td>숫자 색을 못 봐도 굵기로 압니다.</td></tr>
         <tr><td>앞앞차 박스</td><td>{{value.second-lead.c3.stroke}}px</td><td>없음</td><td>앞차보다 늘 가늘게</td></tr>
-        <tr><td>경로 가장자리</td><td>{{value.path.c3.rail}}px</td><td>{{value.path.c4.rail}}px</td><td>도로 위에서 가장 굵은 선</td></tr>
+        <tr><td>경로 가장자리</td><td>{{value.path.c3.rail}}px</td><td>{{value.path.c4.rail}}px</td><td>도로 위에서 가장 굵은 선. 멀수록 가늘어집니다.</td></tr>
         <tr><td>BSD 바닥 선</td><td>{{value.blindspot.c3.line}}px</td><td>{{value.blindspot.c4.line}}px</td><td>옆 차선보다 눈에 띄게</td></tr>
         <tr><td>전체 화면 경고 테두리</td><td>{{value.alert.c3.frame}}px</td><td>{{value.alert.c4.frame}}px</td><td>화면에서 가장 굵은 선은 경고입니다.</td></tr>
       </tbody>
@@ -64,7 +64,7 @@
     <li>묶을 것은 가까이, 나눌 것은 멀리 둡니다. 선이나 상자로 나누지 않습니다.</li>
     <li>왼쪽 묶음은 왼쪽 맞춤, 오른쪽 묶음은 오른쪽 맞춤, 가운데 묶음은 가운데 맞춤입니다. 값이 길어져도 화면 안쪽으로만 늘어납니다.</li>
     <li>이름표와 값은 한 줄에 두고 이름표를 한 단계 작게 씁니다. <a href="../components/device-status.html">기기 상태</a> 의 이름표는 {{value.device-status.c3.nameSize}}px, 값은 {{value.device-status.c3.size}}px 입니다.</li>
-    <li>둥근 모서리는 도로 위 박스와 차로 칸에만 씁니다. 반지름은 앞차 박스 {{value.lead-box.c3.radius}}px, 차로 칸 {{value.lane-guide.c3.radius}}px 입니다.</li>
+    <li>둥근 모서리는 도로 위 박스에만 씁니다. 반지름은 앞차 박스 {{value.lead-box.c3.radius}}px 입니다.</li>
   </ul>
 </section>
 

@@ -1,23 +1,32 @@
 /* 앞차와 앞앞차가 함께 쓰는 네 변짜리 테두리 */
-import { alpha } from '../core/color.js';
+import { alpha, mixColor } from '../core/color.js';
 import { fillRounded, linearFade, strokeRounded } from '../core/shape.js';
 
-const vertical = (ctx, bottom, top, color, [near, mid, far]) => linearFade(ctx, 0, bottom, 0, top, [[0, alpha(color, near)], [mid[0], alpha(color, mid[1])], [1, alpha(color, far)]]);
+const vertical = (ctx, bottom, top, stops) => linearFade(ctx, 0, bottom, 0, top, stops.map(([at, color, a]) => [at, alpha(color, a)]));
 
 /**
  * @param box {x, y, half, top}
- * @param style {color, stroke, radius, minHeight, t, bar?, slot?}  slot = 아래 변에서 숫자가 들어갈 폭
+ * @param style {color, light?, middle, stroke, radius, minHeight, t, inside, halo?, bar?, slot?}
+ *   color·light = 테두리 아래와 위의 색, middle = 가운데 진하기가 놓이는 높이, inside = 안쪽에 까는 [[아래 0 ~ 위 1, 색, 진하기]]
+ *   halo = 테두리 밑에 한 겹 더 긋는 옅은 선과 거기서 번지는 빛 {width, line, glow, blur}, slot = 아래 변에서 비울 폭
  */
 export function drawCarFrame(ui, box, style) {
   const { ctx } = ui;
-  const { color, stroke, t } = style;
+  const { color, light = color, middle, stroke, halo, t } = style;
   const height = Math.max(style.minHeight, box.y - box.top);
   const top = box.y - height;
   const left = box.x - box.half;
   const right = box.x + box.half;
   ctx.save();
-  fillRounded(ctx, left, top, box.half * 2, height, style.radius, vertical(ctx, box.y, top, color, [t.tintNear, [0.45, t.tintMid], 0]));
-  const ink = vertical(ctx, box.y, top, color, [t.strokeBottom, [0.55, t.strokeMid], t.strokeTop]);
+  fillRounded(ctx, left, top, box.half * 2, height, style.radius, vertical(ctx, box.y, top, style.inside));
+  if (halo) {
+    ctx.save();
+    ctx.shadowColor = alpha(color, halo.glow);
+    ctx.shadowBlur = halo.blur;
+    strokeRounded(ctx, left, top, box.half * 2, height, style.radius, alpha(color, halo.line), halo.width);
+    ctx.restore();
+  }
+  const ink = vertical(ctx, box.y, top, [[0, color, t.strokeBottom], [middle, mixColor(color, light, middle), t.strokeMid], [1, light, t.strokeTop]]);
   if (style.shadow) {
     ctx.shadowColor = alpha(ui.color.scrim, style.shadow.alpha);
     ctx.shadowBlur = style.shadow.blur;

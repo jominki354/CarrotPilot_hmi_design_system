@@ -15,6 +15,7 @@
         <tr><td><a href="../components/path.html">경로</a></td><td>내 차에서 앞으로</td><td>앞에서 내 차로</td><td>길을 잡고, 놓음</td></tr>
         <tr><td><a href="../components/blindspot.html">BSD</a>, <a href="../components/side-light.html">옆빛</a> 의 BSD</td><td>뒤에서 앞으로 차오름</td><td>앞으로 빠져나감</td><td>옆차가 뒤에서 와서 앞으로 지나감</td></tr>
         <tr><td><a href="../components/lead-box.html">앞차 박스</a></td><td>바깥에서 한 번 조임</td><td>바로 사라짐</td><td>앞차를 잡음</td></tr>
+        <tr><td><a href="../components/cut-in.html">끼어들기 예고 길</a></td><td>옆 차로에서 내 길로 자라남</td><td>옅어짐</td><td>옆에서 들어올 차</td></tr>
         <tr><td><a href="../components/turn-guide.html">회전 안내</a></td><td>옅은 상태에서 또렷해짐</td><td>바로 사라짐</td><td>안내가 생김</td></tr>
         <tr><td><a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td><td>옅은 상태에서 또렷해짐</td><td>옅어짐</td><td>정보가 생기고 없어짐</td></tr>
       </tbody>
@@ -35,8 +36,8 @@
       <thead><tr><th>부품</th><th>움직임</th><th>시간</th></tr></thead>
       <tbody>
         <tr><td><a href="../components/set-speed.html">설정속도</a></td><td>제자리에서 한 번 커졌다 가라앉고 뒤에서 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
-        <tr><td><a href="../components/lane-mode.html">lanemode·laneless</a></td><td><code>laneless</code> 와 <code>lanemode</code> 가 바뀔 때 뒤에서 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
-        <tr><td><a href="../components/traffic-light.html">신호등</a></td><td>새로 켜진 렌즈 둘레의 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
+        <tr><td><a href="../components/lane-mode.html">lanemode·laneless</a></td><td><code>laneless</code> 와 <code>lanemode</code> 가 바뀔 때 따라가는 두 선의 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
+        <tr><td><a href="../components/traffic-light.html">신호등</a></td><td>앞의 색이 다 꺼진 뒤 새 색이 켜짐</td><td>{{value.traffic-light.common.fade}}ms</td></tr>
         <tr><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td><td>켜진 항목의 빛이 한 번</td><td>{{value.motion.on}}ms</td></tr>
         <tr><td><a href="../components/gap-bar.html">차간 막대</a></td><td>바뀐 칸만 밝아지거나 어두워짐</td><td>{{value.motion.show}}ms · {{value.motion.hide}}ms</td></tr>
         <tr><td><a href="../components/speed.html">현재속도</a></td><td>움직이지 않음. 숫자만 바뀜</td><td>없음</td></tr>
@@ -52,6 +53,7 @@
 <section class="doc-section">
   <h2>되풀이하는 것</h2>
   <p>방향지시등 옆빛은 1초에 {{value.motion.blinkerHz}}번 되풀이됩니다. 한 번 가운데 {{value.motion.blinkerDuty}}만큼 빛나고 나머지는 쉽니다. 웹 접근성 지침은 1초에 세 번 넘게 번쩍이지 말라고 정합니다. <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2, 2.3.1<span class="sr-only"> (새 창)</span></a> 이 빛은 그보다 느리고 부드럽게 밝아집니다.</p>
+  <p>도로 위에는 더 느리고 옅은 것이 둘 있습니다. <a href="../components/lead-box.html">앞차 박스</a> 둘레의 빛은 {{value.lead-box.common.glowPeriod}}ms에 한 번 숨쉬고, <a href="../components/cut-in.html">끼어들기 예고 길</a> 에는 켜져 있는 동안 {{value.cut-in.common.flow}}ms마다 빛이 앞으로 흐릅니다.</p>
 </section>
 
 <section class="doc-section">
@@ -60,10 +62,10 @@
     <table class="doc-table">
       <thead><tr><th>부품</th><th>상태가 바뀌면</th></tr></thead>
       <tbody>
-        <tr><td><a href="../components/speed-limit.html">제한속도</a></td><td>넘는 순간 바로 빨갛게 차고, 내려오면 바로 돌아옵니다.</td></tr>
+        <tr><td><a href="../components/speed-limit.html">제한속도</a></td><td>표지판은 그대로입니다. 위에 넘은 만큼이 나타났다 사라집니다.</td></tr>
         <tr><td><a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/device-status.html">기기 상태</a></td><td>색만 바뀝니다.</td></tr>
         <tr><td><a href="../components/alert.html">경고</a></td><td>바로 나타납니다.</td></tr>
-        <tr><td><a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/follow-line.html">TF</a></td><td>도로를 따라 자리만 옮깁니다. <code>TF</code> 선은 {{value.follow-line.c3.hold}}px 넘게 벗어날 때만 움직여 떨지 않습니다.</td></tr>
+        <tr><td><a href="../components/stop-cone.html">정지 콘</a>, <a href="../components/follow-line.html">TF</a></td><td>도로를 따라 자리만 옮깁니다. <code>TF</code> 선은 목표가 바뀌면 미끄러지듯 옮겨 갑니다.</td></tr>
       </tbody>
     </table>
   </div>

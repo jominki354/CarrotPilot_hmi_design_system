@@ -50,7 +50,7 @@
 <section class="doc-section">
   <h2>구성</h2>
   <ul>
-    <li><strong>글자</strong>: C3 {{value.link-status.c3.size}}px, C4 {{value.link-status.c4.size}}px. 켜짐 {{swatch.link-status.common.on}}, 꺼짐 {{swatch.link-status.common.off}} 진하기 {{value.link-status.common.offAlpha}}.</li>
+    <li><strong>글자</strong>: C3 {{value.link-status.c3.size}}px, C4 {{value.link-status.c4.size}}px. 켜짐 {{swatch.link-status.common.on}}, 꺼짐 {{swatch.link-status.common.off}}.</li>
     <li><strong>칸의 폭</strong>: <code>NAVI</code> 와 <code>vNAVI</code> 처럼 바뀌는 낱말은 긴 쪽으로 폭을 잡습니다.</li>
     <li><strong>켜질 때의 빛</strong>: 낱말 뒤에서 아이보리 빛이 번지고 {{value.motion.on}}ms 안에 사라집니다.</li>
   </ul>
@@ -60,8 +60,8 @@
   <h2>규칙</h2>
   <ul>
     <li>C3에서는 꺼진 낱말도 빼지 않습니다. 무엇이 빠졌는지가 곧 정보입니다.</li>
-    <li>글자는 {{value.motion.show}}ms 동안 밝아지고 {{value.motion.hide}}ms 동안 옅어집니다. 꺼질 때는 빛이 없습니다.</li>
-    <li>끊긴 것은 경고가 아닙니다. 옅어질 뿐 색이 바뀌지 않습니다.</li>
+    <li>글자는 {{value.motion.show}}ms 동안 밝아지고 {{value.motion.hide}}ms 동안 어두워집니다. 꺼질 때는 빛이 없습니다.</li>
+    <li>끊긴 것은 경고가 아닙니다. 어두워질 뿐 주의색이나 위험색이 되지 않습니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>밝기로만 켜짐과 꺼짐을 구분</li><li>표기는 레거시 그대로</li></ul></div>

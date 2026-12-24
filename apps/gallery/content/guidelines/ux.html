@@ -34,7 +34,7 @@
       <tbody>
         <tr><td>한 부품은 한 질문에만 답한다</td><td>부품마다 뜻 하나</td><td>숫자 하나에 두 뜻이 있으면 다시 봐야 합니다.</td><td><a href="../components/speed-reason.html">속도 이유</a> 과 <a href="../components/drive-mode.html">기어·주행모드</a> 를 나눔</td></tr>
         <tr><td>결과 옆에 이유를 둔다</td><td>설정속도에서 C3 {{value.speed-reason.c3.gap}}px</td><td>속도가 줄 때 "왜"를 따로 찾지 않습니다.</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
-        <tr><td>평소에도 자리를 남긴다</td><td>꺼진 연결의 진하기 {{value.link-status.common.offAlpha}}</td><td>없는 것과 꺼진 것을 구분합니다.</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
+        <tr><td>평소에도 자리를 남긴다</td><td>꺼진 연결의 색 {{swatch.color.text.off}}</td><td>없는 것과 꺼진 것을 구분합니다.</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
         <tr><td>도로에 관한 것은 도로 위에</td><td>실제 미터 좌표</td><td>화면 기호를 도로와 짝지을 필요가 없습니다.</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/follow-line.html">TF</a>, <a href="../components/stop-cone.html">정지 콘</a></td></tr>
         <tr><td>필요할 때만 나온다</td><td>정보가 없으면 자리도 비움</td><td>평소 화면이 조용해야 새 정보가 보입니다.</td><td><a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/phase-label.html">주행 상태 문구</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
       </tbody>
@@ -44,9 +44,9 @@
 
 <section class="doc-section">
   <h2>정보의 양</h2>
-  <p>평소 주행 화면에서 늘 보이는 글자 묶음은 시각, 기기와 연결, 속도 셋입니다. 도로 위에는 경로, 차선, 앞차가 있습니다. 회전, 차로, 표지판, 신호등, 경고는 해당할 때만 나타납니다.</p>
+  <p>평소 주행 화면에서 늘 보이는 글자 묶음은 시각, 기기와 연결, 속도 셋입니다. 도로 위에는 경로, 차선, 앞차가 있습니다. 커브 벽, 끼어들기 예고 길, 회전, 차로, 표지판, 신호등, 경고는 해당할 때만 나타납니다.</p>
   <div class="doc-grid-2">
-    <div class="doc-card doc-card--do"><h3>지킨 예</h3><ul><li>속도 이유는 설정속도 옆에 한 단어로 나옵니다.</li><li>차로 안내는 갈 차로 하나만 하얀 칸으로 칠합니다.</li><li>두 번째 앞차는 작고 옅게 그려 첫 번째 앞차가 먼저 보입니다.</li></ul></div>
+    <div class="doc-card doc-card--do"><h3>지킨 예</h3><ul><li>속도 이유는 설정속도 옆에 한 단어로 나옵니다.</li><li>차로 안내는 갈 차로만 색으로 채웁니다.</li><li>두 번째 앞차는 작고 옅게 그려 첫 번째 앞차가 먼저 보입니다.</li></ul></div>
     <div class="doc-card doc-card--dont"><h3>피한 예</h3><ul><li>주행 모드 글자 자리를 속도 이유와 번갈아 쓰기</li><li>차간 단계를 막대와 숫자로 두 번 보여 주기</li><li>신호등 색을 글자로 다시 쓰기</li></ul></div>
   </div>
 </section>

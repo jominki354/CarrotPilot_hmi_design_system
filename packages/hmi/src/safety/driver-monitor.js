@@ -6,7 +6,7 @@ import { monitorState } from '../layout/monitor-word.js';
 
 export const driverMonitorMeta = {
   id: 'driver-monitor', name: 'DM', group: 'safety', devices: ['c3', 'c4'], tokens: ['driver-monitor'],
-  summary: '운전자를 살피는 눈. 찾는 중·정상·핸들 잡기·경고가 색뿐 아니라 모양과 글자로도 다릅니다.',
+  summary: '운전자를 살피는 눈. 찾는 중·정상·핸들 잡기·경고가 색뿐 아니라 모양과 글자로도 다릅니다. 살피지 않을 때는 같은 자리에 어둡게 남습니다.',
 };
 
 const FULL = Math.PI * 2;
@@ -38,8 +38,8 @@ function openEye(pen, ctx, r, color, pupil, sweep) {
 function drawEye(ui, state, x, y, r, t) {
   const { ctx } = ui;
   const calm = ui.ink(t.color);
-  const color = state === 'warning' ? t.danger : state === 'wheel' ? t.caution : calm;
-  const sweep = state === 'tracking' ? 0 : Math.sin(num(ui.frame.t) * 1.6);
+  const color = state === 'warning' ? t.danger : state === 'wheel' ? t.caution : state === 'idle' ? ui.ink(t.off) : calm;
+  const sweep = state === 'tracking' || state === 'idle' ? 0 : Math.sin(num(ui.frame.t) * 1.6);
   const edge = outlineWidth(ui, r * 1.1);
   const under = alpha(t.under, t.underAlpha);
   // 같은 그림을 두 번: 먼저 굵고 어둡게 깔아 외곽선을 만들고 그 위에 색을 올린다
@@ -77,5 +77,5 @@ export function drawDriverMonitor(ui) {
   if (!monitor) return;
   const color = drawEye(ui, monitor.state, monitor.x, monitor.y, monitor.r, t);
   const alarmed = monitor.state === 'warning' || monitor.state === 'wheel';
-  drawText(ui, monitor.word, monitor.x + monitor.r + t.wordGap, monitor.y + t.wordSize * 0.364, { size: t.wordSize, color: alarmed ? color : t.word });
+  drawText(ui, monitor.word, monitor.x + monitor.r + t.wordGap, monitor.y + t.wordSize * 0.364, { size: t.wordSize, color: alarmed ? color : monitor.state === 'idle' ? t.off : t.word });
 }

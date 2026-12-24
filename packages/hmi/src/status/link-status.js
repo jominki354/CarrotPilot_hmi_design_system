@@ -1,4 +1,3 @@
-import { alpha } from '../core/color.js';
 import { drawGlow } from '../core/glow.js';
 import { easeIn, phase } from '../core/motion.js';
 import { drawText, measureText, weight } from '../core/text.js';
@@ -6,7 +5,7 @@ import { layoutCompactTop } from '../layout/compact-top.js';
 
 export const linkStatusMeta = {
   id: 'link-status', name: 'GPS·NAVI·ROUTE·APN', group: 'status', devices: ['c3', 'c4'], tokens: ['link-status'],
-  summary: 'GPS·NAVI·ROUTE·APN. 네 항목은 늘 같은 자리에 있고 켜진 것만 밝아집니다.',
+  summary: 'GPS·NAVI·ROUTE·APN. 네 항목은 늘 같은 자리에 있고 켜진 것만 밝습니다. 꺼진 것은 어둡게 남습니다.',
 };
 
 /** forms = 그 칸에 올 수 있는 말. 가장 긴 말로 폭을 잡아 옆 글자가 움직이지 않는다 */
@@ -31,7 +30,7 @@ function drawWide(ui, t) {
     const state = phase(ui, `link:${i}`, item.on);
     const style = { size: t.size, align: 'center' };
     if (state.p !== null && state.on) drawGlow(ctx, center, t.y - 17, item.w * 0.75 + t.glowPad, t.glowY, t.on, t.glowAlpha * (1 - easeIn(state.p)));
-    if (state.k < 0.99) drawText(ui, item.text, center, t.y, { ...style, color: alpha(t.off, t.offAlpha) });
+    if (state.k < 0.99) drawText(ui, item.text, center, t.y, { ...style, color: t.off });
     if (state.k > 0.01) drawText(ui, item.text, center, t.y, { ...style, color: t.on, alpha: state.k });
     x += item.w + t.gap;
   });

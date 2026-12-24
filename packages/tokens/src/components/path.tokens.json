@@ -143,6 +143,11 @@
         "$type": "number",
         "$value": 0.34,
         "$description": "빛 덩어리 길이 비율"
+      },
+      "railSlope": {
+        "$type": "number",
+        "$value": 0.055,
+        "$description": "가장자리 선 굵기 · 양쪽 선 사이 대비"
       }
     },
     "c3": {
@@ -154,6 +159,16 @@
       "sweepPad": {
         "$type": "dimension",
         "$value": 34
+      },
+      "railMin": {
+        "$type": "dimension",
+        "$value": 3.2,
+        "$description": "멀리서 가장 가는 굵기"
+      },
+      "railVanish": {
+        "$type": "dimension",
+        "$value": 90,
+        "$description": "먼 끝에서 사라지는 길이. 화면에서 잰다"
       }
     },
     "c4": {
@@ -165,6 +180,14 @@
       "sweepPad": {
         "$type": "dimension",
         "$value": 10
+      },
+      "railMin": {
+        "$type": "dimension",
+        "$value": 1.2
+      },
+      "railVanish": {
+        "$type": "dimension",
+        "$value": 34
       }
     }
   }

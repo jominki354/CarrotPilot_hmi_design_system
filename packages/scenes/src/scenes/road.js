@@ -2,6 +2,30 @@ import { CRUISE_OFF, driving, slowDown, wave } from './helpers.js';
 
 const base = { group: '길', clip: 'day', start: 14, end: 30 };
 
+/** 휜 정도를 잴 때 앞뒤로 보는 거리(m). 짧으면 길 모양의 잔떨림까지 벽에 나온다 */
+const SPAN = 16;
+
+const sideAt = (line, x) => {
+  const i = Math.max(1, line.findIndex((point) => point[0] >= x));
+  const [a, b] = [line[i - 1], line[i]];
+  return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
+};
+
+/** 길이 굽은 정도와 속도로 어림한 쏠림. 벽이 잘 보이게 조금 키운다 */
+function bends({ path, vEgoMps }, travelled) {
+  const offset = travelled - Math.floor(travelled);
+  const last = path.at(-1)[0] - SPAN;
+  const lateral = Array.from({ length: 80 }, (_, cell) => {
+    const x = Math.min(Math.max(cell - offset, SPAN), last);
+    const curvature = (sideAt(path, x - SPAN) - 2 * sideAt(path, x) + sideAt(path, x + SPAN)) / SPAN ** 2;
+    return 1.3 * curvature * vEgoMps ** 2;
+  });
+  return { travelled, lateral };
+}
+
+/** 내 차로 왼쪽과 오른쪽 차선의 종류 번호 */
+const LANE_KINDS = [[21, 10], [24, 11], [25, 10], [20, 31], [11, 30], [14, 17]];
+
 export const roadScenes = [
   {
     ...base,
@@ -93,5 +117,55 @@ export const roadScenes = [
     end: 28,
     look: '도로를 가로지르는 선이 앞차와 유지하려는 거리입니다',
     change: (frame, seconds) => ({ ...driving(frame), tFollowM: 24 + 8 * wave(seconds, 12) }),
+  },
+  {
+    ...base,
+    id: 'curve-wall',
+    title: '커브 벽 · 왼쪽 → 오른쪽',
+    clip: 'night',
+    start: 7.5,
+    end: 33,
+    steps: [[0, '왼쪽 커브'], [10.5, '곧은 길'], [15.5, '오른쪽 커브']],
+    look: '몸이 쏠리는 바깥쪽에 붉은 벽이 서고 벽의 화살이 꺾는 쪽을 가리킵니다. 곧은 길에서는 사라집니다. 쏠리는 세기는 예시 값입니다',
+    change: (frame, seconds, step, travelled) => ({ ...driving(frame), curve: bends(frame, travelled) }),
+  },
+  {
+    ...base,
+    id: 'cut-in',
+    title: '끼어들기 왼쪽 → 오른쪽',
+    clip: 'multilane',
+    start: 16,
+    steps: [[0, '없음'], [2, '왼쪽에서'], [7, '지나감'], [9, '오른쪽에서']],
+    look: '들어올 차의 길이 옆 차로에서 자라나 내 길에 합쳐집니다. 들어오는 쪽과 거리는 예시 값입니다',
+    change: (frame, seconds, step) => {
+      const [side, from] = step === 1 ? [-1, 2] : [1, 9];
+      return {
+        ...driving(frame),
+        cutIn: step % 2 ? { side, distance: 30 - 2.4 * (seconds - from) } : null,
+      };
+    },
+  },
+  {
+    ...base,
+    id: 'lane-kind',
+    title: '차선 종류',
+    clip: 'multilane',
+    start: 8,
+    end: 26,
+    steps: [
+      [0, '노란 실선 · 흰 점선'],
+      [3, '노란 겹선 · 흰 실선'],
+      [6, '노란 겹선(안쪽 점선) · 흰 점선'],
+      [9, '노란 점선 · 파란 실선'],
+      [12, '흰 실선 · 파란 점선'],
+      [15, '흰 겹선 · 점 표지'],
+    ],
+    look: '내 차로 양쪽 차선이 종류에 맞는 모양과 색으로 바뀝니다. 종류는 예시 값이라 영상의 차선과 다릅니다',
+    change: (frame, seconds, step) => ({
+      ...driving(frame),
+      leftLaneLine: LANE_KINDS[step][0],
+      rightLaneLine: LANE_KINDS[step][1],
+      laneLineProbs: frame.laneLineProbs.map((p, i) => (i === 1 || i === 2 ? Math.max(p, 0.9) : p)),
+    }),
   },
 ];

@@ -20,6 +20,21 @@
         "$type": "dimension",
         "$value": 760,
         "$description": "앞차가 없을 때 글자 자리"
+      },
+      "showAfter": {
+        "$type": "duration",
+        "$value": 400,
+        "$description": "이만큼 이어져야 켠다"
+      },
+      "hideAfter": {
+        "$type": "duration",
+        "$value": 800,
+        "$description": "이만큼 없어야 끈다"
+      },
+      "blend": {
+        "$type": "duration",
+        "$value": 250,
+        "$description": "문구를 바꾸는 시간"
       }
     },
     "c4": {

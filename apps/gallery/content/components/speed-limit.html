@@ -1,14 +1,14 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>제한속도</h1>
-  <p class="doc-lead">길에서 보는 표지판과 같은 모양입니다. 제한속도를 넘으면 판 전체가 진한 빨강으로 바뀝니다. 숫자를 읽지 않아도 판의 색으로 압니다.</p>
+  <p class="doc-lead">길에서 보는 표지판과 같은 모양입니다. 표지판은 늘 그대로이고, 제한속도를 넘으면 위에 넘은 만큼을 적습니다. 얼마나 줄여야 하는지 빼 보지 않아도 압니다.</p>
   {{component:speed-limit}}
 </header>
 
 <section class="doc-section">
   <h2>예시</h2>
   <figure class="hmi-demo" data-device="c3" data-scene="cam" data-only="speed-limit speed set-speed speed-reason" data-play>
-    <figcaption>78에서 줄어드는 동안 판이 빨갛고, 현재속도가 60 아래로 내려오면 흰 판으로 돌아옵니다.</figcaption>
+    <figcaption>78에서 줄어드는 동안 위의 <code>CAM +18</code> 이 함께 줄어듭니다. 60까지 내려오면 <code>CAM</code> 만 남습니다.</figcaption>
   </figure>
 </section>
 
@@ -19,22 +19,23 @@
       <thead><tr><th>상태</th><th>모양</th><th>색</th><th>뜻</th></tr></thead>
       <tbody>
         <tr><td>평소</td><td>흰 판, 붉은 띠, 검은 숫자</td><td>{{swatch.speed-limit.common.face}} {{swatch.speed-limit.common.ring}} {{swatch.speed-limit.common.ink}}</td><td>제한속도 안에서 달립니다.</td></tr>
-        <tr><td>초과</td><td>판 전체가 빨강, 얇은 흰 테두리, 흰 숫자</td><td>{{swatch.speed-limit.common.ring}} {{swatch.speed-limit.common.face}}</td><td>제한속도를 {{value.speed-limit.common.over}}km/h 넘게 초과했습니다.</td></tr>
-        <tr><td>단속 구간</td><td>판 위에 <code>CAM</code></td><td>{{swatch.speed-limit.common.label}}, 초과하면 {{swatch.speed-limit.common.labelOver}}</td><td>숫자가 단속 카메라 기준입니다.</td></tr>
+        <tr><td>초과</td><td>표지판은 그대로, 위에 <code>+11</code></td><td>{{swatch.speed-limit.common.labelOver}}</td><td>제한속도를 {{value.speed-limit.common.over}}km/h 넘게 초과했습니다. 숫자는 넘은 만큼입니다.</td></tr>
+        <tr><td>단속 구간</td><td>판 위에 <code>CAM</code></td><td>{{swatch.speed-limit.common.label}}</td><td>숫자가 단속 카메라 기준입니다.</td></tr>
+        <tr><td>단속 구간 초과</td><td>판 위에 <code>CAM +7</code></td><td>{{swatch.speed-limit.common.labelCamera}}</td><td>단속 카메라 기준을 넘었습니다.</td></tr>
       </tbody>
     </table>
   </div>
   <div class="hmi-states" data-device="c3" data-scene="base" data-only="speed-limit" data-crop="1680 760 480 320">
     <figure data-patch='{"speedKph":62,"speedLimit":{"roadKph":70,"camKph":0,"signType":0}}'><figcaption>평소</figcaption></figure>
-    <figure data-patch='{"speedKph":78,"speedLimit":{"roadKph":70,"camKph":0,"signType":0}}'><figcaption>초과</figcaption></figure>
+    <figure data-patch='{"speedKph":78,"speedLimit":{"roadKph":70,"camKph":0,"signType":0}}'><figcaption>8km/h 초과</figcaption></figure>
     <figure data-patch='{"speedKph":58,"speedLimit":{"roadKph":80,"camKph":60,"signType":1}}'><figcaption>단속 구간</figcaption></figure>
-    <figure data-patch='{"speedKph":72,"speedLimit":{"roadKph":80,"camKph":60,"signType":1}}'><figcaption>단속 구간 초과</figcaption></figure>
+    <figure data-patch='{"speedKph":72,"speedLimit":{"roadKph":80,"camKph":60,"signType":1}}'><figcaption>단속 구간 초과. 글자가 빨강입니다.</figcaption></figure>
     <figure data-patch='{"speedKph":96,"speedLimit":{"roadKph":100,"camKph":0,"signType":0}}'><figcaption>세 자리. 띠 안에 맞춰 줄입니다.</figcaption></figure>
     <figure data-patch='{"speedKph":118,"speedLimit":{"roadKph":100,"camKph":0,"signType":0}}'><figcaption>세 자리 초과</figcaption></figure>
   </div>
   <div class="hmi-states" data-device="c4" data-scene="base" data-only="speed-limit" data-crop="336 0 140 80">
     <figure data-patch='{"speedKph":62,"speedLimit":{"roadKph":70,"camKph":0,"signType":0}}'><figcaption>C4 평소. 오른쪽 위에 놓입니다.</figcaption></figure>
-    <figure data-patch='{"speedKph":78,"speedLimit":{"roadKph":70,"camKph":0,"signType":0}}'><figcaption>C4 초과</figcaption></figure>
+    <figure data-patch='{"speedKph":78,"speedLimit":{"roadKph":70,"camKph":0,"signType":0}}'><figcaption>C4 초과. 글자를 둘 자리가 없어 표지판만 그대로 있습니다.</figcaption></figure>
   </div>
 </section>
 
@@ -42,23 +43,24 @@
   <h2>구성</h2>
   <ol class="doc-steps">
     <li><strong>판</strong>: 반지름 C3 {{value.speed-limit.c3.radius}}px, C4 {{value.speed-limit.c4.radius}}px. 가장자리에 얇은 흰 테두리가 늘 남아 어두운 도로와 나뉩니다.</li>
-    <li><strong>숫자</strong>: 실제 글자 모양의 가운데를 판 가운데에 맞춥니다. 초과하면 {{value.speed-limit.common.overScale}}배로 커집니다. 띠가 사라져 생긴 자리를 씁니다.</li>
-    <li><strong><code>CAM</code></strong>: C3에만 있습니다. {{value.speed-limit.c3.labelSize}}px.</li>
+    <li><strong>숫자</strong>: 실제 글자 모양의 가운데를 판 가운데에 맞춥니다. 넘어도 크기와 색이 바뀌지 않습니다.</li>
+    <li><strong>위의 글자</strong>: <code>CAM</code> 과 넘은 만큼입니다. C3에만 있습니다. {{value.speed-limit.c3.labelSize}}px.</li>
   </ol>
 </section>
 
 <section class="doc-section">
   <h2>규칙</h2>
   <ul>
-    <li>제한속도보다 {{value.speed-limit.common.over}}km/h 넘게 빨라지면 켜고, 제한속도 아래로 내려와야 끕니다. 경계에서 색이 오락가락하지 않습니다.</li>
+    <li>제한속도보다 {{value.speed-limit.common.over}}km/h 넘게 빨라지면 넘은 만큼을 적고, 제한속도까지 내려와야 지웁니다. 경계에서 글자가 깜박이지 않습니다.</li>
+    <li>넘은 만큼은 {{value.speed-limit.common.overInterval}}ms마다 바꿉니다. {{value.speed-limit.common.overJump}}km/h 넘게 달라지면 바로 바꿉니다.</li>
     <li>단속 카메라의 속도가 있으면 그 값을, 없으면 도로의 제한속도를 적습니다. 둘을 함께 적지 않습니다.</li>
     <li>과속방지턱 때문에 온 속도는 단속으로 보지 않아 이 판에 적지 않습니다.</li>
     <li>받은 제한속도가 없으면 판을 그리지 않습니다.</li>
     <li>자리는 움직이지 않습니다. C3는 오른쪽 아래 끝, C4는 오른쪽 위에 고정합니다. 길 이름이 길거나 거리 자릿수가 바뀌어도 판은 그대로입니다.</li>
   </ul>
   <div class="doc-grid-2">
-    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>판 전체의 색으로 초과를 알리기</li><li>숫자와 판의 밝기도 함께 뒤집어 색을 못 봐도 구분</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>깜박이거나 빛을 번지게 하기</li><li>옆 내용의 길이에 따라 판을 밀기</li><li>바깥에 두꺼운 테두리를 덧대기</li><li>얼마나 넘었는지 숫자로 적기</li></ul></div>
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>표지판은 길에서 보는 것과 같게 두기</li><li>얼마나 넘었는지 숫자로 적어 색을 못 봐도 알게 하기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>깜박이거나 빛을 번지게 하기</li><li>옆 내용의 길이에 따라 판을 밀기</li><li>바깥에 두꺼운 테두리를 덧대기</li><li>판을 빨갛게 채우기. 다른 표지판처럼 보입니다.</li></ul></div>
   </div>
 </section>
 

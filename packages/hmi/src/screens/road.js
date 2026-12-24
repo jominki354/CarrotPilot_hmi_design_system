@@ -1,14 +1,17 @@
 /*
  * 도로 위 그림. 아래에서 위로 이 순서로만 쌓는다.
- *   도로 경계 · 차선 · 경로 · 타이어 궤적 → BSD → 정지 콘 → 앞차 → 주행 상태 문구
- *   → 레이더 → TF → 앞앞차 → 쏠림 눈금
+ *   도로 경계 · 차선 · 경로 · 커브 벽 · 타이어 궤적 → BSD → 정지 콘 → 주행 방식 빛 → 끼어들 차의 길 → 앞차
+ *   → 주행 상태 문구 → 레이더 → TF → 앞앞차 → 쏠림 눈금
  * 글자끼리는 먼저 그린 쪽이 자리를 갖는다(taken).
  */
 import { drawThinned } from '../core/layer.js';
 import { phase, stay } from '../core/motion.js';
 import { blindspotOn, isDriving, isFullAlert } from '../core/state.js';
+import { drawGuideLight } from '../guide/lane-mode.js';
 import { topTextEnd } from '../layout/top-text.js';
 import { drawBlindspot } from '../safety/blindspot.js';
+import { drawCurveWall } from '../road/curve-wall.js';
+import { drawCutIn } from '../road/cut-in.js';
 import { drawFollowLine } from '../road/follow-line.js';
 import { drawLaneLine } from '../road/lane-line.js';
 import { drawLeadBox } from '../road/lead-box.js';
@@ -71,10 +74,15 @@ export function drawRoad(ui, scene, layer) {
     layer('road-edge', () => drawRoadEdge(ui, scene));
     layer('lane-line', () => drawLaneLine(ui, scene));
     layer('path', () => drawPath(ui, scene));
+    layer('curve-wall', () => drawCurveWall(ui, scene));
     layer('tire-trajectory', () => drawTireTrajectory(ui, scene));
   });
   if (scene.blindspots.some(Boolean)) drawThinned(ui, areas, thin.blindspot, hole, () => layer('blindspot', () => drawBlindspot(ui, scene)));
-  if (!scene.yielding) layer('stop-cone', () => drawStopCone(ui, scene));
+  if (!scene.yielding) {
+    layer('stop-cone', () => drawStopCone(ui, scene));
+    if (ui.big) layer('lane-mode', () => drawGuideLight(ui, scene));
+    layer('cut-in', () => drawCutIn(ui, scene));
+  }
   layer('lead-box', () => drawLeadBox(ui, scene));
   if (scene.yielding) { ctx.restore(); return; }
   layer('phase-label', () => drawPhaseOnRoad(ui, scene));

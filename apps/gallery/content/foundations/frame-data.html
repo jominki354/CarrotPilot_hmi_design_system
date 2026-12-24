@@ -40,8 +40,10 @@
         <tr><td><code>path</code></td><td>달릴 길의 점들</td><td><a href="../components/path.html">경로</a>, <a href="../components/tire-trajectory.html">타이어 궤적</a></td></tr>
         <tr><td><code>laneLines</code></td><td>선 네 개. 왼쪽 바깥, 내 차로 왼쪽, 내 차로 오른쪽, 오른쪽 바깥</td><td><a href="../components/lane-line.html">차선</a>, <a href="../components/blindspot.html">BSD</a></td></tr>
         <tr><td><code>laneLineProbs</code></td><td>선마다 0~1</td><td>확신이 낮은 선은 그리지 않음</td></tr>
-        <tr><td><code>leftLaneLine</code>, <code>rightLaneLine</code></td><td>차선 종류 번호. 20 이상은 노란색, 10으로 나눈 나머지가 0이면 점선, 4면 왼쪽 겹선</td><td><a href="../components/lane-line.html">차선</a></td></tr>
+        <tr><td><code>laneShow</code>, <code>edgeShow</code></td><td>선마다 0~1. 서서히 나타나고 사라지는 정도</td><td><a href="../components/lane-line.html">차선</a>, <a href="../components/road-edge.html">도로 경계</a></td></tr>
+        <tr><td><code>leftLaneLine</code>, <code>rightLaneLine</code></td><td>차선 종류 번호. 앞자리는 색으로 2 노랑, 3 파랑, 나머지 흰색. 끝자리는 종류로 0 점선, 1 실선, 4~6 겹선, 7 점 표지. 모르면 음수</td><td><a href="../components/lane-line.html">차선</a></td></tr>
         <tr><td><code>roadEdges</code>, <code>roadEdgeStds</code></td><td>선 두 개와 흔들림 폭</td><td><a href="../components/road-edge.html">도로 경계</a></td></tr>
+        <tr><td><code>curve</code></td><td><code>lateral</code> 앞으로 1m마다 몸이 쏠리는 세기 m/s²(오른쪽 커브가 양수), <code>travelled</code> 달린 거리 m</td><td><a href="../components/curve-wall.html">커브 벽</a></td></tr>
         <tr><td><code>activeLaneLine</code></td><td>참이면 lanemode</td><td><a href="../components/lane-mode.html">lanemode·laneless</a>, <a href="../components/path.html">경로</a></td></tr>
         <tr><td><code>tireTrajectory</code></td><td>참이면 바퀴 자국으로 표시</td><td><a href="../components/tire-trajectory.html">타이어 궤적</a></td></tr>
         <tr><td><code>calib</code></td><td>카메라가 달린 각도</td><td>도로 위 그림을 영상에 맞춤</td></tr>
@@ -59,7 +61,8 @@
     <table class="doc-table">
       <thead><tr><th>이름</th><th>값</th><th>읽는 곳</th></tr></thead>
       <tbody>
-        <tr><td><code>leadOne</code>, <code>leadTwo</code></td><td><code>dRel</code> 거리 m, <code>yRel</code> 옆 위치 m(왼쪽이 양수), <code>vRel</code> 속도 차 m/s, <code>radar</code> 레이더 여부</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/second-lead.html">앞앞차</a></td></tr>
+        <tr><td><code>leadOne</code>, <code>leadTwo</code></td><td><code>dRel</code> 거리 m, <code>yRel</code> 옆 위치 m(왼쪽이 양수), <code>vRel</code> 속도 차 m/s, <code>radar</code> 레이더 여부, <code>radarTrackId</code> 0 SCC, 1 이상 레이더 트랙</td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/second-lead.html">앞앞차</a></td></tr>
+        <tr><td><code>cutIn</code></td><td><code>side</code> 들어오는 쪽(-1 왼쪽, 1 오른쪽), <code>distance</code> 내 길에 들어올 자리까지 m. 없으면 비움</td><td><a href="../components/cut-in.html">끼어들기 예고 길</a></td></tr>
         <tr><td><code>radarLeads</code></td><td>위와 같은 묶음의 목록. <code>vLead</code> 는 그 차의 속도 m/s</td><td><a href="../components/radar-target.html">레이더 표시</a></td></tr>
         <tr><td><code>showRadarInfo</code></td><td>0 끔, 1 속도, 2 속도와 거리, 3 멈춘 물체까지</td><td><a href="../components/radar-target.html">레이더 표시</a></td></tr>
         <tr><td><code>tFollowM</code></td><td>m</td><td><a href="../components/follow-line.html">TF</a></td></tr>

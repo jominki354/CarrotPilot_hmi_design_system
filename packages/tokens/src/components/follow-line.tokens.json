@@ -2,9 +2,10 @@
   "follow-line": {
     "$description": "TF 목표 앞차 거리",
     "common": {
-      "color": {
+      "text": {
         "$type": "color",
-        "$value": "{color.text.primary}"
+        "$value": "{color.text.primary}",
+        "$description": "선과 숫자에 섞는 밝은 색"
       },
       "under": {
         "$type": "color",
@@ -12,35 +13,88 @@
       },
       "half": {
         "$type": "number",
-        "$value": 0.96,
-        "$description": "선 반폭 m"
+        "$value": 0.89,
+        "$description": "선 반폭 m. 길 양쪽 선에 닿는다"
       },
-      "alpha": {
+      "inkMix": {
         "$type": "number",
-        "$value": 0.92
+        "$value": 0.82,
+        "$description": "길 색을 밝은 색으로 섞는 정도"
       },
       "underAlpha": {
         "$type": "number",
-        "$value": 0.42
+        "$value": 0.38
+      },
+      "glowAlpha": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "선 바로 앞 길의 빛"
+      },
+      "glowReach": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "빛이 깔리는 길이. 목표 거리 대비"
+      },
+      "interval": {
+        "$type": "duration",
+        "$value": 500,
+        "$description": "숫자를 바꾸는 간격"
+      },
+      "jump": {
+        "$type": "number",
+        "$value": 2,
+        "$description": "이보다 크게 바뀌면 바로 m"
+      },
+      "showAfter": {
+        "$type": "duration",
+        "$value": 400,
+        "$description": "이만큼 이어져야 켠다"
+      },
+      "hideAfter": {
+        "$type": "duration",
+        "$value": 800,
+        "$description": "이만큼 없어야 끈다"
       }
     },
     "c3": {
-      "stroke": {
+      "strokeNear": {
         "$type": "dimension",
-        "$value": 7
+        "$value": 9,
+        "$description": "가까울 때 선 굵기"
       },
-      "underStroke": {
+      "strokeFar": {
         "$type": "dimension",
-        "$value": 14
+        "$value": 5,
+        "$description": "멀 때 선 굵기"
       },
-      "size": {
-        "$type": "dimension",
-        "$value": "{font.c3.tag}"
+      "strokeScale": {
+        "$type": "number",
+        "$value": 130,
+        "$description": "거리로 나누면 선 굵기"
       },
-      "hold": {
+      "underGrow": {
         "$type": "dimension",
-        "$value": 10,
-        "$description": "이만큼 벗어날 때까지 움직이지 않는다"
+        "$value": 6
+      },
+      "textMin": {
+        "$type": "dimension",
+        "$value": 32,
+        "$description": "멀 때 숫자"
+      },
+      "textMax": {
+        "$type": "dimension",
+        "$value": 40,
+        "$description": "가까울 때 숫자"
+      },
+      "textScale": {
+        "$type": "number",
+        "$value": 0.16,
+        "$description": "선 길이 대비 숫자 크기"
+      },
+      "textGap": {
+        "$type": "dimension",
+        "$value": 16,
+        "$description": "숫자와 선 사이"
       }
     }
   }

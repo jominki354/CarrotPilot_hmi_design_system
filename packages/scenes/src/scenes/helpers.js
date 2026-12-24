@@ -1,7 +1,7 @@
 /*
  * 장면은 기록된 프레임 위에 바꿀 값만 돌려준다. 원래 프레임은 고치지 않는다.
- *   change(frame, seconds, step) → 바꿀 값
- *   seconds = 장면 시작부터 지난 시간, step = 지금 단계 번호
+ *   change(frame, seconds, step, travelled) → 바꿀 값
+ *   seconds = 장면 시작부터 지난 시간, step = 지금 단계 번호, travelled = 클립 처음부터 달린 거리(m)
  */
 
 /** 크루즈와 조향이 모두 켜진 상태 */

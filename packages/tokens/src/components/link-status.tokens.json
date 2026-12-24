@@ -8,11 +8,7 @@
       },
       "off": {
         "$type": "color",
-        "$value": "{color.text.secondary}"
-      },
-      "offAlpha": {
-        "$type": "number",
-        "$value": 0.65,
+        "$value": "{color.text.off}",
         "$description": "꺼진 항목"
       },
       "glowAlpha": {

@@ -1,17 +1,19 @@
+import { mixColor } from '../core/color.js';
 import { formatDistance } from '../core/format.js';
 import { drawThinned } from '../core/layer.js';
-import { easeOut, holdValue, phase, presence } from '../core/motion.js';
-import { clamp, num } from '../core/number.js';
+import { holdValue, phase, presence, settled } from '../core/motion.js';
+import { clamp, mix, num } from '../core/number.js';
+import { hysteresis } from '../core/state.js';
 import { drawNumber, measureNumber, measureText, weight } from '../core/text.js';
 import { drawCarFrame } from './car-frame.js';
 import { leadBox } from './lead-geometry.js';
 
 export const leadBoxMeta = {
   id: 'lead-box', name: '앞차 박스', group: 'road', devices: ['c3', 'c4'], tokens: ['lead-box'],
-  summary: '앞차를 네 변으로 감싸고 거리를 0.1 m 까지 적습니다. 위험은 색과 굵기로 함께 알립니다.',
+  summary: '앞차를 네 변으로 감싸고 거리를 0.1 m 까지 적습니다. 테두리 색은 무엇으로 잡은 차인지, 숫자 색과 테두리 굵기는 얼마나 위험한지 알립니다.',
 };
 
-/** 색과 단계. 가깝거나 부딪힐 때까지 남은 시간이 짧으면 위험 */
+/** 단계. 가깝거나 부딪힐 때까지 남은 시간이 짧으면 위험 */
 export function leadLevel(ui, lead, t) {
   const distance = num(lead.dRel);
   const closing = lead.vRel != null ? +lead.vRel : lead.vLead != null ? +lead.vLead - ui.frame.vEgoMps : 0;
@@ -20,6 +22,28 @@ export function leadLevel(ui, lead, t) {
   if (distance < t.cautionDistance || time < t.cautionTime) return 'caution';
   return 'normal';
 }
+
+/** 무엇으로 잡은 앞차인지: 카메라만 · 차에 달린 레이더(SCC) · 레이더 트랙 */
+function leadSource(lead) {
+  const id = num(lead.radarTrackId, 0);
+  return !lead.radar || id < 0 ? 'vision' : id < 1 ? 'scc' : 'track';
+}
+
+/** 테두리 아래쪽과 위쪽의 색. 잠깐 바뀐 것은 무시하고, 바뀔 때는 서서히 섞는다 */
+function sourceColors(ui, lead, t) {
+  const colors = { vision: [t.vision, t.visionTop], scc: [t.scc, t.sccTop], track: [t.track, t.trackTop] };
+  const { from, value, k } = settled(ui, 'leadSource', leadSource(lead), () => t.sourceAfter / 1000, t.sourceBlend / 1000);
+  return colors[value].map((color, i) => mixColor(colors[from][i], color, k));
+}
+
+/** 숨쉬는 것은 둘레의 빛뿐이다. 선과 숫자는 그대로라 깜박여 보이지 않는다. 위험하면 켜진 채로 있다 */
+function halo(ui, danger, t) {
+  const breath = danger ? 1 : 0.5 - 0.5 * Math.cos(((ui.time * 1000) / t.glowPeriod) * 2 * Math.PI);
+  return { width: t.stroke + 1, line: mix(t.glowLineMin, t.glowLineMax, breath), glow: mix(t.glowAlphaMin, t.glowAlphaMax, breath), blur: mix(t.glowBlurMin, t.glowBlurMax, breath) };
+}
+
+/** 박스가 화면 아래로 내려온 정도. 켜질 때와 꺼질 때의 높이가 달라 오가지 않는다 */
+const lowered = (ui, key, y, on, off) => phase(ui, key, hysteresis(ui.memory, `${key}On`, y > on, y <= off)).k;
 
 /** 숫자를 아래 변 안(0)에 둘지 아래(1)로 내릴지. 둘 중 하나로 정하고 짧게 옮긴다 */
 function digitDrop(ui, spare, t) {
@@ -63,12 +87,16 @@ export function drawLeadBox(ui, scene) {
   if (!box) return;
 
   const level = leadLevel(ui, lead, t);
-  const color = level === 'danger' ? t.danger : level === 'caution' ? t.caution : lead.radar ? t.color : t.vision;
+  const [color, light] = sourceColors(ui, lead, t);
+  const ink = level === 'danger' ? mixColor(t.danger, t.text, 0.25) : level === 'caution' ? t.caution : t.text;
   const text = `${holdValue(ui, 'leadMeters', num(lead.dRel), t.digitInterval / 1000, t.digitJump).toFixed(1)}m`;
   const size = big ? Math.round(clamp(box.half * t.digitScale, t.digitMin, t.digitMax)) : t.digitMax;
   const width = measureNumber(ctx, text, size, weight.value);
   const drop = big ? digitDrop(ui, box.half - (width + t.digitGap) / 2, t) : 0;
-  const y = big ? box.y + size * (0.36 + 0.78 * drop) : box.y + t.digitDrop;
+  // 바로 앞에 서면 아래 변이 화면 아래 글자와 겹친다. 그때는 숫자를 박스 안으로 올리고 변 가운데를 비운다
+  const inside = big ? lowered(ui, 'leadInside', box.y, t.digitInsideAt, t.digitInsideOut) : 0;
+  const open = big ? lowered(ui, 'leadOpen', box.y, t.openAt, t.openOut) : 0;
+  const y = big ? mix(box.y + size * (0.36 + 0.78 * drop), Math.min(box.y - t.digitInsideRise, t.digitInsideMax), inside) : box.y + t.digitDrop;
   const x = big ? box.x : compactDigitX(ui, scene, box, y, width, size);
   Object.assign(scene.lead, { drawn: true, x, y: box.y, top: box.top, half: box.half, size, textBottom: y });
 
@@ -80,13 +108,15 @@ export function drawLeadBox(ui, scene) {
       ui.ctx.save();
       ui.ctx.globalAlpha *= presence({ on: true, k: lock.k });
       drawCarFrame(ui, { ...box, half: box.half + grip, top: Math.max(box.top - grip, big ? t.minTop : 14) }, {
-        t, color, stroke: danger ? t.strokeDanger : t.stroke, radius: t.radius, minHeight: t.minBoxHeight,
+        t, color, light, middle: 0.45, halo: halo(ui, danger, t), stroke: danger ? t.strokeDanger : t.stroke, radius: t.radius, minHeight: t.minBoxHeight,
+        // 앞차로 눈이 가게 안쪽만 살짝 누른다. 테두리에 가까울수록 조금 더 진하다
+        inside: [[0, t.inner, t.innerBottom], [0.35, t.inner, t.innerMid], [0.65, t.inner, t.innerMid], [1, t.inner, t.innerTop]],
         shadow: { alpha: t.shadowAlpha, blur: t.shadowBlur, y: t.shadowY },
-        ...(big ? { slot: (width + t.digitGap) * (1 - clamp((drop - 0.6) / 0.4, 0, 1)) } : { bar: danger ? t.barDanger : t.bar }),
+        ...(big ? { slot: (width + t.digitGap) * (1 - clamp((drop - 0.6) / 0.4, 0, 1)) * (1 - inside) + t.openWidth * open } : { bar: danger ? t.barDanger : t.bar }),
       });
       ui.ctx.restore();
     });
   }
   scene.taken.push({ x: x - width / 2 - 10, y: y - size * 0.85, w: width + 20, h: size * 1.1 });
-  if (!scene.yielding) drawNumber(ui, text, x, y, { size, weight: weight.value, color: t.text, align: 'center' });
+  if (!scene.yielding) drawNumber(ui, text, x, y, { size, weight: weight.value, color: ink, align: 'center' });
 }

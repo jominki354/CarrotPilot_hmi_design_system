@@ -4,7 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { clips } from '../src/clips.js';
-import { FRAME_FIELDS, PARAM_FIELDS, VEHICLE_FIELDS } from '../src/frame-fields.js';
+import { FRAME_FIELDS, PARAM_FIELDS, SCENE_FIELDS, VEHICLE_FIELDS } from '../src/frame-fields.js';
 import { GEOMETRY_KEYS, unpackReplay } from '../src/replay-format.js';
 import { baseScene, getScene, sceneExposure, sceneFrame, scenes, sceneStep } from '../src/scenes.js';
 import { findPhotoMetadata, findVideoMetadata } from './media.mjs';
@@ -67,6 +67,8 @@ function checkReplay(file) {
 
 /** 이 스크립트에서 쓰는 만큼만 흉내 낸 클립 */
 const fakeClip = (replay) => ({
+  fps: replay.fps,
+  frames: replay.frames,
   frameAt: (t) => replay.frames.findLast((frame) => frame.t <= t + 1e-6) ?? replay.frames[0],
 });
 
@@ -88,7 +90,7 @@ function checkScene(scene, replay) {
     const source = clip.frameAt(t);
     const before = JSON.stringify(source);
     const frame = sceneFrame(scene, clip, t);
-    sameKeys('장면', frame, FRAME_FIELDS);
+    sameKeys('장면', frame, SCENE_FIELDS);
     assert.equal(JSON.stringify(source), before, '클립의 프레임을 고쳤습니다');
     assert.ok(sceneExposure(scene, t) > 0, '밝기가 0 이하입니다');
   }

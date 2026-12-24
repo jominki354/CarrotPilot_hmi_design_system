@@ -20,8 +20,8 @@ export function projectLead(ui, scene, lead, t) {
   const maxX = t.maxX ?? view.w - t.maxInset;
   const maxY = t.maxY ?? view.h - t.maxInsetY;
   const x = clamp((left.x + right.x) / 2, t.minX, maxX);
-  const y = clamp((left.y + right.y) / 2, t.minY, maxY);
   const half = clamp(Math.abs(right.x - left.x) / 2, t.minHalf, t.maxHalf);
+  const y = clamp((left.y + right.y) / 2 + half * (t.drop ?? 0), t.minY, maxY); // C3 는 바퀴 아래까지 조금 더 내린다
   return { distance, x, y, half, top: clamp(y - half * t.ratio, t.minTop, y - t.minHeight) };
 }
 
@@ -43,7 +43,7 @@ function fitBox(ui, scene, raw, t) {
     const center = ui.screen.height / 2;
     const y = Math.min(raw.y, t.floor);
     const limit = (topTextEnd(ui) - center) / bleed + center;
-    return { x: raw.x, y, half: raw.half, top: Math.min(y - t.minHeight, Math.max(limit, y - Math.max(t.minHeight, raw.half * t.ratio))) };
+    return { x: raw.x, y, half: raw.half, top: Math.min(y - t.minHeight, Math.max(limit, y - Math.max(t.minHeight, raw.half * (t.ratio + t.drop)))) };
   }
   const right = scene.view.w - t.rightInset;
   const y = Math.min(raw.y, t.floor);

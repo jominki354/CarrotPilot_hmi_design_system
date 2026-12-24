@@ -15,8 +15,10 @@
         <tr><td><a href="../components/path.html">경로</a></td><td>색 유리처럼 비치는 면</td><td>가까운 곳 {{value.path.common.fillOnNear}}, 먼 곳 {{value.path.common.fillOnFar}}</td><td>노면의 물체가 비쳐 보입니다.</td></tr>
         <tr><td><a href="../components/lane-line.html">차선</a></td><td>차선 위에 겹친 선</td><td>{{value.lane-line.common.strength}}</td><td>실제 차선이 있는 자리만 덮습니다.</td></tr>
         <tr><td><a href="../components/blindspot.html">BSD</a></td><td>차선에서 올라가는 빛</td><td>한 겹 {{value.blindspot.common.veilAlpha}}, 높이 {{value.blindspot.common.rise}}m</td><td>옆차가 비쳐 보입니다.</td></tr>
-        <tr><td><a href="../components/lead-box.html">앞차 박스</a></td><td>테두리만</td><td>안쪽 색은 아래에서 {{value.lead-box.common.tintNear}}</td><td>앞차의 브레이크등이 보여야 합니다.</td></tr>
-        <tr><td><a href="../components/lane-guide.html">차로 안내</a></td><td>어두운 칸</td><td>{{value.lane-guide.common.cellAlpha}}</td><td>유일하게 바탕을 까는 곳입니다. 화면 맨 아래 보닛 쪽에 붙입니다.</td></tr>
+        <tr><td><a href="../components/lead-box.html">앞차 박스</a></td><td>테두리만</td><td>안쪽은 색 없이 옅은 어둠만. 가운데 {{value.lead-box.c3.innerMid}}</td><td>앞차의 브레이크등이 보여야 합니다.</td></tr>
+        <tr><td><a href="../components/lane-guide.html">차로 안내</a></td><td>누운 차선. 갈 차로만 채움</td><td>채운 차로 {{value.lane-guide.common.pickFar}}~{{value.lane-guide.common.pickNear}}</td><td>화면 맨 아래 보닛 쪽에 붙입니다.</td></tr>
+        <tr><td><a href="../components/curve-wall.html">커브 벽</a></td><td>길 바깥 선 위에 선 비치는 벽</td><td>아래 {{value.curve-wall.common.lowAlpha}}, 위 {{value.curve-wall.common.topAlpha}}. 가장 높을 때 {{value.curve-wall.common.height}}m</td><td>위로 갈수록 옅어 뒤의 차가 비칩니다. 몸이 쏠릴 커브에서만 나옵니다.</td></tr>
+        <tr><td><a href="../components/cut-in.html">끼어들기 예고 길</a></td><td>경로처럼 비치는 면</td><td>{{value.cut-in.common.alpha}}</td><td>노면에만 깔아 옆 차를 덮지 않습니다.</td></tr>
         <tr><td><a href="../components/speed-limit.html">제한속도</a></td><td>불투명한 원판</td><td>반지름 C3 {{value.speed-limit.c3.radius}}px, C4 {{value.speed-limit.c4.radius}}px</td><td>실제 표지판과 같게 합니다. 오른쪽 아래와 위에 둡니다.</td></tr>
       </tbody>
     </table>
@@ -64,9 +66,9 @@
   <h2>하지 않는 것</h2>
   <ul>
     <li>영상을 흐리게 하거나 화면 전체를 어둡게 하지 않습니다.</li>
-    <li>BSD를 도로를 덮는 벽처럼 그리지 않습니다. 차선 높이의 빛으로 그칩니다.</li>
+    <li>BSD를 옆차를 덮는 벽처럼 그리지 않습니다. 차선 높이의 빛으로 그칩니다.</li>
     <li>전체 화면 경고에서도 영상을 까맣게 덮지 않습니다.</li>
-    <li>앞차 박스를 채우지 않습니다.</li>
+    <li>앞차 박스를 색으로 채우지 않습니다.</li>
   </ul>
 </section>
 

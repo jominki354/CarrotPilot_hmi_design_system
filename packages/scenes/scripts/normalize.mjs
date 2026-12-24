@@ -152,7 +152,7 @@ function normalizeLead(raw) {
     vLead: toNumber(raw.vLeadK, toNumber(raw.vLead, null)),
     vLat: toNumber(raw.vLat, 0),
     radar: toBool(raw.radar),
-    radarTrackId: toInt(raw.radarTrackId, 99),
+    radarTrackId: toInt(raw.radarTrackId, toBool(raw.radar) ? 0 : -1), // 0 은 차에 달린 레이더, 음수는 카메라
     modelProb: toNumber(raw.modelProb, 0),
     status: raw.status === undefined ? true : toBool(raw.status),
   };

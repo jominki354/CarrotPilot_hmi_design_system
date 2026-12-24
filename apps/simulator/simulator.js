@@ -1,4 +1,4 @@
-import { components, createRenderer, groups } from '@carrot-hmi/hmi';
+import { components, createRenderer, createSteadier, groups } from '@carrot-hmi/hmi';
 import { clips, exposeVideo, getScene, sceneExposure, sceneFrame, sceneStep, scenes } from '@carrot-hmi/scenes';
 import { button, find, press } from './src/dom.js';
 import { createPartList } from './src/parts.js';
@@ -30,6 +30,7 @@ const view = {
 // ---------- 화면 ----------
 const renderers = new Map();
 let epoch = 0;
+const steady = createSteadier();
 
 function rendererFor(device) {
   const key = `${device}|${state.lang}`;
@@ -63,7 +64,7 @@ function draw() {
   const { clip, source, t } = player;
   if (!clip) return;
   const exposure = OUTSIDE[state.light] ?? sceneExposure(source, t);
-  const frame = sceneFrame(source, clip, t, { locale: state.lang, exposure });
+  const frame = steady(sceneFrame(source, clip, t, { locale: state.lang, exposure }), epoch);
   const options = {
     time: frame.t,
     video: exposeVideo(clip.video, exposure),

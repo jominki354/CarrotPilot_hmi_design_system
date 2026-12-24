@@ -4,7 +4,7 @@
     "common": {
       "value": {
         "$type": "color",
-        "$value": "{color.text.secondary}"
+        "$value": "{color.text.primary}"
       },
       "name": {
         "$type": "color",
@@ -12,7 +12,8 @@
       },
       "nameAlpha": {
         "$type": "number",
-        "$value": 0.9
+        "$value": 0.76,
+        "$description": "값이 먼저 읽히게 이름은 한 단계 낮춘다"
       },
       "danger": {
         "$type": "color",
@@ -58,7 +59,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": 22
+        "$value": 24
       },
       "carrotGap": {
         "$type": "dimension",
@@ -85,10 +86,6 @@
       "clockGap": {
         "$type": "dimension",
         "$value": 16
-      },
-      "value": {
-        "$type": "color",
-        "$value": "{color.text.primary}"
       }
     }
   }
