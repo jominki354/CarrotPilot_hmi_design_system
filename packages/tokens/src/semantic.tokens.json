@@ -409,15 +409,15 @@
       "$value": 900,
       "$description": "값이 바뀐 뒤 식는 시간"
     },
-    "rest": {
+    "swell": {
       "$type": "duration",
-      "$value": 250,
-      "$description": "바뀐 값이 가운데에 머무는 시간"
+      "$value": 150,
+      "$description": "바뀐 숫자가 커지는 시간"
     },
-    "fly": {
+    "settle": {
       "$type": "duration",
-      "$value": 300,
-      "$description": "가운데에서 제자리로 날아가는 시간"
+      "$value": 400,
+      "$description": "커진 숫자가 제 크기로 가라앉는 시간"
     },
     "step": {
       "$type": "duration",

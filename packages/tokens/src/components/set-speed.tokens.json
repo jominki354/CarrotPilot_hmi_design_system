@@ -24,38 +24,23 @@
         "$type": "number",
         "$value": 0.62,
         "$description": "값이 바뀐 순간 번지는 빛"
+      },
+      "swell": {
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "바뀐 순간 가장 커졌을 때의 배율"
       }
     },
     "c3": {
       "size": {
         "$type": "dimension",
         "$value": "{font.c3.set}"
-      },
-      "flySize": {
-        "$type": "dimension",
-        "$value": 240,
-        "$description": "바뀐 값이 가운데에 뜰 때의 크기"
-      },
-      "flyY": {
-        "$type": "dimension",
-        "$value": 660,
-        "$description": "가운데에 뜰 때의 기준선"
       }
     },
     "c4": {
       "size": {
         "$type": "dimension",
         "$value": "{font.c4.set}"
-      },
-      "flySize": {
-        "$type": "dimension",
-        "$value": 96,
-        "$description": "바뀐 값이 가운데에 뜰 때의 크기"
-      },
-      "flyY": {
-        "$type": "dimension",
-        "$value": 146,
-        "$description": "가운데에 뜰 때의 기준선"
       }
     }
   }

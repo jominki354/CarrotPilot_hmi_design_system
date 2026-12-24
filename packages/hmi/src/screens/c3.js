@@ -95,8 +95,8 @@ export function drawC3(ui, layer) {
   layer('junction-badge', () => drawJunctionBadge(ui));
   layer('driver-monitor', () => drawDriverMonitor(ui));
   layer('speed', () => drawSpeed(ui));
-  layer('set-speed', () => drawSetSpeed(ui));
   layer('speed-reason', () => drawSpeedReason(ui));
+  layer('set-speed', () => drawSetSpeed(ui)); // 커지는 동안 속도 이유 위에 온다
   layer('drive-mode', () => drawDriveMode(ui));
   layer('gap-bar', () => drawGapBar(ui));
 
