@@ -7,8 +7,8 @@
 
 <section class="doc-section">
   <h2>예시</h2>
-  <figure class="hmi-demo" data-device="c3" data-scene="setsp" data-only="set-speed speed" data-crop="0 560 1040 520" data-play>
-    <figcaption>80, 90, 100, 90으로 바뀔 때마다 숫자 뒤에서 빛이 한 번 번지고 식습니다. 끝에는 크루즈가 꺼져 <code>--</code> 가 됩니다.</figcaption>
+  <figure class="hmi-demo" data-device="c3" data-scene="setsp" data-only="set-speed speed" data-play>
+    <figcaption>80, 90, 100, 90으로 바뀔 때마다 새 숫자가 가운데에 크게 떴다가 제자리로 날아가고, 닿으면 빛이 한 번 번지고 식습니다. 끝에는 크루즈가 꺼져 <code>--</code> 가 됩니다.</figcaption>
   </figure>
 </section>
 
@@ -41,7 +41,8 @@
   <ol class="doc-steps">
     <li><strong>숫자</strong>: C3 {{value.set-speed.c3.size}}px, C4 {{value.set-speed.c4.size}}px. 현재속도보다 작아 두 숫자를 헷갈리지 않습니다.</li>
     <li><strong>자리</strong>: 현재속도와 왼쪽 끝을 맞추고 바로 위에 놓습니다. 오른쪽에는 <a href="speed-reason.html">속도 이유</a>가 이어집니다.</li>
-    <li><strong>바뀐 순간의 빛</strong>: 숫자가 {{swatch.set-speed.common.flash}} 로 밝아지고 뒤에 엠버 빛이 번진 뒤 {{value.motion.change}}ms 동안 식습니다.</li>
+    <li><strong>바뀐 순간</strong>: 새 숫자가 화면 가운데에 C3 {{value.set-speed.c3.flySize}}px, C4 {{value.set-speed.c4.flySize}}px 로 {{value.motion.rest}}ms 머문 뒤 {{value.motion.fly}}ms 동안 작아지며 제자리로 날아갑니다. 제자리 숫자는 처음부터 새 값입니다.</li>
+    <li><strong>닿은 뒤의 빛</strong>: 숫자가 {{swatch.set-speed.common.flash}} 로 밝아지고 뒤에 엠버 빛이 번집니다. 바뀐 때부터 {{value.motion.change}}ms 가 지나면 모두 식습니다.</li>
   </ol>
 </section>
 
@@ -50,12 +51,14 @@
   <ul>
     <li>소수점 없이 반올림한 값만 적습니다. 이름표와 단위는 적지 않습니다.</li>
     <li>크루즈가 꺼지면 마지막 값을 남기지 않고 <code>--</code> 로 바꿉니다. 자리는 그대로 지킵니다.</li>
-    <li>빛은 값이 바뀔 때와 <code>--</code> 에서 숫자가 될 때만 납니다. 꺼질 때는 나지 않습니다.</li>
+    <li>움직임과 빛은 값이 바뀔 때와 <code>--</code> 에서 숫자가 될 때만 나옵니다. 꺼질 때는 나오지 않습니다.</li>
+    <li>날아가는 동안 값이 또 바뀌면 새 숫자로 가운데에서 다시 시작합니다.</li>
+    <li>경고가 떠 있으면 가운데를 쓰지 않고 제자리에서 빛만 냅니다.</li>
     <li>감속 중에도 이 숫자는 바꾸지 않습니다. 실제로 따르는 속도는 속도 이유에 따로 적습니다.</li>
     <li>C4는 <a href="alert.html">경고</a>가 뜨면 현재속도와 함께 숨깁니다.</li>
   </ul>
   <div class="doc-grid-2">
-    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>값이 없으면 같은 자리에 <code>--</code></li><li>바뀐 순간에 빛 한 번</li></ul></div>
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>값이 없으면 같은 자리에 <code>--</code></li><li>바뀐 순간에 한 번 날아와 한 번 빛나기</li></ul></div>
     <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>감속 속도로 설정속도를 덮어쓰기</li><li>제한속도를 넘었다고 색 바꾸기</li><li>켜져 있는 동안 계속 빛내기</li></ul></div>
   </div>
 </section>

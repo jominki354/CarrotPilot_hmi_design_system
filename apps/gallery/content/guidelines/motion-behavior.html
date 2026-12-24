@@ -34,7 +34,7 @@
     <table class="doc-table">
       <thead><tr><th>부품</th><th>움직임</th><th>시간</th></tr></thead>
       <tbody>
-        <tr><td><a href="../components/set-speed.html">설정속도</a></td><td>숫자가 잠깐 밝아지고 뒤에서 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
+        <tr><td><a href="../components/set-speed.html">설정속도</a></td><td>가운데에 크게 떴다가 제자리로 날아가고, 닿으면 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
         <tr><td><a href="../components/lane-mode.html">lanemode·laneless</a></td><td><code>laneless</code> 와 <code>lanemode</code> 가 바뀔 때 뒤에서 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
         <tr><td><a href="../components/traffic-light.html">신호등</a></td><td>새로 켜진 렌즈 둘레의 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
         <tr><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td><td>켜진 항목의 빛이 한 번</td><td>{{value.motion.on}}ms</td></tr>
@@ -44,8 +44,8 @@
     </table>
   </div>
   <p>현재속도는 거의 늘 바뀝니다. 바뀔 때마다 빛을 내면 화면이 쉬지 않으므로 아무 효과도 주지 않습니다.</p>
-  <figure class="hmi-demo" data-device="c3" data-scene="setsp" data-only="set-speed speed gap-bar" data-crop="0 480 1100 600" data-play>
-    <figcaption>설정속도가 바뀔 때만 빛이 납니다.</figcaption>
+  <figure class="hmi-demo" data-device="c3" data-scene="setsp" data-only="set-speed speed gap-bar" data-play>
+    <figcaption>설정속도가 바뀔 때만 움직이고 빛이 납니다.</figcaption>
   </figure>
 </section>
 
@@ -73,8 +73,8 @@
   <h2>하지 않는 것</h2>
   <ul>
     <li>켜짐과 꺼짐에 같은 방향의 움직임을 쓰지 않습니다.</li>
-    <li>글자를 옆에서 밀어 넣거나 위에서 떨어뜨리지 않습니다.</li>
-    <li>한 부품에 두 가지 움직임을 겹치지 않습니다.</li>
+    <li>글자를 옆에서 밀어 넣거나 위에서 떨어뜨리지 않습니다. 설정속도는 날아가는 동안에도 제자리에 새 값이 있어 예외로 둡니다.</li>
+    <li>한 부품에 두 가지 움직임을 겹치지 않습니다. 설정속도도 날아가기가 끝난 뒤에 빛납니다.</li>
     <li>경고를 돋보이게 하려고 흔들지 않습니다.</li>
   </ul>
 </section>

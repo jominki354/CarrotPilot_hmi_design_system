@@ -30,12 +30,32 @@
       "size": {
         "$type": "dimension",
         "$value": "{font.c3.set}"
+      },
+      "flySize": {
+        "$type": "dimension",
+        "$value": 240,
+        "$description": "바뀐 값이 가운데에 뜰 때의 크기"
+      },
+      "flyY": {
+        "$type": "dimension",
+        "$value": 660,
+        "$description": "가운데에 뜰 때의 기준선"
       }
     },
     "c4": {
       "size": {
         "$type": "dimension",
         "$value": "{font.c4.set}"
+      },
+      "flySize": {
+        "$type": "dimension",
+        "$value": 96,
+        "$description": "바뀐 값이 가운데에 뜰 때의 크기"
+      },
+      "flyY": {
+        "$type": "dimension",
+        "$value": 146,
+        "$description": "가운데에 뜰 때의 기준선"
       }
     }
   }

@@ -47,6 +47,12 @@ export function change(ui, key, value) {
   return ui.calm ? 0 : Math.pow(clamp(1 - ((time - m.at) * 1000) / motion.change, 0, 1), 1.5);
 }
 
+/** change 로 지켜보는 값이 마지막으로 바뀐 뒤 지난 시간(ms). 바뀐 적이 없으면 null */
+export function changeAge(ui, key) {
+  const m = ui.memory[`change:${key}`];
+  return !m || m.at < 0 || ui.calm ? null : (ui.time - m.at) * 1000;
+}
+
 /** 나타날 때는 첫 프레임부터 읽히게, 사라질 때는 스르르 */
 export const presence = (state) => (state.on ? Math.max(motion.floor, state.k) : state.k);
 
