@@ -21,7 +21,6 @@
       <tbody>
         <tr><td><code>AUTOHOLD</code></td><td>차의 오토홀드가 브레이크를 잡고 있음</td><td>아이보리</td><td>C3, C4</td></tr>
         <tr><td><code>SOFTHOLD</code></td><td>당근이 멈춘 채 브레이크를 잡고 있음</td><td>아이보리</td><td>C3, C4</td></tr>
-        <tr><td><code>CARROT</code></td><td>당근 크루즈로 달림</td><td>아이보리</td><td>C3</td></tr>
         <tr><td><code>Signal Error</code></td><td>신호 앞에 서 있는데 신호 값을 믿을 수 없음</td><td>앰버</td><td>C3</td></tr>
         <tr><td><code>Signal Ready</code></td><td>신호 앞에 멈춤. 2km/h 미만</td><td>앰버</td><td>C3</td></tr>
         <tr><td><code>Signal slowing</code></td><td>신호를 보고 줄이는 중</td><td>앰버</td><td>C3</td></tr>
@@ -54,6 +53,7 @@
     <li>C3에서 앞차가 없으면 도로 가운데 {{value.phase-label.c3.restY}}px 높이에 {{value.phase-label.c3.size}}px로 적습니다.</li>
     <li>앞차가 있는데 문구가 박스보다 넓으면 박스 위로 올립니다. 위에도 자리가 없으면 거리 위에 그대로 둡니다.</li>
     <li>C4는 멈춰 있을 때만 적습니다. 앞차 박스가 있으면 그 가운데, 없으면 화면 가운데입니다. 달리는 중의 단계는 적지 않고, <a href="alert.html">경고</a>가 뜨면 이 문구도 숨깁니다.</li>
+    <li>당근 크루즈는 여기에 적지 않습니다. <a href="drive-mode.html">주행모드</a> 자리의 <code>CARROT</code> 하나로 충분합니다.</li>
     <li>문구는 레거시 표기 그대로이며 화면 언어를 바꿔도 번역하지 않습니다.</li>
   </ul>
   <div class="doc-grid-2">

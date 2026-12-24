@@ -14,7 +14,6 @@ export function phaseText(ui) {
   if (frame.brakeHoldActive) return { text: 'AUTOHOLD', color: t.color };
   if (frame.softHoldActive) return { text: 'SOFTHOLD', color: t.color };
   if (!big) return null;
-  if (frame.carrotCruise) return { text: 'CARROT', color: t.color };
   const state = Math.round(num(frame.xState));
   if (state === 3 || state === 5) {
     const lost = num(frame.vEgoMps) < 1 && num(frame.longTrafficState, num(frame.trafficState)) >= 1000;

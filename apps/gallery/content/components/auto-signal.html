@@ -22,6 +22,7 @@
   </div>
   <div class="hmi-states" data-scene="auto" data-at="8">
     <figure data-device="c4" data-crop="0 0 476 238"><figcaption>C4. 표지판과 속도 사이에 작게 두 줄로 적습니다.</figcaption></figure>
+    <figure data-device="c4" data-crop="0 0 476 238" data-patch='{"indicator":{"text1":"Blinker seen","text2":"","status":"pending"},"leftBlinker":false,"rightBlinker":true}'><figcaption>C4. 운전자가 켠 방향지시등을 패럴랙스가 알아봤을 때. 속도는 그대로 보입니다.</figcaption></figure>
     <figure data-device="c3" data-only="alert auto-signal" data-crop="200 170 1760 420" data-patch='{"alert":{"size":2,"status":1,"text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>C3에서 경고와 함께일 때. 경고 두 줄 아래로 내려갑니다.</figcaption></figure>
   </div>
 </section>
@@ -34,6 +35,7 @@
       <tbody>
         <tr><td>준비, 점등 요청</td><td>{{swatch.auto-signal.common.color}}</td><td>아직 램프가 켜지지 않음</td></tr>
         <tr><td>점등 확인</td><td>{{swatch.auto-signal.common.confirmed}}</td><td>방향지시등과 같은 초록. 다른 차에도 보이는 상태</td></tr>
+        <tr><td>알아봄 <code>Blinker seen</code></td><td>{{swatch.auto-signal.common.color}}</td><td>운전자가 켠 방향지시등을 조향 중인 패럴랙스가 알아봄. C4만</td></tr>
         <tr><td>종료</td><td>{{swatch.auto-signal.common.ended}}</td><td>끝났거나 취소됨</td></tr>
       </tbody>
     </table>
@@ -50,13 +52,14 @@
   <ul>
     <li>초록은 요청했을 때가 아니라 램프가 켜진 것을 확인했을 때만 씁니다.</li>
     <li>전체 화면 <a href="alert.html">경고</a>에서는 나오지 않습니다. C4는 모든 경고에서 자리를 내줍니다.</li>
+    <li><code>Blinker seen</code>은 C4에서 패럴랙스가 조향하고 있을 때만 적습니다. 자동 방향지시등 안내나 다른 경고가 있으면 그쪽이 먼저입니다. 켠 쪽 사각지대에 차가 있으면 이 문구 대신 <a href="alert.html">경고</a>가 뜹니다.</li>
     <li>C4에서는 이 안내가 뜬 동안 <a href="speed-reason.html">속도 이유</a>를 숨깁니다. 두 글자가 같은 높이를 쓰기 때문입니다.</li>
     <li>C3는 나타날 때 {{value.motion.show}}ms, 사라질 때 {{value.motion.hide}}ms가 걸립니다. 단계가 바뀔 때는 글자만 바뀝니다.</li>
     <li>문구는 기기가 보낸 레거시 표기 그대로이며 번역하지 않습니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>요청과 확인을 다른 단계로 나누어 보여 주기</li><li>방향을 글자와 꺾쇠, 옆빛으로 함께 알리기</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>문구를 방향지시등처럼 깜박이기</li><li>운전자가 직접 켠 방향지시등에도 문구 띄우기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>문구를 방향지시등처럼 깜박이기</li><li>패럴랙스가 조향하지 않는데 운전자가 직접 켠 방향지시등에 문구 띄우기</li></ul></div>
   </div>
 </section>
 
