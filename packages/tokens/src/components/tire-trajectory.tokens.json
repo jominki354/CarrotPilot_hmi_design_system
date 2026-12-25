@@ -78,11 +78,12 @@
       },
       "labelSize": {
         "$type": "dimension",
-        "$value": "{font.c3.sub}"
+        "$value": 56,
+        "$description": "눕히기 전 글자 크기"
       },
       "gaugeWidth": {
         "$type": "dimension",
-        "$value": 140,
+        "$value": 124,
         "$description": "쏠림 눈금 폭"
       },
       "gaugeHeight": {
@@ -95,11 +96,31 @@
       },
       "gaugeAlpha": {
         "$type": "number",
-        "$value": 0.28
+        "$value": 0.6
       },
       "gaugeCenterAlpha": {
         "$type": "number",
-        "$value": 0.52
+        "$value": 0.9
+      },
+      "labelAlpha": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "쏠림 글자와 눈금의 진하기. 길에 스며들게 옅다"
+      },
+      "labelDepth": {
+        "$type": "dimension",
+        "$value": 84,
+        "$description": "눕히기 전 판 높이"
+      },
+      "labelHeight": {
+        "$type": "dimension",
+        "$value": 58,
+        "$description": "눕힌 뒤 판 높이"
+      },
+      "labelBase": {
+        "$type": "dimension",
+        "$value": 50,
+        "$description": "판 안에서 글자 밑줄"
       }
     },
     "c4": {

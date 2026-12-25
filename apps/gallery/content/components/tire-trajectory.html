@@ -29,7 +29,7 @@
   <ol class="doc-steps">
     <li><strong>자국 두 줄</strong>: 길 가운데에서 {{value.tire-trajectory.common.offset}}m씩 떨어져 있습니다. <a href="path.html">경로</a>를 따라 휘고 {{value.tire-trajectory.common.reach}}m 앞에서 스르르 사라집니다. 앞차가 더 가까우면 경로와 같은 곳에서 사라집니다.</li>
     <li><strong>진하기</strong>: 양옆 가장자리가 부드럽고 무늬가 없습니다. 평소에는 아래 도로가 비쳐 보일 만큼 옅고, 차선에 가까워진 쪽만 {{value.tire-trajectory.common.leanBoost}}배로 진해집니다.</li>
-    <li><strong>쏠림 글자</strong>: C3에서 <code>L 0.53m</code>처럼 방향과 거리를 적습니다. 0.04m 안쪽이면 <code>C</code>입니다.</li>
+    <li><strong>쏠림 글자</strong>: C3에서 <code>L 0.53m</code>처럼 방향과 거리를 적습니다. 0.04m 안쪽이면 <code>C</code>입니다. 길 안에 살짝 눕히고 {{value.tire-trajectory.c3.labelAlpha}}의 진하기로 옅게 둡니다.</li>
     <li><strong>눈금</strong>: 글자 아래 {{value.tire-trajectory.c3.gaugeWidth}}px 줄 위에서 점이 쏠린 쪽으로 움직입니다.</li>
   </ol>
 </section>
@@ -53,7 +53,7 @@
   <h2>규칙</h2>
   <ul>
     <li>기기 설정에서 켠 경우에만 나옵니다. 주행 상태와는 상관없습니다.</li>
-    <li>쏠림 글자는 앞차 거리 아래 빈자리에 놓습니다. 다른 글자를 피할 자리가 없으면 글자와 눈금만 빠지고 자국은 남습니다.</li>
+    <li>쏠림 글자는 앞차 거리 아래 빈자리에, 그 높이의 길 한가운데를 따라 놓습니다. 급한 정보가 아니라서 찾아볼 때만 읽히면 됩니다. 다른 글자를 피할 자리가 없으면 글자와 눈금만 빠지고 자국은 남습니다.</li>
     <li>경로보다 눈에 띄지 않아야 합니다. 갈 길은 경로가, 차로 안의 자리는 이 두 줄이 맡습니다.</li>
     <li>색은 한 번에 튀지 않고 스르르 들어오고 빠집니다.</li>
     <li>글자 색은 늘 아이보리입니다. 색은 자국과 눈금의 점이 맡습니다.</li>

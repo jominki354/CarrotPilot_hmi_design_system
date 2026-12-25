@@ -1,5 +1,5 @@
 import { alpha } from '../core/color.js';
-import { dashSegments, farEnd, verticalRange } from '../core/geometry.js';
+import { dashSegments, farEnd, smoothLine, stripe, verticalRange } from '../core/geometry.js';
 import { settled } from '../core/motion.js';
 import { clamp, num } from '../core/number.js';
 import { fillPolygon, linearFade } from '../core/shape.js';
@@ -21,7 +21,7 @@ function kindOf(code) {
 }
 
 /** 차선 하나. show 는 지금 보일 정도 */
-function drawOne(ui, scene, { line, index, maxDistance, probability, code, show, lockColor }) {
+function drawOne(ui, scene, { line, index, probability, code, show, lockColor }) {
   const { ctx } = ui;
   const { projection } = scene;
   const t = ui.tokens('lane-line');
@@ -30,7 +30,7 @@ function drawOne(ui, scene, { line, index, maxDistance, probability, code, show,
   const half = !ego ? t.halfSide : kind.ink === 'white' ? t.halfEgo : t.halfEgoYellow;
   const color = { white: t.white, yellow: t.yellow, blue: t.blue }[kind.ink];
   const strength = clamp((ego ? 1 : t.sideStrength) * (0.86 + 0.14 * probability), 0.78, 1) * t.strength * show;
-  const ribbon = (width, shift = 0) => projection.projectRibbon(line, width, { shift, maxDistance });
+  const ribbon = (width, shift = 0) => stripe(projection, line, shift - width, shift + width);
   const paint = (polygon, { top, bottom }, ink, near) => {
     if (polygon.length < 3) return;
     fillPolygon(ctx, polygon, linearFade(ctx, 0, bottom, 0, top, [[0, alpha(ink, near)], [0.68, alpha(ink, near * t.mid)], [1, alpha(ink, t.far * show)]]));
@@ -47,9 +47,10 @@ function drawOne(ui, scene, { line, index, maxDistance, probability, code, show,
   }
   if (kind.dashed || kind.dots) {
     const parts = kind.dots ? { offset: 0, dash: t.dot, gap: t.dotGap } : { offset: t.dashOffset, dash: t.dash, gap: t.gap };
-    const segments = dashSegments(line, maxDistance, parts);
-    for (const polygon of projection.projectSegments(segments, half * t.underScale)) fillPolygon(ctx, polygon, alpha(t.under, t.underAlpha * show));
-    for (const polygon of projection.projectSegments(segments, half)) fillPolygon(ctx, polygon, alpha(color, strength));
+    const segments = dashSegments(line, parts);
+    const fill = (width, ink) => segments.forEach((segment) => fillPolygon(ctx, stripe(projection, segment, -width, width), ink));
+    fill(half * t.underScale, alpha(t.under, t.underAlpha * show));
+    fill(half, alpha(color, strength));
     return;
   }
   const main = ribbon(half);
@@ -73,9 +74,9 @@ export function drawLaneLine(ui, scene) {
     const probability = num(frame.laneLineProbs?.[index]);
     const shown = frame.laneShow?.[index] ?? (probability < t.minProbability ? 0 : 1);
     if (!source || source.length < 2 || shown <= 0) return;
-    const line = source.filter((p) => +p[0] >= t.nearDistance && +p[0] <= farthest);
+    const line = smoothLine(source.filter((p) => +p[0] >= t.nearDistance && +p[0] <= farthest));
     if (line.length < 2) return;
-    const lane = { line, index, maxDistance: clamp(farEnd(line), 10, farthest), probability, lockColor };
+    const lane = { line, index, probability, lockColor };
     // 종류가 바뀌면 옛 모양이 물러나며 새 모양이 나온다
     const { from, value, k } = settled(ui, `lane:${index}`, codes[index], () => 0, t.blend / 1000);
     if (k < 1) drawOne(ui, scene, { ...lane, code: from, show: shown * (1 - k) });

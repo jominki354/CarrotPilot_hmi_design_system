@@ -1,5 +1,5 @@
 /* 경로와 타이어 궤적이 함께 쓰는 길 모양. 한 프레임에 한 번만 계산한다 */
-import { farEnd, pointAt, verticalRange } from '../core/geometry.js';
+import { farEnd, pointAt, smoothLine, verticalRange } from '../core/geometry.js';
 import { clamp, mix, num } from '../core/number.js';
 
 const FARTHEST = 110; // 앞차가 없을 때 길이 닿는다고 보는 거리 m
@@ -26,7 +26,7 @@ export function pathSurface(ui, scene) {
   const { path, projection } = scene;
   if (path.length < 2) return null;
   const maxDistance = clamp(pathReach(ui) - t.leadGap, 3, clamp(farEnd(path), 10, 95) - 2);
-  const segment = path.filter((p) => +p[0] >= 0 && +p[0] <= maxDistance);
+  const segment = smoothLine(path.filter((p) => +p[0] >= 0 && +p[0] <= maxDistance));
   if (segment.length && farEnd(segment) < maxDistance) {
     const end = pointAt(path, maxDistance);
     segment.push([maxDistance, end.y, end.z]);

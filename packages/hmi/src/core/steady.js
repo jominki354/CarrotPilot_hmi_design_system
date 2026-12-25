@@ -9,7 +9,8 @@
  *   x, lat           6.5초 앞까지의 거리(m)와 거기서 몸이 쏠리는 세기(m/s², 오른쪽 커브가 양수)
  *   cars             지금과 2초 뒤의 앞차 [확률, 거리, 오른쪽 자리, 길에서 벗어난 양, 거리 오차]
  */
-import { clamp } from './number.js';
+import { between } from './geometry.js';
+import { clamp, mix } from './number.js';
 
 /** 이보다 오래 끊기면 처음부터 다시 본다(초) */
 export const LONGEST = 0.3;
@@ -25,9 +26,9 @@ function sampler(line) {
   let i = 0;
   return (x) => {
     while (i < line.length - 2 && line[i + 1][0] < x) i++;
-    const [a, b] = [line[i], line[i + 1]];
-    const u = b[0] > a[0] ? (x - a[0]) / (b[0] - a[0]) : 0;
-    return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    const run = line[i + 1][0] - line[i][0];
+    const u = run > 0 ? (x - line[i][0]) / run : 0;
+    return [between(line, i, u, 1), between(line, i, u, 2)];
   };
 }
 
@@ -54,10 +55,24 @@ function carried(past, step) {
   return moved.at(-1)[0] > 5 ? moved : null;
 }
 
+/** 화면 옆으로 벗어난 정도. 1 이면 보이지 않는 자리다. 크게 굽은 길의 먼 점은 모델도 어림한 것이라 이어 보지 않는다 */
+const unseen = (x, y) => smooth((Math.abs(y) / Math.max(x, 1) - 0.45) / 0.15);
+
+/** 먼 곳만 휘는 회전도 놓치지 않게 새 선을 더 믿는 몫. 선에서 직각으로 잰 차이로 본다 */
+const bending = (line, i, gap) => smooth(((Math.abs(gap) * upright(line, i)) / Math.max(1, line[i][0] * 0.05) - 0.4) / 0.8);
+
+/** i 번째 점에서 옆으로 잰 거리를 직각으로 잰 거리로 바꾸는 배수 */
+function upright(line, i) {
+  const [a, b] = [line[Math.max(0, i - 1)], line[Math.min(line.length - 1, i + 1)]];
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+  return dx > 0 ? dx / Math.hypot(dx, dy) : 1;
+}
+
+/** 새 선이 옮긴 선보다 평균 얼마나 오른쪽에 있나. 선에서 직각으로 잰다. 옆으로 재면 크게 굽은 곳의 작은 차이가 부풀려진다 */
 function meanGap(line, guess, from, to) {
   let sum = 0;
   let count = 0;
-  line.forEach(([x, y], i) => { if (x > from && x < to) { sum += y - guess[i][0]; count++; } });
+  line.forEach(([x, y], i) => { if (x > from && x < to && unseen(x, y) < 1) { sum += (y - guess[i][0]) * upright(line, i); count++; } });
   return sum / Math.max(count, 1);
 }
 
@@ -78,8 +93,7 @@ function steadyLine(past, line, step, plan) {
     drift,
     line: line.map(([x, y, z], i) => {
       const [gy, gz] = guess[i];
-      const far = Math.abs(y - gy) / Math.max(1, x * 0.05); // 먼 곳만 휘는 회전도 놓치지 않는다
-      const k = Math.max(gain, x > reach ? 0.6 : 0, most * smooth((far - 0.4) / 0.8));
+      const k = Math.max(gain, x > reach ? 0.6 : 0, most * bending(line, i, y - gy), x > 3 ? unseen(x, y) : 0);
       return [x, gy + (y - gy) * k, gz + (z - gz) * Math.max(CALM, k * 0.6)];
     }),
   };
@@ -117,8 +131,9 @@ function steadyEdge(past, line, std, step) {
     std: doubt, show, away, lost, other,
     line: line.map(([x, y, z], i) => {
       const [gy, gz] = guess[i];
-      const most = 0.25 + Math.max(x, 0) * 0.02; // 한 번에 믿는 차이
-      return [x, gy + clamp(y - gy, -most, most) * gain, gz + clamp(z - gz, -0.3, 0.3) * CALM];
+      const most = (0.25 + Math.max(x, 0) * 0.02) / upright(line, i); // 한 번에 믿는 차이
+      const k = Math.max(far ? 0 : 0.75 * bending(line, i, y - gy), x > 3 ? unseen(x, y) : 0);
+      return [x, gy + mix(clamp(y - gy, -most, most) * gain, y - gy, k), gz + clamp(z - gz, -0.3, 0.3) * CALM];
     }),
   };
 }

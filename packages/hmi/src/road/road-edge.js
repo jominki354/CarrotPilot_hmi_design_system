@@ -1,5 +1,5 @@
 import { alpha } from '../core/color.js';
-import { farEnd, projectLine } from '../core/geometry.js';
+import { aside, farEnd, projectLine, smoothLine } from '../core/geometry.js';
 import { clamp, num } from '../core/number.js';
 import { fillPolygon, linearFade, strokeLine } from '../core/shape.js';
 
@@ -25,7 +25,8 @@ const ALONG = [[0, 1], [0.6, 0.94], [0.82, 0.66], [0.94, 0.24], [1, 0]];
 function drawEdge(ui, projection, line, outward, strength, t) {
   const { ctx } = ui;
   const far = clamp(farEnd(line), 10, 95);
-  const offset = (meters) => projectLine(projection, line.map((p) => [+p[0], +p[1] + outward * meters, +p[2]]), far);
+  const near = smoothLine(line.filter((p) => +p[0] >= 0 && +p[0] <= far));
+  const offset = (meters) => projectLine(projection, aside(near, outward * meters), Infinity);
   const base = offset(0);
   if (base.length < 2) return;
   const y0 = base[0].y;

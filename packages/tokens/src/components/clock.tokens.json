@@ -9,7 +9,32 @@
       "recording": {
         "$type": "color",
         "$value": "{color.status.danger}",
-        "$description": "녹화 점"
+        "$description": "녹화 표시의 점과 둘레 빛"
+      },
+      "recInk": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "REC 글자"
+      },
+      "glowMin": {
+        "$type": "number",
+        "$value": 0.35,
+        "$description": "녹화 점 둘레 빛이 가장 옅을 때"
+      },
+      "glowMax": {
+        "$type": "number",
+        "$value": 0.95,
+        "$description": "녹화 점 둘레 빛이 가장 진할 때"
+      },
+      "glowPeriod": {
+        "$type": "duration",
+        "$value": 2400,
+        "$description": "녹화 점 둘레 빛이 한 번 숨 쉬는 시간"
+      },
+      "glowScale": {
+        "$type": "number",
+        "$value": 3.2,
+        "$description": "점 반지름 대비 빛의 반지름"
       }
     },
     "c3": {
@@ -47,17 +72,30 @@
         "$type": "dimension",
         "$value": 118
       },
+      "recSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}",
+        "$description": "REC 글자"
+      },
+      "recY": {
+        "$type": "dimension",
+        "$value": 182,
+        "$description": "REC 글자 밑줄"
+      },
+      "recGap": {
+        "$type": "dimension",
+        "$value": 34,
+        "$description": "시각·날짜에서 띄우는 폭"
+      },
       "dot": {
         "$type": "dimension",
-        "$value": 12
+        "$value": 18,
+        "$description": "녹화 점 반지름"
       },
       "dotGap": {
         "$type": "dimension",
-        "$value": 28
-      },
-      "dotY": {
-        "$type": "dimension",
-        "$value": 90
+        "$value": 14,
+        "$description": "점과 글자 사이"
       }
     },
     "c4": {
@@ -111,17 +149,30 @@
         "$type": "dimension",
         "$value": 42
       },
+      "recSize": {
+        "$type": "dimension",
+        "$value": 20,
+        "$description": "REC 글자"
+      },
+      "recY": {
+        "$type": "dimension",
+        "$value": 57,
+        "$description": "REC 글자 밑줄"
+      },
+      "recGap": {
+        "$type": "dimension",
+        "$value": 10,
+        "$description": "왼쪽 글자와 띄우는 폭"
+      },
       "dot": {
         "$type": "dimension",
-        "$value": 5
+        "$value": 6,
+        "$description": "녹화 점 반지름"
       },
-      "dotX": {
+      "dotGap": {
         "$type": "dimension",
-        "$value": 12
-      },
-      "dotY": {
-        "$type": "dimension",
-        "$value": 12
+        "$value": 5,
+        "$description": "점과 글자 사이"
       }
     }
   }

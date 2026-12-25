@@ -5,20 +5,12 @@
       "color": {
         "$type": "color",
         "$value": "{color.text.primary}"
-      },
-      "recording": {
-        "$type": "color",
-        "$value": "{color.status.danger}"
       }
     },
     "c3": {
       "size": {
         "$type": "dimension",
         "$value": "{font.c3.body}"
-      },
-      "dot": {
-        "$type": "dimension",
-        "$value": 14
       }
     },
     "c4": {
@@ -30,13 +22,10 @@
         "$type": "dimension",
         "$value": 48
       },
-      "dot": {
+      "recInset": {
         "$type": "dimension",
-        "$value": 5
-      },
-      "dotInset": {
-        "$type": "dimension",
-        "$value": 14
+        "$value": 14,
+        "$description": "녹화 표시를 모서리에서 띄우는 폭"
       }
     }
   }

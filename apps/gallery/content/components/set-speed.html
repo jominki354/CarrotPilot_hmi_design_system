@@ -8,7 +8,7 @@
 <section class="doc-section">
   <h2>예시</h2>
   <figure class="hmi-demo" data-device="c3" data-scene="setsp" data-only="set-speed speed" data-crop="0 560 1040 520" data-play>
-    <figcaption>80, 90, 100, 90으로 바뀔 때마다 숫자가 제자리에서 한 번 커졌다 가라앉고, 뒤에서 빛이 번졌다 식습니다. 끝에는 크루즈가 꺼져 <code>--</code> 가 됩니다.</figcaption>
+    <figcaption>80, 90, 100, 90으로 바뀔 때마다 숫자가 제자리에서 커져 잠깐 머물다 가라앉고, 그동안 뒤에서 빛이 납니다. 끝에는 크루즈가 꺼져 <code>--</code> 가 됩니다.</figcaption>
   </figure>
 </section>
 
@@ -41,8 +41,8 @@
   <ol class="doc-steps">
     <li><strong>숫자</strong>: C3 {{value.set-speed.c3.size}}px, C4 {{value.set-speed.c4.size}}px. 현재속도보다 작아 두 숫자를 헷갈리지 않습니다.</li>
     <li><strong>자리</strong>: 현재속도와 왼쪽 끝을 맞추고 바로 위에 놓습니다. 오른쪽에는 <a href="speed-reason.html">속도 이유</a>가 이어집니다.</li>
-    <li><strong>바뀐 순간의 크기</strong>: {{value.motion.swell}}ms 동안 {{value.set-speed.common.swell}}배로 커지고 {{value.motion.settle}}ms 동안 제 크기로 가라앉습니다. 왼쪽 아래를 붙잡고 커지므로 숫자가 자리를 옮기지 않습니다.</li>
-    <li><strong>바뀐 순간의 빛</strong>: 숫자가 {{swatch.set-speed.common.flash}} 로 밝아지고 뒤에 엠버 빛이 번진 뒤 {{value.motion.change}}ms 동안 식습니다.</li>
+    <li><strong>바뀐 순간의 크기</strong>: {{value.motion.swell}}ms 동안 {{value.set-speed.c3.swell}}배로 커져 {{value.motion.linger}}ms 머물고 {{value.motion.settle}}ms 동안 제 크기로 가라앉습니다. 왼쪽 아래를 붙잡고 커지므로 숫자가 자리를 옮기지 않습니다. C4는 바로 위에 날짜가 있어 {{value.set-speed.c4.swell}}배까지만 커집니다.</li>
+    <li><strong>바뀐 순간의 빛</strong>: 숫자가 {{swatch.set-speed.common.flash}} 로 밝아지고 뒤에 엠버 빛이 번집니다. 크기와 함께 머물다 함께 식습니다.</li>
   </ol>
 </section>
 
@@ -52,12 +52,13 @@
     <li>소수점 없이 반올림한 값만 적습니다. 이름표와 단위는 적지 않습니다.</li>
     <li>크루즈가 꺼지면 마지막 값을 남기지 않고 <code>--</code> 로 바꿉니다. 자리는 그대로 지킵니다.</li>
     <li>움직임과 빛은 값이 바뀔 때와 <code>--</code> 에서 숫자가 될 때만 나옵니다. 꺼질 때는 나오지 않습니다.</li>
+    <li>커져 있는 동안 옆의 <a href="speed-reason.html">속도 이유</a>는 잠깐 비켜 줍니다.</li>
     <li>커져 있는 동안 값이 또 바뀌면 지금 크기에서 이어서 커집니다. 버튼을 이어서 눌러도 튀지 않습니다.</li>
     <li>감속 중에도 이 숫자는 바꾸지 않습니다. 실제로 따르는 속도는 속도 이유에 따로 적습니다.</li>
     <li>C4는 <a href="alert.html">경고</a>가 뜨면 현재속도와 함께 숨깁니다.</li>
   </ul>
   <div class="doc-grid-2">
-    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>값이 없으면 같은 자리에 <code>--</code></li><li>바뀐 순간에 제자리에서 한 번 커졌다 가라앉기</li></ul></div>
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>값이 없으면 같은 자리에 <code>--</code></li><li>바뀐 순간에 제자리에서 한 번 커져 잠깐 머물기</li></ul></div>
     <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>감속 속도로 설정속도를 덮어쓰기</li><li>제한속도를 넘었다고 색 바꾸기</li><li>켜져 있는 동안 계속 빛내기</li><li>화면 가운데로 숫자를 옮겨 도로를 가리기</li></ul></div>
   </div>
 </section>

@@ -21,3 +21,11 @@ export function fitClock(ui, t, timeWeight) {
   const dateSize = clamp((t.dateSize * width) / measureText(ctx, date, t.dateSize, weight.text), t.dateMin, t.dateMax);
   return { time, date, slack, dateSize, width: Math.max(width, measureText(ctx, date, dateSize, weight.text)) };
 }
+
+export const RECORDING = 'REC';
+
+/** 녹화 표시의 폭 */
+export function recordingWidth(ui) {
+  const t = ui.tokens('clock');
+  return t.dot * 2 + t.dotGap + measureText(ui.ctx, RECORDING, t.recSize, weight.value);
+}

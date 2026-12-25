@@ -1,25 +1,25 @@
 import { num } from '../core/number.js';
-import { fillCircle } from '../core/shape.js';
 import { drawNumber, drawText, weight } from '../core/text.js';
 import { clockText, fitClock } from '../layout/clock-text.js';
+import { layoutCompactTop } from '../layout/compact-top.js';
+import { drawRecording } from './recording.js';
 
 export const clockMeta = {
   id: 'clock', name: '시각·날짜', group: 'status', devices: ['c3', 'c4'], tokens: ['clock'],
-  summary: '왼쪽 위의 시각과 날짜. 녹화 중이면 작은 빨간 점이 함께 섭니다.',
+  summary: '왼쪽 위의 시각과 날짜. 녹화 중이면 빨간 점과 REC가 함께 섭니다.',
 };
 
 const TIME_ONLY = 2;
 const DATE_ONLY = 3;
 
 function drawWide(ui, t, showTime, showDate) {
-  const { ctx, screen, frame } = ui;
+  const { screen, frame } = ui;
   const { time, date } = clockText(ui);
   const both = showTime && showDate ? fitClock(ui, t, weight.text) : null;
-  if (showTime) {
-    const width = drawNumber(ui, time, screen.padX - (both ? both.slack : 0), t.y, { size: t.size, color: t.color, tracking: t.tracking });
-    if (frame.recording) fillCircle(ctx, screen.padX + width + t.dotGap, t.dotY, t.dot, t.recording);
-  }
+  if (showTime) drawNumber(ui, time, screen.padX - (both ? both.slack : 0), t.y, { size: t.size, color: t.color, tracking: t.tracking });
   if (showDate) drawText(ui, date, screen.padX + 2, both ? t.dateY : t.dateOnlyY, { size: both ? both.dateSize : t.dateSize, color: t.color });
+  // 시각 줄은 기기 상태가 바로 이어지므로 비어 있는 아랫줄에 둔다
+  if (frame.recording) drawRecording(ui, screen.padX + (both ? both.width + t.recGap : 0), t.recY);
 }
 
 function drawCompact(ui, t, showTime, showDate) {
@@ -27,7 +27,7 @@ function drawCompact(ui, t, showTime, showDate) {
   const both = showTime && showDate ? fitClock(ui, t, weight.value) : null;
   if (showTime) drawNumber(ui, time, t.x - (both ? both.slack : 0), both ? t.y : t.yAlone, { size: both ? t.size : t.sizeAlone, weight: weight.value, color: t.color, tracking: t.tracking });
   if (showDate) drawText(ui, date, t.x, both ? t.dateY : t.dateYAlone, { size: both ? both.dateSize : t.dateSizeAlone, color: t.color });
-  if (ui.frame.recording) fillCircle(ui.ctx, t.dotX, t.dotY, t.dot, t.recording);
+  if (ui.frame.recording) drawRecording(ui, layoutCompactTop(ui).recordingX, t.recY);
 }
 
 export function drawClock(ui) {

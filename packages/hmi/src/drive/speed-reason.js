@@ -12,5 +12,5 @@ export function drawSpeedReason(ui) {
   const state = stay(ui, 'reason', reason);
   if (!state || (!state.on && !ui.big && ui.frame.indicator)) return;
   const r = state.data;
-  drawText(ui, r.text, r.x, r.y, { size: r.size, weight: weight.text, color: r.color, alpha: presence(state) });
+  drawText(ui, r.text, r.x, r.y, { size: r.size, weight: weight.text, color: r.color, alpha: presence(state) * (1 - (ui.memory.setSpeedSwell?.k || 0)) }); // 커진 설정속도에 자리를 비켜 준다
 }

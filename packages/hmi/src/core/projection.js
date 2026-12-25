@@ -130,9 +130,4 @@ export class RoadProjection {
     const half = (clamp(Math.abs(lift), 0, 3) / 3 + 0.5) * width;
     return this._band(line, () => [-half, half, lift]);
   }
-
-  /** 점선 조각마다 다각형 하나 */
-  projectSegments(segments, halfWidth) {
-    return segments.map((s) => this._band(s.filter((p) => +p[0] >= 0), () => [-halfWidth, halfWidth, 0])).filter((polygon) => polygon.length);
-  }
 }
