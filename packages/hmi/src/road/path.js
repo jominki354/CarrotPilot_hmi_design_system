@@ -95,15 +95,19 @@ export function drawPath(ui, scene) {
     fillPolygon(ctx, polygon, linearFade(ctx, 0, bottom, 0, top, [0, 0.55, 1].map((at, i) => [at, alpha(color, fill[i] * scale)])));
   };
 
-  const lanes = scene.laneMode ? lanemodeStrips(ui, scene, surface, t) : null;
-  const { area, strips } = lanes || lanelessStrips(surface, t);
-  paint(area, 1);
-  for (const strip of strips) paint(strip, t.edgeAlpha);
+  // 스스로 차선을 옮기는 동안에는 넘어가는 차선까지 채우지 않고 갈 길만 보인다
+  const lanes = scene.laneMode && scene.leaving < 1 ? lanemodeStrips(ui, scene, surface, t) : null;
+  const own = lanes ? scene.leaving : 1;
+  for (const [shape, share] of [[lanes, 1 - own], [own > 0 && lanelessStrips(surface, t), own]]) {
+    if (!shape) continue;
+    paint(shape.area, share);
+    for (const strip of shape.strips) paint(strip, t.edgeAlpha * share);
+  }
   drawSweep(ui, surface, scene.pathPhase, t);
-  if (lanes) return; // lanemode 에서는 차선이 가장자리 선을 대신한다
+  if (own <= 0) return; // lanemode 에서는 차선이 가장자리 선을 대신한다
 
   const rail = frame.brakeLights ? t.brake : color;
-  const strength = isDriving(frame) ? 1 : t.railOff;
+  const strength = (isDriving(frame) ? 1 : t.railOff) * own;
   const at = (y) => {
     const u = clamp((bottom - y) / Math.max(1, bottom - top), 0, 1);
     return u < 0.75 ? strength * mix(1, t.railMid, u / 0.75) : mix(strength * t.railMid, t.railFar, (u - 0.75) / 0.25);

@@ -449,20 +449,15 @@
       "$value": 900,
       "$description": "값이 바뀐 뒤 식는 시간"
     },
-    "swell": {
+    "roll": {
       "$type": "duration",
-      "$value": 250,
-      "$description": "바뀐 숫자가 커지는 시간"
-    },
-    "linger": {
-      "$type": "duration",
-      "$value": 700,
-      "$description": "커진 숫자가 머무는 시간"
+      "$value": 200,
+      "$description": "바뀐 숫자가 굴러 들어오는 시간"
     },
     "settle": {
       "$type": "duration",
-      "$value": 500,
-      "$description": "커진 숫자가 제 크기로 가라앉는 시간"
+      "$value": 450,
+      "$description": "바뀐 숫자의 크기와 빛이 가라앉는 시간. 기존 화면과 같은 빠르기"
     },
     "step": {
       "$type": "duration",

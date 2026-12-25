@@ -1,6 +1,6 @@
 /*
- * C3 오른쪽 아래. 표지판이 오른쪽 끝, 신호등이 그 위, 회전 안내가 표지판 왼쪽에 놓인다.
- * 세 자리 모두 고정이다. 옆 내용이 길어지거나 사라져도 서로 밀지 않는다.
+ * C3 오른쪽 아래. 표지판이 오른쪽 끝, 회전 안내가 표지판 왼쪽에 놓인다.
+ * 두 자리 모두 고정이다. 옆 내용이 길어지거나 사라져도 서로 밀지 않는다.
  */
 import { arrivalClock, formatDistance, formatDuration } from '../core/format.js';
 import { clamp } from '../core/number.js';
@@ -37,13 +37,13 @@ function etaLine(ui, guide, status, maxWidth, t) {
 /** 화살표 자리. 거리가 줄며 자릿수가 바뀌어도 화살표가 따라 움직이지 않게 세 자리 폭을 비워 둔다 */
 const distanceSlot = (ctx, distance, size) => (distance ? Math.max(...['000m', distance].map((text) => measureNumber(ctx, text, size, weight.value))) : 0);
 
-/** 표지판과 신호등이 서는 기둥. 내용과 상관없이 늘 같은 자리 */
+/** 표지판이 서는 기둥. 내용과 상관없이 늘 같은 자리 */
 export function guideColumn(ui) {
   const { screen } = ui;
   const sign = ui.tokens('speed-limit');
   const baseY = screen.height - screen.bottom;
   const x = screen.width - screen.padX - sign.radius;
-  return { x, baseY, signY: baseY - sign.lift, lightY: baseY - ui.tokens('traffic-light').lift, turnRight: x - sign.radius - ui.tokens('turn-guide').gap };
+  return { x, baseY, signY: baseY - sign.lift, turnRight: x - sign.radius - ui.tokens('turn-guide').gap };
 }
 
 export function layoutGuideBlock(ui) {
@@ -69,5 +69,5 @@ export function layoutGuideBlock(ui) {
 
   const limit = speedLimit(frame);
   const sign = limit.value > 0 ? { ...limit, x: column.x, y: column.signY } : null;
-  return { turn, sign, light: { x: column.x, y: column.lightY }, baseY };
+  return { turn, sign, baseY };
 }

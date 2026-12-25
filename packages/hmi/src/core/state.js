@@ -1,4 +1,5 @@
 /* 프레임 값에서 화면이 쓰는 상태를 정하는 곳. 같은 판단을 컴포넌트마다 따로 하지 않는다 */
+import { settled } from './motion.js';
 import { num } from './number.js';
 
 /** 전체 상태: waiting(시동 전) · off · engaged · override */
@@ -33,6 +34,19 @@ export function blindspotOn(frame, side) {
   const b = frame.blindspot?.[side];
   return !!(frame[`${side}Blindspot`] || b?.oem || b?.vision);
 }
+const SPOT_HOLD = 0.5; // 잠깐 끊긴 옆 차를 이어 두는 시간(초). 새로 잡힌 것은 늦추지 않는다
+/** 지금 알릴 옆 차 { oem, vision }. 벽과 옆빛이 함께 쓴다. 없으면 null */
+export function blindspotSeen(ui, side) {
+  const source = ui.frame.blindspot?.[side];
+  const on = blindspotOn(ui.frame, side);
+  const held = (name, value) => settled(ui, `spot:${side}:${name}`, !!(on && value), (next) => (next ? 0 : SPOT_HOLD), 0.01).value;
+  const seen = { oem: held('oem', !source?.vision || source.oem), vision: held('vision', source?.vision) };
+  return seen.oem || seen.vision ? seen : null;
+}
+
+/** 스스로 차선을 떠나는 중: 한쪽 방향지시등을 켰거나 당근이 차선을 옮기고 있다. 비상등은 아니다 */
+export const isLeavingLane = (frame) => !!frame.laneChanging || !!frame.leftBlinker !== !!frame.rightBlinker;
+
 /** 차량 센서와 카메라가 함께 잡으면 위험, 하나만 잡으면 주의 */
 export const blindspotColor = (ui, source) => (source.oem && source.vision ? ui.color.status.danger : ui.color.status.caution);
 

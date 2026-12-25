@@ -39,6 +39,7 @@ export function drawTireTrajectory(ui, scene) {
   const { lift } = ui.tokens('path');
   const { segment, maxDistance, bottom } = surface;
   const info = wheelDrift(ui, scene, t);
+  if (scene.leaving > 0) info.color = null; // 스스로 차선을 넘는 것은 쏠린 것이 아니다
   scene.drift = info;
   const reach = Math.min(maxDistance, t.reach);
   const end = projection.mapToScreen(reach, pointAt(segment, reach).y, pointAt(segment, reach).z + lift);
@@ -80,7 +81,7 @@ export function drawDriftGauge(ui, scene) {
   if (y > lowest + 4) return;
   const bottom = Math.min(y, lowest) + 22;
   const x = middleAt(scene.surface, bottom);
-  const shown = 1 - Math.max(ENDS[0] - x, x - ENDS[1], 0) / 80;
+  const shown = (1 - Math.max(ENDS[0] - x, x - ENDS[1], 0) / 80) * (1 - scene.leaving); // 차선을 넘는 동안에는 재는 차선이 바뀌어 숫자가 튄다
   if (shown <= 0) return;
   const width = 176;
   const spot = claimSpot(scene.taken, { x: x - width / 2, y: bottom - t.labelHeight, w: width, h: t.labelHeight, gap: 8, top: 680, bottom: lowest, step: 1 });

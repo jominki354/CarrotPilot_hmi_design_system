@@ -1,4 +1,4 @@
-/* 위쪽 가운데 글자(상태 줄 · 경고 · 자동 방향지시등 안내)가 끝나는 높이. 앞차 박스는 이보다 위로 올라가지 않는다 */
+/* 위쪽 가운데 글자(상태 줄 · 경고 · 자동 방향지시등 안내)가 끝나는 높이. 신호등이 그 아래에 놓인다 */
 export function indicatorY(ui) {
   const t = ui.tokens('auto-signal');
   const { alert } = ui.frame;

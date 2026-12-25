@@ -5,8 +5,8 @@
  * 글자끼리는 먼저 그린 쪽이 자리를 갖는다(taken).
  */
 import { drawThinned } from '../core/layer.js';
-import { phase, stay } from '../core/motion.js';
-import { blindspotOn, isDriving, isFullAlert } from '../core/state.js';
+import { lingering, phase, stay } from '../core/motion.js';
+import { blindspotSeen, isDriving, isFullAlert, isLeavingLane } from '../core/state.js';
 import { drawGuideLight } from '../guide/lane-mode.js';
 import { topTextEnd } from '../layout/top-text.js';
 import { drawBlindspot } from '../safety/blindspot.js';
@@ -26,6 +26,8 @@ import { drawDriftGauge, drawTireTrajectory } from '../road/tire-trajectory.js';
 
 const list = (value, count) => (Array.isArray(value) ? value : Array.from({ length: count }, () => []));
 
+const LEAVE = { hold: 1, fade: 0.35 }; // 차선을 다 옮긴 뒤에도 잠깐 이어 둔다(초)
+
 /** 도로 컴포넌트가 함께 쓰는 한 프레임의 장면 */
 export function createRoadScene(ui, { projection, view, scale, areas }) {
   const { frame, big } = ui;
@@ -36,11 +38,9 @@ export function createRoadScene(ui, { projection, view, scale, areas }) {
     edges: list(frame.roadEdges, 2),
     laneMode: isDriving(frame) && !!frame.activeLaneLine,
     pathPhase: phase(ui, 'path', isDriving(frame)),
+    leaving: lingering(ui, 'leaving', isLeavingLane(frame), LEAVE.hold, LEAVE.fade), // 스스로 차선을 옮기는 정도 0~1. 차선에 기대는 표시가 물러나고 길을 따른다
     yielding: !!frame.alert && (!big || isFullAlert(frame)), // 경고 문구와 겹칠 자리면 도로 위 표시가 물러난다. 경로·차선·BSD 는 남는다
-    blindspots: ['left', 'right'].map((side) => {
-      const source = frame.blindspot?.[side];
-      return stay(ui, `blindspot:${side}`, blindspotOn(frame, side) ? { oem: source ? source.oem : true, vision: !!source?.vision } : null);
-    }),
+    blindspots: ['left', 'right'].map((side) => stay(ui, `blindspot:${side}`, blindspotSeen(ui, side))),
     compact: big ? null : compactTextEnds(ui),
     lead: { drawn: false, y: 0, top: 0, half: 0, size: 0, textBottom: 0, x: 0 },
     cone: null,

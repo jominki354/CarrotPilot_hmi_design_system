@@ -65,6 +65,18 @@ export function fadeIn(ui, key, data, draw) {
   ui.ctx.restore();
 }
 
+/** 켜지면 바로, 꺼진 것은 hold 초 이어져야 받아들이고, fade 초에 걸쳐 0 과 1 사이를 오간다. 지금 켜진 정도를 준다 */
+export function lingering(ui, key, on, hold, fade) {
+  const { memory, time } = ui;
+  const id = `linger:${key}`;
+  const m = memory[id];
+  const dt = m ? time - m.time : 9;
+  const last = on || !m ? (on ? time : -99) : m.last;
+  const k = !m || jumped(dt) ? (on ? 1 : 0) : clamp(m.k + ((time - last <= hold ? 1 : -1) * Math.max(0, dt)) / fade, 0, 1);
+  memory[id] = { time, last, k };
+  return k * k * (3 - 2 * k);
+}
+
 /** 매 프레임 떨리는 값을 정해진 간격으로만 바꾼다 */
 export function holdValue(ui, key, value, interval, jump) {
   const { memory, time } = ui;

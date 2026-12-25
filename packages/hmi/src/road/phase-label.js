@@ -1,7 +1,7 @@
 import { settled } from '../core/motion.js';
 import { clamp, num } from '../core/number.js';
 import { drawText, measureText, weight } from '../core/text.js';
-import { topTextEnd } from '../layout/top-text.js';
+import { roadTop } from '../layout/signal-light.js';
 
 export const phaseLabelMeta = {
   id: 'phase-label', name: '주행 상태 문구', group: 'road', devices: ['c3', 'c4'], tokens: ['phase-label'],
@@ -49,7 +49,7 @@ export function drawPhaseOnRoad(ui, scene) {
     return;
   }
   const tooWide = measureText(ui.ctx, label.text, t.size, weight.text) > lead.half * 2 - 40;
-  const y = tooWide && lead.top - 80 > topTextEnd(ui) ? lead.top - 24 : lead.y - lead.size * 0.5 - 22;
+  const y = tooWide && lead.top - 80 > roadTop(ui) ? lead.top - 24 : lead.y - lead.size * 0.5 - 22;
   drawText(ui, label.text, clamp(lead.x, 420, view.w - 420), y, style);
 }
 

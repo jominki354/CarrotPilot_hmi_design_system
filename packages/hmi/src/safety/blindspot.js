@@ -1,7 +1,7 @@
 import { alpha } from '../core/color.js';
 import { farEnd, pointAt } from '../core/geometry.js';
-import { easeOut, presence } from '../core/motion.js';
-import { clamp, num } from '../core/number.js';
+import { easeOut, lingering, presence } from '../core/motion.js';
+import { clamp, mix, num } from '../core/number.js';
 import { fillPolygon, strokeLine } from '../core/shape.js';
 import { blindspotColor } from '../core/state.js';
 
@@ -10,23 +10,29 @@ export const blindspotMeta = {
   summary: '옆 차가 있는 쪽 차선에서 빛이 피어오릅니다. 위로 갈수록 사라져 옆 차가 그대로 보입니다.',
 };
 
+const LIFT = 1.22; // 길의 높이를 바닥으로 내리는 값 m
 const SIDES = [{ name: 'left', direction: -1, lane: 1 }, { name: 'right', direction: 1, lane: 2 }];
 
 function drawSide(ui, scene, side, state, t) {
   const { ctx } = ui;
   const { projection, view, lanes, path } = scene;
   const lane = lanes[side.lane];
-  const onLane = lane?.length >= 4 && num(ui.frame.laneLineProbs?.[side.lane]) >= 0.25;
-  const line = onLane ? lane : path;
-  const lift = onLane ? 0 : 1.22;
-  const offset = side.direction * (onLane ? t.laneOffset : t.pathOffset);
-  const end = Math.min(clamp(farEnd(line), 12, 38), t.far);
+  // 차선을 놓치거나 스스로 옮기는 동안에는 길을 따라 선다. 넘어가는 차선에 붙이면 벽이 내 앞을 가로지르고 옆 차선으로 튄다
+  const reachOf = (line) => Math.min(clamp(farEnd(line), 12, 38), t.far);
+  const end = side.onPath < 1 ? mix(reachOf(lane), reachOf(path), side.onPath) : reachOf(path);
   const reach = end - t.near;
   const color = blindspotColor(ui, state.data);
 
+  const foot = (distance) => {
+    const p = pointAt(path, distance);
+    const onPath = [p.y + side.direction * t.pathOffset, p.z + LIFT];
+    if (side.onPath >= 1) return onPath;
+    const q = pointAt(lane, distance);
+    return [q.y + side.direction * t.laneOffset, q.z].map((v, i) => mix(v, onPath[i], side.onPath));
+  };
   const wall = (distance, height) => {
-    const p = pointAt(line, distance);
-    const s = projection.mapToScreen(distance, p.y + offset, p.z + lift - height, false);
+    const [y, z] = foot(distance);
+    const s = projection.mapToScreen(distance, y, z - height, false);
     return s && s.x >= -view.w && s.x <= view.w * 2 && s.y >= -view.h && s.y <= view.h * 2 ? s : null;
   };
   const trace = (height) => {
@@ -71,5 +77,10 @@ function drawSide(ui, scene, side, state, t) {
 export function drawBlindspot(ui, scene) {
   if (scene.path.length < 3) return;
   const t = ui.tokens('blindspot');
-  SIDES.forEach((side, i) => { if (scene.blindspots[i]) drawSide(ui, scene, side, scene.blindspots[i], t); });
+  SIDES.forEach((side, i) => {
+    const seen = scene.lanes[side.lane]?.length >= 4;
+    const lost = !seen || num(ui.frame.laneLineProbs?.[side.lane]) < 0.25;
+    const onPath = seen ? Math.max(scene.leaving, lingering(ui, `wall:${side.name}`, lost, 0.3, 0.35)) : 1;
+    if (scene.blindspots[i]) drawSide(ui, scene, { ...side, onPath }, scene.blindspots[i], t);
+  });
 }

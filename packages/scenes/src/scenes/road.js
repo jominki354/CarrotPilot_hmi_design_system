@@ -110,6 +110,30 @@ export const roadScenes = [
   },
   {
     ...base,
+    id: 'lane-change',
+    title: '차선변경과 옆 차',
+    clip: 'multilane',
+    start: 16,
+    steps: [[0, '평소'], [2, '깜빡이 · 옆 차가 있어 기다림'], [6, '옮기는 중'], [11, '다 옮김']],
+    look: '방향지시등을 켜면 BSD 빛이 차선 대신 갈 길을 따라 서고, 차선까지 채우던 경로가 내 길 폭으로 좁아집니다. 영상 속 차가 실제로 옮긴 것은 아닙니다',
+    change: (frame, seconds, step) => {
+      const beside = step === 1 && seconds < 5.5;
+      const leaving = step === 1 || step === 2;
+      return {
+        ...driving(frame),
+        activeLaneLine: true,
+        tireTrajectory: true,
+        leftBlinker: leaving,
+        rightBlinker: false,
+        laneChanging: step === 2,
+        leftBlindspot: beside,
+        rightBlindspot: false,
+        blindspot: { left: { oem: beside, vision: false }, right: { oem: false, vision: false } },
+      };
+    },
+  },
+  {
+    ...base,
     id: 'tf',
     title: 'TF · 목표 앞차 거리',
     clip: 'multilane',

@@ -34,6 +34,8 @@ function cutCandidate(frame) {
   const [now, soon] = frame.ahead.cars || [];
   if (!now || !soon || frame.vEgoMps < 4) return null;
   const [prob, distance, , aside, distanceStd] = soon;
+  // 내가 차선을 옮기면 옆 차로의 차가 곧 앞차가 된다. 그 차가 끼어드는 것이 아니다
+  if (frame.laneChanging || (frame.leftBlinker !== frame.rightBlinker && !!(aside < 0 ? frame.leftBlinker : frame.rightBlinker))) return null;
   const lead = frame.leadOne;
   const gap = lead && lead.status !== false ? lead.dRel - distance : Infinity;
   const near = distance < 45 && distanceStd < 16 && Math.abs(aside) > 0.5;

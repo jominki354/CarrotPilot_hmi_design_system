@@ -3,7 +3,7 @@ import { drawGlow } from '../core/glow.js';
 import { easeOut, stay } from '../core/motion.js';
 import { clamp } from '../core/number.js';
 import { linearFade } from '../core/shape.js';
-import { blindspotColor, blindspotOn } from '../core/state.js';
+import { blindspotColor, blindspotSeen } from '../core/state.js';
 import { motion } from '@carrot-hmi/tokens';
 
 export const sideLightMeta = {
@@ -22,8 +22,7 @@ export function drawSideLight(ui, width, height) {
   const t = ui.tokens('side-light');
   const blink = blinker(time);
   for (const [name, direction] of [['left', -1], ['right', 1]]) {
-    const source = frame.blindspot?.[name];
-    const spot = stay(ui, `side:${name}`, blindspotOn(frame, name) ? source || { oem: true } : null);
+    const spot = stay(ui, `side:${name}`, blindspotSeen(ui, name));
     const blinking = !!frame[`${name}Blinker`];
     // 차가 옆에 있다는 사실이 방향지시등보다 먼저다. 사라지는 중에는 방향지시등에 자리를 넘긴다
     const warn = spot && (spot.on || !blinking);

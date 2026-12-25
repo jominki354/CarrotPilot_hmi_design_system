@@ -15,11 +15,11 @@
       <thead><tr><th>자리</th><th>부품</th><th>이유</th></tr></thead>
       <tbody>
         <tr><td>왼쪽 위</td><td><a href="../components/clock.html">시각·날짜</a></td><td>자주 보지 않지만 늘 같은 곳에서 찾습니다.</td></tr>
-        <tr><td>가운데 위</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, 그 아래 <a href="../components/alert.html">경고</a> 와 <a href="../components/auto-signal.html">자동 방향지시등</a></td><td>경고는 도로를 보던 눈에서 가까운 쪽에 둡니다.</td></tr>
+        <tr><td>가운데 위</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, 그 아래 <a href="../components/traffic-light.html">신호등</a>, <a href="../components/alert.html">경고</a> 와 <a href="../components/auto-signal.html">자동 방향지시등</a></td><td>경고는 도로를 보던 눈에서 가까운 쪽에 둡니다.</td></tr>
         <tr><td>오른쪽 위</td><td><a href="../components/device-status.html">기기 상태</a>, <a href="../components/carrot-mark.html">당근</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a></td><td>기기 상태를 한곳에 모읍니다.</td></tr>
         <tr><td>왼쪽 아래</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/drive-mode.html">기어·주행모드</a>, <a href="../components/driver-monitor.html">DM</a></td><td>속도에 관한 것은 모두 여기 있습니다.</td></tr>
         <tr><td>가운데 아래</td><td><a href="../components/lane-guide.html">차로 안내</a>, 바로 위에 <a href="../components/lane-mode.html">lanemode·laneless</a></td><td>내 차가 놓인 차로 바로 아래라 화살표와 실제 차로가 이어집니다.</td></tr>
-        <tr><td>오른쪽 아래</td><td><a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/speed-limit.html">제한속도</a>, <a href="../components/traffic-light.html">신호등</a></td><td>길 안내와 표지판을 묶습니다.</td></tr>
+        <tr><td>오른쪽 아래</td><td><a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/speed-limit.html">제한속도</a></td><td>길 안내와 표지판을 묶습니다.</td></tr>
         <tr><td>도로 위</td><td><a href="../components/path.html">경로</a>, <a href="../components/lane-line.html">차선</a>, <a href="../components/curve-wall.html">커브 벽</a>, <a href="../components/cut-in.html">끼어들기 예고 길</a>, <a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/blindspot.html">BSD</a></td><td>실제 도로 자리에 겹쳐 그립니다.</td></tr>
       </tbody>
     </table>
@@ -77,7 +77,7 @@
       <thead><tr><th>상황</th><th>먼저 하는 일</th><th>그래도 모자라면</th></tr></thead>
       <tbody>
         <tr><td>회전 안내의 마지막 줄이 김</td><td>글자를 {{value.turn-guide.c3.etaSize}}px 에서 {{value.turn-guide.c3.etaMin}}px 으로 줄임</td><td>도착 시각부터 뺍니다.</td></tr>
-        <tr><td>차로가 많아 회전 안내와 가까워짐</td><td>길 이름과 마지막 줄의 폭을 줄임</td><td>차로 폭을 좁힙니다. 표지판과 신호등은 움직이지 않습니다.</td></tr>
+        <tr><td>차로가 많아 회전 안내와 가까워짐</td><td>길 이름과 마지막 줄의 폭을 줄임</td><td>차로 폭을 좁힙니다. 표지판은 움직이지 않습니다.</td></tr>
         <tr><td>세 자리 속도와 차간 막대</td><td>막대를 오른쪽으로 옮김</td><td>옮길 때와 돌아올 때의 기준 속도를 다르게 두어 100 근처에서 왔다 갔다 하지 않습니다.</td></tr>
         <tr><td>C4 경고 문구가 김</td><td>글자를 줄임</td><td>두 줄로 나눕니다.</td></tr>
       </tbody>

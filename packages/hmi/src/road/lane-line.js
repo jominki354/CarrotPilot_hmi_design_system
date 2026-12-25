@@ -36,9 +36,9 @@ function drawOne(ui, scene, { line, index, probability, code, show, lockColor })
     fillPolygon(ctx, polygon, linearFade(ctx, 0, bottom, 0, top, [[0, alpha(ink, near)], [0.68, alpha(ink, near * t.mid)], [1, alpha(ink, t.far * show)]]));
   };
 
-  if (ego && scene.laneMode) {
+  if (ego && scene.laneMode && scene.leaving < 1) {
     const lock = ribbon(half * t.lockScale);
-    paint(lock, verticalRange(lock), lockColor, t.lockAlpha * show);
+    paint(lock, verticalRange(lock), lockColor, t.lockAlpha * show * (1 - scene.leaving));
   }
   // 겹선의 바깥 줄은 늘 실선이고 내 차 반대쪽에 선다
   if (kind.double) {

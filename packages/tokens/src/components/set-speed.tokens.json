@@ -22,30 +22,25 @@
       },
       "glowAlpha": {
         "$type": "number",
-        "$value": 0.85,
+        "$value": 0.7,
         "$description": "값이 바뀐 순간 번지는 빛"
+      },
+      "swell": {
+        "$type": "number",
+        "$value": 1.1,
+        "$description": "바뀐 순간의 크기 배율. 옆의 속도 이유에 닿지 않는 만큼만"
       }
     },
     "c3": {
       "size": {
         "$type": "dimension",
         "$value": "{font.c3.set}"
-      },
-      "swell": {
-        "$type": "number",
-        "$value": 1.75,
-        "$description": "바뀐 순간 가장 커졌을 때의 배율"
       }
     },
     "c4": {
       "size": {
         "$type": "dimension",
         "$value": "{font.c4.set}"
-      },
-      "swell": {
-        "$type": "number",
-        "$value": 1.3,
-        "$description": "바뀐 순간 가장 커졌을 때의 배율. 위에 날짜가 있어 C3 보다 덜 커진다"
       }
     }
   }

@@ -37,6 +37,8 @@
   <h2>규칙</h2>
   <ul>
     <li>방향지시등을 켜지 않아도 나옵니다. 차가 옆에 있는 동안 계속 켜져 있고 깜박이지 않습니다.</li>
+    <li>센서가 잠깐 놓쳐도 0.5초까지는 이어 둡니다. 새로 잡힌 차는 늦추지 않습니다.</li>
+    <li>방향지시등을 켰거나 차선을 옮기는 동안에는 차선 대신 갈 길을 따라 섭니다. 넘어가는 차선에 붙어 있으면 빛이 내 앞을 가로지르고, 차선을 넘는 순간 옆 차선으로 튀기 때문입니다.</li>
     <li>꺼질 때는 {{value.motion.hide}}ms에 걸쳐 옅어집니다.</li>
     <li>글자와 겹치는 곳도 일부를 남깁니다. C3는 {{value.road-layer.c3.blindspot}}, C4는 {{value.road-layer.c4.blindspot}}만큼만 덜어냅니다.</li>
     <li>전체 화면 <a href="alert.html">경고</a>에서도 남습니다. 핸들을 잡고 피할 때 옆차가 있는지 알아야 합니다.</li>
@@ -44,7 +46,7 @@
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>차선 높이의 낮은 빛으로 그치기</li><li>차선이 휘면 빛도 함께 휘기</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>옆 차로를 통째로 색칠하기</li><li>위로 솟은 벽처럼 그려 옆차를 가리기</li><li>옆차까지의 거리를 숫자로 적기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>같은 모양을 초록으로 칠해 다른 뜻으로 쓰기</li><li>옆 차로를 통째로 색칠하기</li><li>위로 솟은 벽처럼 그려 옆차를 가리기</li><li>옆차까지의 거리를 숫자로 적기</li></ul></div>
   </div>
 </section>
 

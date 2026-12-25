@@ -14,6 +14,8 @@ const REACH = 74;
 // 벽 높이에 대한 화살의 아래와 위, 화살 길이 m
 const ARROW = { low: 0.18 / 1.15, high: 1 / 1.15, long: 1.5 };
 
+const OWN_CHANGE = 0.7; // 차선을 옮기며 스스로 만드는 쏠림 m/s². 그만큼은 커브로 보지 않는다
+
 const whole = (points) => points.every(Boolean);
 
 /** 앞으로 x 미터에서의 쏠림. 칸 사이를 이어 읽어야 달리는 동안 벽 높이가 떨리지 않는다 */
@@ -39,7 +41,8 @@ export function drawCurveWall(ui, scene) {
   const open = 1 - smooth((bend - t.sharpest) / t.sharpestOver);
   if (open < 0.03) return;
   const read = readLateral(curve);
-  const power = (x, sign) => smooth((sign * read(x) - t.from) / t.over) * open;
+  const from = t.from + OWN_CHANGE * scene.leaving;
+  const power = (x, sign) => smooth((sign * read(x) - from) / t.over) * open;
   const deep = mixColor(t.floor, t.color, t.floorMix);
   // 벽 높이는 끝까지 같고, 내 차 쪽과 먼 쪽 끝에서 진하기만 서서히 빠진다
   const tip = (x) => smooth((end - x) / Math.min(18, end * 0.4));

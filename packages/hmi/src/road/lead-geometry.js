@@ -6,7 +6,7 @@ import { pointAt } from '../core/geometry.js';
 import { clamp, mix, num } from '../core/number.js';
 import { digitWidth, weight } from '../core/text.js';
 import { layoutSpeedBlock } from '../layout/speed-block.js';
-import { topTextEnd } from '../layout/top-text.js';
+import { roadTop } from '../layout/signal-light.js';
 
 /** 카메라에 보이는 차 뒷면. 아주 가까워도 화면 안에 머문다 */
 export function projectLead(ui, scene, lead, t) {
@@ -42,7 +42,7 @@ function fitBox(ui, scene, raw, t) {
     const bleed = scene.scale;
     const center = ui.screen.height / 2;
     const y = Math.min(raw.y, t.floor);
-    const limit = (topTextEnd(ui) - center) / bleed + center;
+    const limit = (roadTop(ui) - center) / bleed + center;
     return { x: raw.x, y, half: raw.half, top: Math.min(y - t.minHeight, Math.max(limit, y - Math.max(t.minHeight, raw.half * (t.ratio + t.drop)))) };
   }
   const right = scene.view.w - t.rightInset;

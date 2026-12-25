@@ -90,28 +90,28 @@
     "c3": {
       "width": {
         "$type": "dimension",
-        "$value": 62
+        "$value": 192
       },
       "height": {
         "$type": "dimension",
-        "$value": 148
+        "$value": 82
       },
       "lens": {
         "$type": "dimension",
-        "$value": 16.5
+        "$value": 21.5
       },
       "rimWidth": {
         "$type": "dimension",
-        "$value": 2.5
+        "$value": 3
       },
-      "lift": {
+      "gap": {
         "$type": "dimension",
-        "$value": 356,
-        "$description": "표지판 위 고정 자리. CAM 글자까지 비켜선다"
+        "$value": 10,
+        "$description": "위쪽 글자가 끝나는 자리와의 사이"
       },
       "glow": {
         "$type": "dimension",
-        "$value": 118
+        "$value": 150
       },
       "shadowBlur": {
         "$type": "dimension",

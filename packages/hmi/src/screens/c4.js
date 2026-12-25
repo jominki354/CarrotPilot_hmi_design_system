@@ -64,8 +64,8 @@ function drawBody(ui, layer) {
 
   layer('speed-limit', () => drawSpeedLimit(ui));
   layer('speed', () => drawSpeed(ui));
+  layer('set-speed', () => drawSetSpeed(ui)); // 바뀐 순간의 빛이 속도 이유를 덮지 않게 먼저 그린다
   layer('speed-reason', () => drawSpeedReason(ui));
-  layer('set-speed', () => drawSetSpeed(ui)); // 커지는 동안 속도 이유 위에 온다
   layer('drive-mode', () => drawDriveMode(ui));
   layer('gap-bar', () => drawGapBar(ui));
   layer('auto-signal', () => drawAutoSignal(ui));
