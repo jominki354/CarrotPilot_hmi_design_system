@@ -14,7 +14,7 @@ import { speedBlockAreas } from '../layout/speed-block.js';
 import { drawCamera } from '../road/camera.js';
 import { drawPhaseOnScreen, phaseText, phaseX } from '../road/phase-label.js';
 import { drawScrim } from '../road/scrim.js';
-import { drawAlert } from '../safety/alert.js';
+import { drawAlert, drawAlertFrame } from '../safety/alert.js';
 import { drawAutoSignal } from '../safety/auto-signal.js';
 import { drawDriverMonitor } from '../safety/driver-monitor.js';
 import { drawSideLight } from '../safety/side-light.js';
@@ -51,6 +51,7 @@ function drawBody(ui, layer) {
   const cards = layoutNoticeCards(ui);
   const upper = 1 - cards.above;
   layer('side-light', () => drawSideLight(ui, width, height), 1 - cards.full);
+  layer('alert', () => drawAlertFrame(ui, width));
   layer('carrot-mark', () => drawCarrotMark(ui), upper);
   layer('clock', () => drawClock(ui), upper);
   layer('device-status', () => drawDeviceStatus(ui), upper);
@@ -66,7 +67,7 @@ function drawBody(ui, layer) {
   layer('driver-monitor', () => drawDriverMonitor(ui), upper);
   layer('turn-guide', () => drawTurnGuide(ui));
   layer('auto-signal', () => drawAutoSignal(ui));
-  layer('alert', () => drawAlert(ui, width));
+  layer('alert', () => drawAlert(ui));
 }
 
 export function drawC4(ui, layer) {

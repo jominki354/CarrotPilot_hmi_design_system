@@ -22,7 +22,7 @@ import { layoutNoticeCards } from '../layout/notice-cards.js';
 import { speedBlockAreas } from '../layout/speed-block.js';
 import { drawCamera } from '../road/camera.js';
 import { drawScrim } from '../road/scrim.js';
-import { drawAlert } from '../safety/alert.js';
+import { drawAlert, drawAlertFrame } from '../safety/alert.js';
 import { drawAutoSignal } from '../safety/auto-signal.js';
 import { drawDriverMonitor } from '../safety/driver-monitor.js';
 import { drawSideLight } from '../safety/side-light.js';
@@ -89,6 +89,7 @@ export function drawC3(ui, layer) {
   // 빛은 글자 아래에 깔아 글자색이 물들지 않게 한다
   layer('state-glow', () => drawStateGlow(ui), extra);
   layer('side-light', () => drawSideLight(ui, screen.width, screen.height), extra);
+  layer('alert', () => drawAlertFrame(ui, screen.width));
 
   layer('clock', () => drawClock(ui), extra);
   layer('carrot-mark', () => drawCarrotMark(ui), extra);
@@ -113,5 +114,5 @@ export function drawC3(ui, layer) {
   layer('traffic-light', () => drawTrafficLight(ui));
 
   layer('auto-signal', () => drawAutoSignal(ui)); // 경고 뒤에서 내려온다
-  layer('alert', () => drawAlert(ui, screen.width));
+  layer('alert', () => drawAlert(ui));
 }

@@ -30,16 +30,19 @@ function drawTakeoverFrame(ui, alert, width, height, t) {
   ctx.strokeRect(t.frame / 2, t.frame / 2, width - t.frame, height - t.frame);
 }
 
-/** width 는 경고 테두리가 두르는 폭. C4 는 오른쪽 열을 뺀다 */
-export function drawAlert(ui, width) {
+/** 테두리의 빛은 속도와 차로 글자 아래에 깔아 글자색이 물들지 않게 한다. width 는 두르는 폭이고 C4 는 오른쪽 열을 뺀다 */
+export function drawAlertFrame(ui, width) {
   const { ctx, memory } = ui;
-  const { alert, frame } = layoutNoticeCards(ui);
-  if (frame > 0.01) {
-    if (ui.frame.alert) memory.fullAlert = ui.frame.alert;
-    ctx.save();
-    ctx.globalAlpha *= frame;
-    drawTakeoverFrame(ui, memory.fullAlert, width, ui.screen.height, ui.tokens('alert'));
-    ctx.restore();
-  }
+  const { frame } = layoutNoticeCards(ui);
+  if (frame <= 0.01) return;
+  if (ui.frame.alert) memory.fullAlert = ui.frame.alert;
+  ctx.save();
+  ctx.globalAlpha *= frame;
+  drawTakeoverFrame(ui, memory.fullAlert, width, ui.screen.height, ui.tokens('alert'));
+  ctx.restore();
+}
+
+export function drawAlert(ui) {
+  const { alert } = layoutNoticeCards(ui);
   if (alert) drawNoticeCard(ui, alert);
 }
