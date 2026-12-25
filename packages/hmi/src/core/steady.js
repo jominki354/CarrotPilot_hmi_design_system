@@ -55,8 +55,8 @@ function carried(past, step) {
   return moved.at(-1)[0] > 5 ? moved : null;
 }
 
-/** 화면 옆으로 벗어난 정도. 1 이면 보이지 않는 자리다. 크게 굽은 길의 먼 점은 모델도 어림한 것이라 이어 보지 않는다 */
-const unseen = (x, y) => smooth((Math.abs(y) / Math.max(x, 1) - 0.45) / 0.15);
+/** 굽어서 화면 옆으로 벗어난 정도. 1 이면 보이지 않는 자리다. 크게 굽은 길의 먼 점은 모델도 어림한 것이라 이어 보지 않는다 */
+const unseen = (line, i) => smooth((Math.abs(line[i][1] - line[0][1]) / Math.max(line[i][0], 1) - 0.45) / 0.15);
 
 /** 먼 곳만 휘는 회전도 놓치지 않게 새 선을 더 믿는 몫. 선에서 직각으로 잰 차이로 본다 */
 const bending = (line, i, gap) => smooth(((Math.abs(gap) * upright(line, i)) / Math.max(1, line[i][0] * 0.05) - 0.4) / 0.8);
@@ -72,7 +72,7 @@ function upright(line, i) {
 function meanGap(line, guess, from, to) {
   let sum = 0;
   let count = 0;
-  line.forEach(([x, y], i) => { if (x > from && x < to && unseen(x, y) < 1) { sum += (y - guess[i][0]) * upright(line, i); count++; } });
+  line.forEach(([x, y], i) => { if (x > from && x < to && unseen(line, i) < 1) { sum += (y - guess[i][0]) * upright(line, i); count++; } });
   return sum / Math.max(count, 1);
 }
 
@@ -93,7 +93,7 @@ function steadyLine(past, line, step, plan) {
     drift,
     line: line.map(([x, y, z], i) => {
       const [gy, gz] = guess[i];
-      const k = Math.max(gain, x > reach ? 0.6 : 0, most * bending(line, i, y - gy), x > 3 ? unseen(x, y) : 0);
+      const k = Math.max(gain, x > reach ? 0.6 : 0, most * bending(line, i, y - gy), unseen(line, i));
       return [x, gy + (y - gy) * k, gz + (z - gz) * Math.max(CALM, k * 0.6)];
     }),
   };
@@ -132,7 +132,7 @@ function steadyEdge(past, line, std, step) {
     line: line.map(([x, y, z], i) => {
       const [gy, gz] = guess[i];
       const most = (0.25 + Math.max(x, 0) * 0.02) / upright(line, i); // 한 번에 믿는 차이
-      const k = Math.max(far ? 0 : 0.75 * bending(line, i, y - gy), x > 3 ? unseen(x, y) : 0);
+      const k = Math.max(far ? 0 : 0.75 * bending(line, i, y - gy), unseen(line, i));
       return [x, gy + mix(clamp(y - gy, -most, most) * gain, y - gy, k), gz + clamp(z - gz, -0.3, 0.3) * CALM];
     }),
   };
