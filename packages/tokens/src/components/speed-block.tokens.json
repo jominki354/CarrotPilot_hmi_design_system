@@ -14,10 +14,15 @@
         "$value": 86,
         "$description": "맨 아랫줄에서 현재속도까지"
       },
-      "lift": {
+      "side": {
         "$type": "dimension",
-        "$value": 44,
-        "$description": "현재속도에서 설정속도까지"
+        "$value": 28,
+        "$description": "현재속도에서 설정속도까지 옆으로 띄우는 폭"
+      },
+      "stack": {
+        "$type": "dimension",
+        "$value": 20,
+        "$description": "설정속도와 바로 위 속도 이유 사이"
       }
     },
     "c4": {
@@ -35,7 +40,8 @@
       },
       "lift": {
         "$type": "dimension",
-        "$value": 12
+        "$value": 12,
+        "$description": "현재속도에서 설정속도까지"
       },
       "liftBase": {
         "$type": "dimension",

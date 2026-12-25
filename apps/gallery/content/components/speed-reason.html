@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>속도 이유</h1>
-  <p class="doc-lead">차가 설정속도와 다르게 달리면 운전자는 왜 그런지부터 궁금해합니다. 설정속도 바로 오른쪽에 이유 한 마디와 지금 따르는 속도를 적습니다.</p>
+  <p class="doc-lead">차가 설정속도와 다르게 달리면 운전자는 왜 그런지부터 궁금해합니다. C3 는 설정속도 바로 위, C4 는 바로 오른쪽에 이유 한 마디와 지금 따르는 속도를 적습니다.</p>
   {{component:speed-reason}}
 </header>
 
@@ -45,7 +45,7 @@
   <ol class="doc-steps">
     <li><strong>이유</strong>: 레거시 표기 그대로의 짧은 영어 한 마디입니다.</li>
     <li><strong>속도</strong>: 지금 따르는 속도를 반올림해 뒤에 붙입니다. 받은 속도가 없으면 이유만 적습니다.</li>
-    <li><strong>크기와 자리</strong>: C3 {{value.speed-reason.c3.size}}px, C4 {{value.speed-reason.c4.size}}px. 설정속도와 아래쪽을 맞추고 오른쪽으로 C3 {{value.speed-reason.c3.gap}}px, C4 {{value.speed-reason.c4.gap}}px 띄웁니다.</li>
+    <li><strong>크기와 자리</strong>: C3 {{value.speed-reason.c3.size}}px, C4 {{value.speed-reason.c4.size}}px. C3 는 설정속도와 왼쪽을 맞춰 {{value.speed-block.c3.stack}}px 위에 붙입니다. 긴 이유는 칸 폭에 맞춰 조금 줄입니다. C4 는 설정속도와 아래쪽을 맞추고 오른쪽으로 {{value.speed-reason.c4.gap}}px 띄웁니다.</li>
   </ol>
 </section>
 
@@ -57,7 +57,7 @@
     <li>C3에서는 {{value.motion.show}}ms 동안 나타나고 {{value.motion.hide}}ms 동안 사라집니다. 첫 장면부터 읽히는 진하기로 시작합니다.</li>
     <li>C4는 폭이 좁아 <a href="auto-signal.html">자동 방향지시등</a> 문구가 있는 동안 자리를 내줍니다.</li>
   </ul>
-  <div class="doc-callout"><strong>주행모드와 다릅니다.</strong> <code>eco</code> 는 지금 목표 속도를 조절하는 이유이고, 현재속도 옆이나 맨 아랫줄의 연비는 운전자가 고른 <a href="drive-mode.html">주행모드</a>입니다. 뜻이 달라 자리를 나눕니다.</div>
+  <div class="doc-callout"><strong>주행모드와 다릅니다.</strong> <code>eco</code> 는 지금 목표 속도를 조절하는 이유이고, 맨 아랫줄의 연비는 운전자가 고른 <a href="drive-mode.html">주행모드</a>입니다. 뜻이 달라 자리를 나눕니다.</div>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>설정속도 옆에 이유와 속도를 한 덩어리로</li><li>이유가 없으면 아무것도 적지 않기</li></ul></div>
     <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li><code>vturn</code> 이나 <code>cam</code> 을 번역하거나 대문자로 바꾸기</li><li>이유를 두 개 이상 나란히 적기</li><li>감속할 때 위험색 쓰기</li></ul></div>

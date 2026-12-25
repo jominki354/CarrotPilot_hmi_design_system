@@ -14,7 +14,7 @@
       },
       "lift": {
         "$type": "dimension",
-        "$value": 412
+        "$value": 276
       },
       "maxWidth": {
         "$type": "dimension",

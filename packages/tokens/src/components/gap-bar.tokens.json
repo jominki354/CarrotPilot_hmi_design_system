@@ -34,7 +34,7 @@
       "offset": {
         "$type": "dimension",
         "$value": 24,
-        "$description": "현재속도 오른쪽으로 띄우는 폭"
+        "$description": "설정속도 칸 오른쪽으로 띄우는 폭"
       },
       "radius": {
         "$type": "dimension",

@@ -16,7 +16,7 @@ export const setSpeedMeta = {
 };
 
 const HEAD_START = 50; // 바뀐 첫 프레임부터 새 숫자가 보이게(ms)
-const TRAVEL = 0.5; // 미끄러져 오는 거리. 글자 크기 대비
+const TRAVEL = 0.3; // 미끄러져 오는 거리. 글자 크기 대비. 바로 위 속도 이유에 닿지 않는 만큼
 
 /** 들어오는 방향. 1 이면 올렸다 */
 function follow(ui, text) {

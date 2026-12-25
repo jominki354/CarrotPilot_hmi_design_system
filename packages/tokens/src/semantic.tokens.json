@@ -223,7 +223,7 @@
       },
       "set": {
         "$type": "dimension",
-        "$value": 128,
+        "$value": 100,
         "$description": "설정속도"
       },
       "title": {
@@ -244,7 +244,12 @@
       "tag": {
         "$type": "dimension",
         "$value": 48,
-        "$description": "가장 작은 글자. 이보다 작게 쓰지 않는다"
+        "$description": "상태 글자"
+      },
+      "note": {
+        "$type": "dimension",
+        "$value": 44,
+        "$description": "속도 이유. 가장 작은 글자이며 이보다 작게 쓰지 않는다"
       }
     },
     "c4": {

@@ -23,8 +23,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": 26,
-        "$description": "차간 막대에서 띄우는 폭"
+        "$value": 18
       }
     },
     "c4": {

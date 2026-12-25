@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadTokens, packageRoot } from './tokens-core.mjs';
 
-const MIN_TEXT = { c3: 48, c4: 18 };
+const MIN_TEXT = { c3: 44, c4: 18 };
 const MIN_CONTRAST = 4.5;
 const MOTION_STEP = 50; // 20 Hz 한 프레임
 

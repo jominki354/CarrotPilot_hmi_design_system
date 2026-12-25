@@ -15,12 +15,7 @@
     "c3": {
       "size": {
         "$type": "dimension",
-        "$value": "{font.c3.sub}"
-      },
-      "gap": {
-        "$type": "dimension",
-        "$value": 30,
-        "$description": "설정속도에서 띄우는 폭"
+        "$value": "{font.c3.note}"
       }
     },
     "c4": {
