@@ -66,15 +66,35 @@
         "$value": 0.75,
         "$description": "첫 줄을 줄이는 한계. 더 길면 두 줄로 나눈다"
       },
+      "show": {
+        "$type": "duration",
+        "$value": 400,
+        "$description": "제자리까지 내려오는 시간. 위험은 그 절반"
+      },
+      "hide": {
+        "$type": "duration",
+        "$value": 300,
+        "$description": "위로 나가는 시간"
+      },
+      "turn": {
+        "$type": "duration",
+        "$value": 300,
+        "$description": "떠 있는 동안 내용이나 자리가 바뀌는 시간"
+      },
+      "hold": {
+        "$type": "duration",
+        "$value": 500,
+        "$description": "경고가 끊겨도 이만큼은 그대로 둔다. 잠깐 끊긴 것이 다시 내려오지 않는다"
+      },
       "fold": {
         "$type": "duration",
-        "$value": 4000,
-        "$description": "안내가 이보다 오래 가면 한 줄로 접는다"
+        "$value": 8000,
+        "$description": "안내가 이보다 오래 가면 한 줄로 접는다. 5초짜리 시작 안내는 접히지 않는다"
       },
-      "again": {
+      "remember": {
         "$type": "duration",
-        "$value": 1000,
-        "$description": "같은 문구가 이 안에 돌아오면 다시 내려오지 않는다"
+        "$value": 10000,
+        "$description": "접힌 안내가 다른 경고에 밀렸다가 이 안에 돌아오면 접힌 채로 뜬다"
       }
     },
     "c3": {

@@ -35,7 +35,6 @@ export function drawAlertFrame(ui, width) {
   const { ctx, memory } = ui;
   const { frame } = layoutNoticeCards(ui);
   if (frame <= 0.01) return;
-  if (ui.frame.alert) memory.fullAlert = ui.frame.alert;
   ctx.save();
   ctx.globalAlpha *= frame;
   drawTakeoverFrame(ui, memory.fullAlert, width, ui.screen.height, ui.tokens('alert'));

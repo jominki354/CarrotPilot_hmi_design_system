@@ -12,6 +12,7 @@ export function drawNoticeCard(ui, card) {
   const [from, to] = [card.wasDanger, card.danger].map((danger) => (danger ? [t.danger, t.dangerAlpha] : [t.body, t.bodyAlpha]));
   const radius = Math.min(t.radius, h / 2);
   ctx.save();
+  ctx.globalAlpha *= card.alpha;
   ctx.translate(0, -(1 - card.slide) * (y + h + t.shadowBlur));
   ctx.save();
   ctx.shadowColor = alpha(ui.color.scrim, t.shadowAlpha);
@@ -21,16 +22,17 @@ export function drawNoticeCard(ui, card) {
   ctx.restore();
   strokeRounded(ctx, x, y, w, h, radius, alpha(t.rim, t.rimAlpha), t.rimWidth);
 
-  ctx.globalAlpha *= card.ink; // 접힐 때만 글자가 서서히 또렷해진다. 급해질 때는 첫 화면부터 또렷하다
+  ctx.globalAlpha *= card.ink;
   const center = x + w / 2 + (card.side / 2) * (card.iconRight ? -1 : 1);
   if (card.icon) {
-    const inset = (w - card.w0) / 2 + card.pad + card.picture / 2;
-    drawCardFigure(ctx, card.icon, card.iconRight ? x + w - inset : x + inset, y + h / 2, card.picture / 2, card.color);
+    const fromMiddle = (card.wide - card.picture) / 2;
+    drawCardFigure(ctx, card.icon, x + w / 2 + fromMiddle * (card.iconRight ? 1 : -1), y + h / 2, card.picture / 2, card.color);
   }
   let top = y + (h - card.tall) / 2;
   for (const row of card.rows) {
     const line = row.size * t.line;
-    drawText(ui, row.text, center, top + line / 2 + row.size * 0.364, { size: row.size, weight: row.weight, color: row.first ? card.color : card.subColor, align: 'center', plain: true });
+    // 숫자의 폭이 바뀌어도 앞 글자가 밀리지 않게 왼쪽을 붙인다
+    drawText(ui, row.text, center - row.wide / 2, top + line / 2 + row.size * 0.364, { size: row.size, weight: row.weight, color: row.first ? card.color : card.subColor, plain: true });
     top += line;
   }
   ctx.restore();

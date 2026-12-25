@@ -69,9 +69,9 @@
     <table class="doc-table">
       <thead><tr><th>기준</th><th>값</th><th>이유</th></tr></thead>
       <tbody>
-        <tr><td>나타남</td><td>{{value.motion.show}}ms, 위험은 그 절반</td><td>위에서 내려와 옆눈으로도 새 소식인 줄 압니다.</td></tr>
-        <tr><td>단계가 오름</td><td>{{value.motion.roll}}ms</td><td>같은 카드가 제자리에서 커져 한 가지 일로 이어집니다.</td></tr>
-        <tr><td>사라짐</td><td>{{value.motion.hide}}ms</td><td>올라가는 동안 비켜 있던 정보가 돌아옵니다.</td></tr>
+        <tr><td>나타남</td><td>{{value.notice-card.common.show}}ms, 위험은 그 절반</td><td>위에서 내려와 옆눈으로도 새 소식인 줄 압니다.</td></tr>
+        <tr><td>단계가 오름</td><td>{{value.notice-card.common.turn}}ms</td><td>같은 카드가 제자리에서 커져 한 가지 일로 이어집니다.</td></tr>
+        <tr><td>사라짐</td><td>끊긴 지 {{value.notice-card.common.hold}}ms 뒤부터 {{value.notice-card.common.hide}}ms</td><td>잠깐 끊긴 경고가 여러 번 내려오지 않습니다. 올라가는 동안 비켜 있던 정보가 돌아옵니다.</td></tr>
         <tr><td>접힘</td><td>안내만 {{value.notice-card.common.fold}}ms 뒤</td><td>몇 분씩 가는 안내가 상태 줄을 막지 않습니다.</td></tr>
         <tr><td>테두리 두께</td><td>C3 {{value.alert.c3.frame}}px, C4 {{value.alert.c4.frame}}px</td><td>색을 못 봐도 네 변의 굵은 선으로 압니다.</td></tr>
         <tr><td>안쪽 번짐</td><td>C3 {{value.alert.c3.reach}}px, C4 {{value.alert.c4.reach}}px</td><td>테두리가 카드까지 이어져 하나로 보입니다.</td></tr>

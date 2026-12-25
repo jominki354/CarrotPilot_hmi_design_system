@@ -41,6 +41,12 @@ export function measureNumber(ctx, value, size, fontWeight) {
   return [...String(value)].reduce((sum, ch) => sum + (/[0-9]/.test(ch) ? digitWidth(ctx, size, fontWeight) : measureText(ctx, ch, size, fontWeight)), 0);
 }
 
+/** 이어 쓴 글의 폭. 숫자만 한 칸씩 잡아 값이 바뀌어도 폭이 같다 */
+export function measureSteady(ctx, value, size, fontWeight) {
+  const digits = String(value).match(/[0-9]/g) || [];
+  return digits.reduce((sum, digit) => sum + digitWidth(ctx, size, fontWeight) - measureText(ctx, digit, size, fontWeight), measureText(ctx, value, size, fontWeight));
+}
+
 /** 외곽선 한쪽 두께. 뒤가 하얄수록 조금 두껍다 */
 export function outlineWidth(ui, size) {
   const o = outline[ui.device];

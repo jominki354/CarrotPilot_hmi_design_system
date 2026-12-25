@@ -75,10 +75,10 @@
 <section class="doc-section">
   <h2>움직임</h2>
   <ul>
-    <li>{{value.motion.show}}ms에 내려오고 {{value.motion.hide}}ms에 올라갑니다. 위험은 두 배 빠르게 내려옵니다.</li>
-    <li>떠 있는 동안 단계나 문구가 바뀌면 다시 내려오지 않고 제자리에서 {{value.motion.roll}}ms 동안 커지거나 줄어듭니다. 숫자만 바뀌면 움직이지 않습니다.</li>
-    <li>안내가 {{value.notice-card.common.fold}}ms보다 오래 가면 상태 줄 아래 한 줄로 접습니다. 비켜 있던 정보가 돌아옵니다. 주의와 위험은 접지 않습니다.</li>
-    <li>같은 문구가 {{value.notice-card.common.again}}ms 안에 돌아오면 바로 제자리에 놓습니다.</li>
+    <li>한 번만 내려옵니다. {{value.notice-card.common.show}}ms에 내려오고 {{value.notice-card.common.hide}}ms에 올라갑니다. 위험은 두 배 빠르게 내려옵니다.</li>
+    <li>떠 있는 동안 단계나 문구가 바뀌면 판은 제자리에서 {{value.notice-card.common.turn}}ms 동안 커지거나 줄고, 앞의 글자가 옅어진 뒤 새 글자가 또렷해집니다. 위험은 첫 화면부터 또렷합니다. 숫자만 바뀌면 판도 앞 글자도 움직이지 않습니다.</li>
+    <li>안내가 {{value.notice-card.common.fold}}ms보다 오래 가면 상태 줄 아래 한 줄로 접습니다. 옮겨 가지 않고 큰 카드가 옅어진 자리에 상태 줄이, 작은 자리에 한 줄이 나타납니다. 다른 경고에 밀렸다가 {{value.notice-card.common.remember}}ms 안에 돌아오면 접힌 채로 뜹니다. 주의와 위험은 접지 않습니다.</li>
+    <li>경고가 끊겨도 {{value.notice-card.common.hold}}ms 동안은 그대로 둡니다. 그 안에 돌아오거나 다른 경고가 오면 카드는 올라가지 않습니다.</li>
   </ul>
 </section>
 
