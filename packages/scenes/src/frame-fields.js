@@ -4,7 +4,7 @@ export const FRAME_FIELDS = [
   't', 'started', 'ignition', 'engaged', 'state', 'latActive', 'longActive', 'engageable', 'experimentalMode',
   // 속도와 운전 조작
   'speedKph', 'setSpeedKph', 'vEgoMps', 'gear', 'steeringAngleDeg', 'steeringPressed',
-  'leftBlinker', 'rightBlinker', 'laneChanging', 'brakeLights', 'brakeHoldActive', 'softHoldActive',
+  'leftBlinker', 'rightBlinker', 'brakeLights', 'brakeHoldActive', 'softHoldActive',
   'carrotCruise', 'drivingMode', 'gap', 'tFollowM',
   // 사각지대
   'leftBlindspot', 'rightBlindspot', 'blindspot',
