@@ -66,21 +66,22 @@ function middleAt({ left, right }, y) {
 }
 
 const BOARD = 300; // 눕히기 전 판의 폭
+const ENDS = [640, 1700]; // 길이 이만큼 왼쪽이나 오른쪽으로 가면 속도와 표지판에 닿으므로 80px 에 걸쳐 사라진다
 
 /** C3: 얼마나 쏠렸는지 숫자와 눈금으로. 길 안에 옅게 눕혀 앞차 거리 아래 빈자리에 놓는다 */
 export function drawDriftGauge(ui, scene) {
   if (!ui.big || !scene.drift || !scene.surface) return;
-  const { view, projection, path, drift, lead } = scene;
+  const { view, drift, lead } = scene;
   const t = ui.tokens('tire-trajectory');
-  const base = projection.mapToScreen(4.5, +path[0][1], +path[0][2] + ui.tokens('path').lift);
-  if (!base) return;
   const dock = layoutLaneDock(ui);
-  const wanted = clamp(base.y - 10, 740, view.h - 188);
+  const wanted = view.h - 188;
   const lowest = dock.labelY - view.y - (dock.count ? 76 : 92);
   const y = lead.textBottom > 0 ? Math.max(wanted, lead.textBottom + 62) : wanted;
   if (y > lowest + 4) return;
   const bottom = Math.min(y, lowest) + 22;
-  const x = clamp(middleAt(scene.surface, bottom), 760, view.w - 760);
+  const x = middleAt(scene.surface, bottom);
+  const shown = 1 - Math.max(ENDS[0] - x, x - ENDS[1], 0) / 80;
+  if (shown <= 0) return;
   const width = 176;
   const spot = claimSpot(scene.taken, { x: x - width / 2, y: bottom - t.labelHeight, w: width, h: t.labelHeight, gap: 8, top: 680, bottom: lowest, step: 1 });
   if (!spot) return;
@@ -88,7 +89,7 @@ export function drawDriftGauge(ui, scene) {
   const text = `${direction} ${Math.abs(drift.drift).toFixed(2)}m`;
   const place = { middle: Math.round(spot.x + width / 2), top: Math.round(spot.y), tall: t.labelHeight, far: 1, near: 1 };
   ui.ctx.save();
-  ui.ctx.globalAlpha *= t.labelAlpha;
+  ui.ctx.globalAlpha *= t.labelAlpha * shown;
   drawLaid(ui, 'drift', [BOARD, t.labelDepth], place, (ctx) => {
     const [cx, barY] = [BOARD / 2, t.labelBase + 16];
     drawText({ ...ui, ctx }, text, cx, t.labelBase, { size: t.labelSize, color: t.color, align: 'center' });
