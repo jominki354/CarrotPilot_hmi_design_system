@@ -71,8 +71,9 @@ export function lingering(ui, key, on, hold, fade) {
   const id = `linger:${key}`;
   const m = memory[id];
   const dt = m ? time - m.time : 9;
-  const last = on || !m ? (on ? time : -99) : m.last;
-  const k = !m || jumped(dt) ? (on ? 1 : 0) : clamp(m.k + ((time - last <= hold ? 1 : -1) * Math.max(0, dt)) / fade, 0, 1);
+  const fresh = !m || jumped(dt);
+  const last = on || fresh ? (on ? time : -99) : m.last;
+  const k = fresh ? (on ? 1 : 0) : clamp(m.k + ((time - last <= hold ? 1 : -1) * Math.max(0, dt)) / fade, 0, 1);
   memory[id] = { time, last, k };
   return k * k * (3 - 2 * k);
 }
