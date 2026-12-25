@@ -452,12 +452,12 @@
     "roll": {
       "$type": "duration",
       "$value": 200,
-      "$description": "바뀐 숫자가 굴러 들어오는 시간"
+      "$description": "바뀐 숫자가 들어오는 시간"
     },
     "settle": {
       "$type": "duration",
       "$value": 450,
-      "$description": "바뀐 숫자의 크기와 빛이 가라앉는 시간. 기존 화면과 같은 빠르기"
+      "$description": "바뀐 숫자의 빛이 가라앉는 시간. 기존 화면과 같은 빠르기"
     },
     "step": {
       "$type": "duration",

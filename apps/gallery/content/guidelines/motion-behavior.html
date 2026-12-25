@@ -35,7 +35,7 @@
     <table class="doc-table">
       <thead><tr><th>부품</th><th>움직임</th><th>시간</th></tr></thead>
       <tbody>
-        <tr><td><a href="../components/set-speed.html">설정속도</a></td><td>새 숫자가 제자리에서 굴러 들어옴. 뒤의 빛은 함께 났다 식음</td><td>{{value.motion.roll}} · {{value.motion.settle}}ms</td></tr>
+        <tr><td><a href="../components/set-speed.html">설정속도</a></td><td>새 숫자가 제자리로 미끄러져 들어옴. 뒤의 빛은 함께 났다 식음</td><td>{{value.motion.roll}} · {{value.motion.settle}}ms</td></tr>
         <tr><td><a href="../components/lane-mode.html">lanemode·laneless</a></td><td><code>laneless</code> 와 <code>lanemode</code> 가 바뀔 때 따라가는 두 선의 빛이 식음</td><td>{{value.motion.change}}ms</td></tr>
         <tr><td><a href="../components/traffic-light.html">신호등</a></td><td>앞의 색이 다 꺼진 뒤 새 색이 켜짐</td><td>{{value.traffic-light.common.fade}}ms</td></tr>
         <tr><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td><td>켜진 항목의 빛이 한 번</td><td>{{value.motion.on}}ms</td></tr>
@@ -76,7 +76,7 @@
   <ul>
     <li>켜짐과 꺼짐에 같은 방향의 움직임을 쓰지 않습니다.</li>
     <li>글자를 옆에서 밀어 넣거나 위에서 떨어뜨리지 않습니다.</li>
-    <li>한 부품에 두 가지 움직임을 겹치지 않습니다. 설정속도의 구르기와 빛은 한 번의 바뀜을 함께 알리는 것이라 예외로 둡니다.</li>
+    <li>한 부품에 두 가지 움직임을 겹치지 않습니다. 설정속도의 밀려오기와 빛은 한 번의 바뀜을 함께 알리는 것이라 예외로 둡니다.</li>
     <li>경고를 돋보이게 하려고 흔들지 않습니다.</li>
   </ul>
 </section>

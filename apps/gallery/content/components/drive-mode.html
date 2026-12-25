@@ -1,14 +1,14 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>기어·주행모드</h1>
-  <p class="doc-lead">왼쪽 아래 맨 아랫줄입니다. 지금 들어간 기어와 운전자가 고른 주행모드를 적습니다. 자주 바뀌지 않는 값이라 속도보다 작고 조용합니다.</p>
+  <p class="doc-lead">지금 들어간 기어와 운전자가 고른 주행모드를 왼쪽 아래에 적습니다. C3는 주행모드가 차간 막대 바로 옆에, 기어가 맨 아랫줄에 있고 C4는 둘 다 맨 아랫줄에 있습니다. 자주 바뀌지 않는 값이라 속도보다 작고 조용합니다.</p>
   {{component:drive-mode}}
 </header>
 
 <section class="doc-section">
   <h2>예시</h2>
   <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="drive-mode speed set-speed speed-reason gap-bar" data-crop="0 560 1040 520">
-    <figcaption>맨 아랫줄 왼쪽의 기어와 주행모드. 설정속도 옆의 <code>eco</code> 는 <a href="speed-reason.html">속도 이유</a>이며 주행모드가 아닙니다.</figcaption>
+    <figcaption>현재속도 옆의 주행모드와 맨 아랫줄의 기어. 설정속도 옆의 <code>eco</code> 는 <a href="speed-reason.html">속도 이유</a>이며 주행모드가 아닙니다.</figcaption>
   </figure>
 </section>
 
@@ -40,7 +40,7 @@
       </tbody>
     </table>
   </div>
-  <p>C3에서는 이 줄 오른쪽에 <a href="driver-monitor.html">DM</a>이, C4에서는 차간 막대가 이어집니다.</p>
+  <p>C3의 주행모드는 현재속도 숫자의 위쪽에 맞추고 차간 막대에서 {{value.drive-mode.c3.gap}}px 띄웁니다. 차간 막대가 없으면 그 자리로 당깁니다. 기어 오른쪽에는 DM이 이어집니다. C4에서는 기어, 주행모드, 차간 막대가 한 줄에 이어집니다.</p>
 </section>
 
 <section class="doc-section">

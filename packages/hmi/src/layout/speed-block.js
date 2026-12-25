@@ -1,7 +1,7 @@
 /*
  * 왼쪽 아래 속도 묶음. 현재속도·설정속도·속도 이유·기어·차간·DM 의 자리를 한 번에 정한다.
- * C3  설정속도와 이유 / 현재속도와 세로 차간 막대 / 기어·주행모드·DM
- * C4  같은 순서에 차간 막대만 맨 아랫줄로 눕힌다
+ * C3  설정속도와 이유 / 현재속도와 세로 차간 막대, 그 옆 위쪽에 주행모드 / 기어·DM
+ * C4  설정속도와 이유 / 현재속도 / 기어·주행모드·눕힌 차간 막대
  */
 import { digitWidth, measureText, weight } from '../core/text.js';
 import { num } from '../core/number.js';
@@ -45,14 +45,19 @@ export function layoutSpeedBlock(ui) {
 
   const gearText = frame.gear || 'D';
   const gear = { text: gearText, x, y: baseline, size: modeT.size, w: measureText(ctx, gearText, modeT.size, weight.value) };
+  const side = x + slots * digitWidth(ctx, speedT.size, weight.value) + gapT.offset; // 현재속도 바로 오른쪽
+  const hasGap = frame.gap != null;
   const modeInfo = driveMode(ui);
-  const mode = modeInfo && { ...modeInfo, x: x + gear.w + modeT.gap, y: baseline, size: modeT.size, w: measureText(ctx, modeInfo.label, modeT.size, weight.text) };
-  const rowEnd = mode ? mode.x + mode.w : gear.x + gear.w;
+  const modeAt = big
+    ? { x: hasGap ? side + gapT.width + modeT.gap : side, y: speedY - cap(speedT.size) + cap(modeT.size) }
+    : { x: x + gear.w + modeT.gap, y: baseline };
+  const mode = modeInfo && { ...modeInfo, ...modeAt, size: modeT.size, w: measureText(ctx, modeInfo.label, modeT.size, weight.text) };
+  const rowEnd = mode && !big ? mode.x + mode.w : gear.x + gear.w;
 
   let gap = null;
-  if (frame.gap != null) {
+  if (hasGap) {
     gap = big
-      ? { vertical: true, x: x + slots * digitWidth(ctx, speedT.size, weight.value) + gapT.offset, y: speedY - cap(speedT.size), w: gapT.width, h: cap(speedT.size) }
+      ? { vertical: true, x: side, y: speedY - cap(speedT.size), w: gapT.width, h: cap(speedT.size) }
       : { vertical: false, x: rowEnd + gapT.offset, y: baseline - cap(modeT.size) / 2 - gapT.height / 2, w: gapT.width * 4 + gapT.gap * 3, h: gapT.height };
   }
 

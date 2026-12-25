@@ -3,7 +3,7 @@ import { layoutSpeedBlock } from '../layout/speed-block.js';
 
 export const driveModeMeta = {
   id: 'drive-mode', name: '기어·주행모드', group: 'drive', devices: ['c3', 'c4'], tokens: ['drive-mode', 'speed-block'],
-  summary: '맨 아랫줄의 기어(D)와 주행모드(연비·안전·일반·고속). 속도 이유와는 자리를 나눕니다.',
+  summary: '기어(D)와 주행모드(연비·안전·일반·고속). C3 는 주행모드가 차간 막대 옆에, 기어가 맨 아랫줄에 있고 C4 는 둘 다 맨 아랫줄에 있습니다.',
 };
 
 export function drawDriveMode(ui) {

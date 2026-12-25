@@ -97,8 +97,8 @@ export function drawC3(ui, layer) {
 
   layer('junction-badge', () => drawJunctionBadge(ui));
   layer('driver-monitor', () => drawDriverMonitor(ui));
+  layer('set-speed', () => drawSetSpeed(ui)); // 바뀐 순간의 빛이 옆의 글자를 덮지 않게 먼저 그린다
   layer('speed', () => drawSpeed(ui));
-  layer('set-speed', () => drawSetSpeed(ui)); // 바뀐 순간의 빛이 속도 이유를 덮지 않게 먼저 그린다
   layer('speed-reason', () => drawSpeedReason(ui));
   layer('drive-mode', () => drawDriveMode(ui));
   layer('gap-bar', () => drawGapBar(ui));

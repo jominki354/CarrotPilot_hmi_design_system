@@ -24,11 +24,6 @@
         "$type": "number",
         "$value": 0.7,
         "$description": "값이 바뀐 순간 번지는 빛"
-      },
-      "swell": {
-        "$type": "number",
-        "$value": 1.1,
-        "$description": "바뀐 순간의 크기 배율. 옆의 속도 이유에 닿지 않는 만큼만"
       }
     },
     "c3": {

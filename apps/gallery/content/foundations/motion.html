@@ -16,7 +16,7 @@
         <tr><td><code>motion.on</code></td><td>{{value.motion.on}}ms</td><td>켜질 때 빛이 한 번 흐름</td></tr>
         <tr><td><code>motion.off</code></td><td>{{value.motion.off}}ms</td><td>꺼질 때 빛이 한 번 모임</td></tr>
         <tr><td><code>motion.change</code></td><td>{{value.motion.change}}ms</td><td>값이 바뀐 자리의 빛이 식음</td></tr>
-        <tr><td><code>motion.roll</code></td><td>{{value.motion.roll}}ms</td><td>바뀐 설정속도가 굴러 들어옴</td></tr>
+        <tr><td><code>motion.roll</code></td><td>{{value.motion.roll}}ms</td><td>바뀐 설정속도가 미끄러져 들어옴</td></tr>
         <tr><td><code>motion.settle</code></td><td>{{value.motion.settle}}ms</td><td>바뀐 설정속도의 크기와 빛이 가라앉음</td></tr>
         <tr><td><code>motion.step</code></td><td>{{value.motion.step}}ms</td><td>화면 한 번 갱신. 위의 시간은 모두 이 값으로 나누어떨어집니다.</td></tr>
         <tr><td><code>motion.gap</code></td><td>{{value.motion.gap}}ms</td><td>화면이 이보다 오래 끊기면 움직임을 건너뛰고 끝난 상태를 보여 줌</td></tr>
@@ -54,7 +54,7 @@
         <tr><td>나타남과 사라짐</td><td>진하기만 바뀝니다. 읽을 글자의 자리는 옮기지 않습니다.</td><td><a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
         <tr><td>흐름</td><td>빛이 정해진 방향으로 한 번 지나갑니다.</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a>, <a href="../components/path.html">경로</a>, <a href="../components/blindspot.html">BSD</a></td></tr>
         <tr><td>값 바뀜</td><td>바뀐 자리의 빛이 식습니다.</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, <a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
-        <tr><td>구르기</td><td>새 숫자가 제자리에서 앞의 숫자를 밀어내며 들어옵니다. 올리면 위로, 내리면 아래로 구릅니다.</td><td><a href="../components/set-speed.html">설정속도</a> 하나</td></tr>
+        <tr><td>밀려오기</td><td>새 숫자가 제자리로 미끄러져 들어옵니다. 올리면 위로, 내리면 아래로 옵니다. 앞의 숫자는 바로 사라집니다.</td><td><a href="../components/set-speed.html">설정속도</a> 하나</td></tr>
         <tr><td>되풀이</td><td>켜져 있는 동안 이어지는 빛. 넷뿐입니다.</td><td><a href="../components/side-light.html">옆빛</a> 의 방향지시등, <a href="../components/lead-box.html">앞차 박스</a> 둘레의 숨쉬는 옅은 빛, <a href="../components/cut-in.html">끼어들기 예고 길</a> 을 따라 흐르는 빛, <a href="../components/clock.html">녹화 점</a> 둘레의 숨쉬는 빛</td></tr>
         <tr><td>따라가기</td><td>위치나 진하기가 갑자기 뛰지 않습니다.</td><td><a href="../components/lead-box.html">앞차 박스</a> 의 자리, <a href="../components/path.html">경로</a> 의 끝, <a href="../components/follow-line.html">TF</a> 의 자리, <a href="../components/road-edge.html">도로 경계</a> 의 진하기, <a href="../guidelines/outside-light.html">밖의 밝기</a></td></tr>
       </tbody>
