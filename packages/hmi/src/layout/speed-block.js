@@ -7,6 +7,7 @@ import { digitWidth, measureText, weight } from '../core/text.js';
 import { num } from '../core/number.js';
 import { driveColor, hasSetSpeed, hysteresis } from '../core/state.js';
 import { monitorState, monitorWord } from './monitor-word.js';
+import { layoutNoticeCards } from './notice-cards.js';
 import { driveMode, speedReason } from './speed-words.js';
 
 /** 100 근처에서 칸 수가 오락가락하지 않게 99.5 에 넓히고 94.5 아래에서 좁힌다 */
@@ -49,8 +50,8 @@ export function layoutSpeedBlock(ui) {
     const size = w > sideW ? Math.floor((reasonT.size * sideW) / w / 2) * 2 : reasonT.size;
     return { x: sideX, y: setY - cap(setT.size) - block.stack, size, w: (w * size) / reasonT.size };
   };
-  // C4 는 좁아서 자동 방향지시등 안내가 뜨는 동안 이유가 자리를 내준다
-  const why = !big && frame.indicator?.text1 ? null : speedReason(ui);
+  // C4 는 좁아서 작은 카드가 뜨는 동안 이유가 자리를 내준다
+  const why = !big && layoutNoticeCards(ui).small ? null : speedReason(ui);
   const reason = why && { ...why, ...reasonAt(why.text) };
 
   const gearText = frame.gear || 'D';

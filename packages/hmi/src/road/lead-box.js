@@ -105,23 +105,21 @@ export function drawLeadBox(ui, scene) {
   const x = big ? box.x : compactDigitX(ui, scene, box, y, width, size);
   Object.assign(scene.lead, { drawn: true, x, y: box.y, top: box.top, half: box.half, size, textBottom: y });
 
-  if (!scene.yielding) {
-    const grip = lock.p !== null && lock.on ? Math.pow(1 - clamp(lock.p * 2, 0, 1), 3) * t.grip : 0; // 처음 잡을 때 바깥에서 한 번 조인다
-    const danger = level === 'danger';
-    const areas = scene.areas.length && overlaps(ui, box, scene.areas) ? scene.areas : [];
-    drawThinned(ui, areas, ui.tokens('road-layer').lead, [], () => {
-      ui.ctx.save();
-      ui.ctx.globalAlpha *= presence({ on: true, k: lock.k });
-      drawCarFrame(ui, { ...box, half: box.half + grip, top: Math.max(box.top - grip, big ? t.minTop : 14) }, {
-        t, color, light, middle: 0.45, halo: halo(ui, danger, t), stroke: danger ? t.strokeDanger : t.stroke, radius: t.radius, minHeight: t.minBoxHeight,
-        // 앞차로 눈이 가게 안쪽만 살짝 누른다. 테두리에 가까울수록 조금 더 진하다
-        inside: [[0, t.inner, t.innerBottom], [0.35, t.inner, t.innerMid], [0.65, t.inner, t.innerMid], [1, t.inner, t.innerTop]],
-        shadow: { alpha: t.shadowAlpha, blur: t.shadowBlur, y: t.shadowY },
-        ...(big ? { slot: (width + t.digitGap) * (1 - clamp((drop - 0.6) / 0.4, 0, 1)) * (1 - inside) + t.openWidth * open } : { bar: danger ? t.barDanger : t.bar }),
-      });
-      ui.ctx.restore();
+  const grip = lock.p !== null && lock.on ? Math.pow(1 - clamp(lock.p * 2, 0, 1), 3) * t.grip : 0; // 처음 잡을 때 바깥에서 한 번 조인다
+  const danger = level === 'danger';
+  const areas = scene.areas.length && overlaps(ui, box, scene.areas) ? scene.areas : [];
+  drawThinned(ui, areas, ui.tokens('road-layer').lead, [], () => {
+    ui.ctx.save();
+    ui.ctx.globalAlpha *= presence({ on: true, k: lock.k });
+    drawCarFrame(ui, { ...box, half: box.half + grip, top: Math.max(box.top - grip, big ? t.minTop : 14) }, {
+      t, color, light, middle: 0.45, halo: halo(ui, danger, t), stroke: danger ? t.strokeDanger : t.stroke, radius: t.radius, minHeight: t.minBoxHeight,
+      // 앞차로 눈이 가게 안쪽만 살짝 누른다. 테두리에 가까울수록 조금 더 진하다
+      inside: [[0, t.inner, t.innerBottom], [0.35, t.inner, t.innerMid], [0.65, t.inner, t.innerMid], [1, t.inner, t.innerTop]],
+      shadow: { alpha: t.shadowAlpha, blur: t.shadowBlur, y: t.shadowY },
+      ...(big ? { slot: (width + t.digitGap) * (1 - clamp((drop - 0.6) / 0.4, 0, 1)) * (1 - inside) + t.openWidth * open } : { bar: danger ? t.barDanger : t.bar }),
     });
-  }
+    ui.ctx.restore();
+  });
   scene.taken.push({ x: x - width / 2 - 10, y: y - size * 0.85, w: width + 20, h: size * 1.1 });
-  if (!scene.yielding) drawNumber(ui, text, x, y, { size, weight: weight.value, color: ink, align: 'center' });
+  drawNumber(ui, text, x, y, { size, weight: weight.value, color: ink, align: 'center' });
 }

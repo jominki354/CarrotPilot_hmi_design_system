@@ -51,7 +51,8 @@
     <table class="doc-table">
       <thead><tr><th>이름</th><th>무엇</th><th>쓰는 곳</th></tr></thead>
       <tbody>
-        <tr><td>나타남과 사라짐</td><td>진하기만 바뀝니다. 읽을 글자의 자리는 옮기지 않습니다.</td><td><a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
+        <tr><td>나타남과 사라짐</td><td>진하기만 바뀝니다. 읽을 글자의 자리는 옮기지 않습니다.</td><td><a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/lane-guide.html">차로 안내</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
+        <tr><td>카드</td><td>위에서 내려와 위로 나갑니다. 떠 있는 동안 내용이 바뀌면 다시 내려오지 않고 제자리에서 커지거나 줄어듭니다.</td><td><a href="../components/alert.html">경고</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
         <tr><td>흐름</td><td>빛이 정해진 방향으로 한 번 지나갑니다.</td><td><a href="../components/state-glow.html">조향·크루즈 빛</a>, <a href="../components/path.html">경로</a>, <a href="../components/blindspot.html">BSD</a></td></tr>
         <tr><td>값 바뀜</td><td>바뀐 자리의 빛이 식습니다.</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, <a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
         <tr><td>밀려오기</td><td>새 숫자가 제자리로 미끄러져 들어옵니다. 올리면 위로, 내리면 아래로 옵니다. 앞의 숫자는 바로 사라집니다.</td><td><a href="../components/set-speed.html">설정속도</a> 하나</td></tr>
@@ -89,7 +90,7 @@
 <section class="doc-section">
   <h2>안전 장치</h2>
   <ul>
-    <li>나타나는 정보는 첫 장면부터 {{value.motion.floor}} 이상의 진하기로 보입니다. <a href="../components/alert.html">경고</a> 는 처음부터 완전히 보입니다.</li>
+    <li>나타나는 정보는 첫 장면부터 {{value.motion.floor}} 이상의 진하기로 보입니다. <a href="../components/alert.html">경고</a> 카드의 글자는 옅어지지 않고, 위험 단계는 두 배 빠르게 내려옵니다.</li>
     <li>전체 화면 경고 동안에는 흐름과 값 바뀜을 모두 멈춥니다.</li>
     <li>기록을 건너뛰거나 화면이 끊기면 지나간 움직임을 다시 재생하지 않습니다.</li>
     <li>켜지다가 도중에 꺼지면 지금 밝기에서 이어서 꺼집니다. 처음부터 다시 시작하지 않습니다.</li>

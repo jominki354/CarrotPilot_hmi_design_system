@@ -19,31 +19,11 @@
     "c3": {
       "size": {
         "$type": "dimension",
-        "$value": "{font.c3.sub}"
+        "$value": "{font.c3.tag}"
       },
       "subSize": {
         "$type": "dimension",
-        "$value": "{font.c3.sub}"
-      },
-      "y": {
-        "$type": "dimension",
-        "$value": 286
-      },
-      "yUnderAlert": {
-        "$type": "dimension",
-        "$value": 382
-      },
-      "yUnderTwoLines": {
-        "$type": "dimension",
-        "$value": 470
-      },
-      "lineGap": {
-        "$type": "dimension",
-        "$value": 74
-      },
-      "maxWidth": {
-        "$type": "dimension",
-        "$value": 1200
+        "$value": "{font.c3.note}"
       }
     },
     "c4": {
@@ -53,23 +33,7 @@
       },
       "subSize": {
         "$type": "dimension",
-        "$value": 18
-      },
-      "x": {
-        "$type": "dimension",
-        "$value": 262
-      },
-      "y": {
-        "$type": "dimension",
-        "$value": 88
-      },
-      "lineGap": {
-        "$type": "dimension",
-        "$value": 22
-      },
-      "maxWidth": {
-        "$type": "dimension",
-        "$value": 316
+        "$value": "{font.c4.tag}"
       }
     }
   }

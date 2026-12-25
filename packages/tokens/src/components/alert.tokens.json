@@ -29,33 +29,31 @@
       }
     },
     "c3": {
-      "titleY": {
-        "$type": "dimension",
-        "$value": 286
-      },
-      "subY": {
-        "$type": "dimension",
-        "$value": 374
-      },
       "smallSize": {
         "$type": "dimension",
-        "$value": "{font.c3.body}"
+        "$value": "{font.c3.body}",
+        "$description": "한 줄 안내"
       },
       "midSize": {
         "$type": "dimension",
-        "$value": "{font.c3.title}"
-      },
-      "subSize": {
-        "$type": "dimension",
-        "$value": "{font.c3.body}"
-      },
-      "maxWidth": {
-        "$type": "dimension",
-        "$value": 1740
+        "$value": "{font.c3.set}"
       },
       "fullSize": {
         "$type": "dimension",
-        "$value": 135
+        "$value": 128
+      },
+      "subSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.sub}"
+      },
+      "fullSubSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.body}"
+      },
+      "foldedSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.tag}",
+        "$description": "접힌 안내"
       },
       "frame": {
         "$type": "dimension",
@@ -71,23 +69,29 @@
     "c4": {
       "smallSize": {
         "$type": "dimension",
-        "$value": "{font.c4.body}"
+        "$value": 34,
+        "$description": "한 줄 안내"
       },
-      "minSize": {
+      "midSize": {
         "$type": "dimension",
         "$value": 34
       },
       "fullSize": {
         "$type": "dimension",
-        "$value": 50
-      },
-      "fullMinSize": {
-        "$type": "dimension",
-        "$value": 36
+        "$value": "{font.c4.body}"
       },
       "subSize": {
         "$type": "dimension",
+        "$value": 22
+      },
+      "fullSubSize": {
+        "$type": "dimension",
         "$value": "{font.c4.sub}"
+      },
+      "foldedSize": {
+        "$type": "dimension",
+        "$value": 20,
+        "$description": "접힌 안내"
       },
       "frame": {
         "$type": "dimension",

@@ -6,9 +6,9 @@
  */
 import { drawThinned } from '../core/layer.js';
 import { lingering, phase, stay } from '../core/motion.js';
-import { blindspotSeen, isDriving, isFullAlert, isLeavingLane } from '../core/state.js';
+import { blindspotSeen, isDriving, isLeavingLane } from '../core/state.js';
 import { drawGuideLight } from '../guide/lane-mode.js';
-import { topTextEnd } from '../layout/top-text.js';
+import { layoutNoticeCards } from '../layout/notice-cards.js';
 import { drawBlindspot } from '../safety/blindspot.js';
 import { drawCurveWall } from '../road/curve-wall.js';
 import { drawCutIn } from '../road/cut-in.js';
@@ -39,7 +39,7 @@ export function createRoadScene(ui, { projection, view, scale, areas }) {
     laneMode: isDriving(frame) && !!frame.activeLaneLine,
     pathPhase: phase(ui, 'path', isDriving(frame)),
     leaving: lingering(ui, 'leaving', isLeavingLane(frame), LEAVE.hold, LEAVE.fade), // 스스로 차선을 옮기는 정도 0~1. 차선에 기대는 표시가 물러나고 길을 따른다
-    yielding: !!frame.alert && (!big || isFullAlert(frame)), // 경고 문구와 겹칠 자리면 도로 위 표시가 물러난다. 경로·차선·BSD 는 남는다
+    yielding: !big && layoutNoticeCards(ui).isAbove, // C4 는 좁아서 큰 카드가 뜨면 도로 위 글자가 물러난다. 경로·차선·BSD·앞차는 남는다
     blindspots: ['left', 'right'].map((side) => stay(ui, `blindspot:${side}`, blindspotSeen(ui, side))),
     compact: big ? null : compactTextEnds(ui),
     lead: { drawn: false, y: 0, top: 0, half: 0, size: 0, textBottom: 0, x: 0 },
@@ -54,10 +54,11 @@ function reserveHud(ui, scene) {
   const { frame, big } = ui;
   const { taken, view } = scene;
   if (!big) {
-    taken.push({ x: 0, y: 0, w: 150, h: 138 }, { x: view.w - 84, y: 0, w: 84, h: 80 });
+    taken.push({ x: 0, y: 0, w: 150, h: 138 }, { x: view.w - 84, y: 0, w: 84, h: 80 }, ...layoutNoticeCards(ui).rects);
     return;
   }
-  if (frame.alert || frame.indicator) taken.push({ x: 180, y: 170, w: 1740, h: topTextEnd(ui) - 170 });
+  const cards = layoutNoticeCards(ui);
+  if (cards.rects.length) taken.push({ x: 180, y: 0, w: 1740, h: cards.end });
   if (frame.tbt && (frame.tbt.xDistToTurn > 0 || frame.tbt.mainText)) taken.push({ x: view.x + view.w - 760, y: 690, w: 760, h: 360 });
 }
 

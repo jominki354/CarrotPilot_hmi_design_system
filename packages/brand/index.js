@@ -6,7 +6,6 @@ export const images = {
   experimental: at('./assets/experimental.png'),
   carrotWheel: at('./assets/carrot-wheel.png'),
   carrotWheelCap: at('./assets/carrot-wheel-cap.png'),
-  carrotWheelCritical: at('./assets/carrot-wheel-critical.png'),
   carrotWheelLane: at('./assets/carrot-wheel-lane.png'),
 };
 

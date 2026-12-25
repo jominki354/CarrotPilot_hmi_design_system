@@ -27,11 +27,10 @@ function drawFace(ui, t) {
 function drawWheel(ui, t) {
   const { ctx, frame } = ui;
   const load = steerLoad(ui);
-  const critical = frame.alert && (frame.alert.visual === 1 || String(frame.alert.type || '').includes('steerRequired'));
   const color = !frame.latActive ? t.off : Math.abs(load) > t.limitAt ? t.limit : t.on;
   const put = (name, tint, w, h) => {
     const under = getTinted(name, t.under);
-    const top = tint ? getTinted(name, tint) : getImage(name);
+    const top = getTinted(name, tint);
     if (!under || !top) return;
     ctx.save();
     ctx.globalAlpha *= t.underAlpha;
@@ -41,20 +40,16 @@ function drawWheel(ui, t) {
   };
   ctx.save();
   ctx.translate(t.centerX, t.centerY);
-  if (frame.activeLaneLine && !critical) {
+  if (frame.activeLaneLine) {
     ctx.save();
     ctx.translate(0, -t.size * t.laneLift);
     put('carrotWheelLane', color, t.size * 2, t.size);
     ctx.restore();
   }
   ctx.rotate((-num(frame.steeringAngleDeg) * Math.PI) / 180);
-  if (critical) {
-    put('carrotWheelCritical', null, t.size, t.size);
-  } else {
-    put('carrotWheel', color, t.size, t.size);
-    const cap = getImage('carrotWheelCap');
-    if (cap) ctx.drawImage(cap, -t.size / 2, -t.size / 2, t.size, t.size);
-  }
+  put('carrotWheel', color, t.size, t.size);
+  const cap = getImage('carrotWheelCap');
+  if (cap) ctx.drawImage(cap, -t.size / 2, -t.size / 2, t.size, t.size);
   ctx.restore();
 }
 

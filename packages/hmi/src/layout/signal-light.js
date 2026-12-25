@@ -1,8 +1,8 @@
-/* C3 신호등이 보일지와 그 자리. 화면 위쪽 가운데, 상태 줄 바로 아래다. 경고나 안내 문구가 나오면 그 아래로 내려간다 */
+/* C3 신호등이 보일지와 그 자리. 화면 위쪽 가운데, 상태 줄 바로 아래다. 알림 카드가 나오면 그 아래로 내려간다 */
 import { settled } from '../core/motion.js';
 import { mix } from '../core/number.js';
 import { trafficSignal } from '../core/state.js';
-import { topTextEnd } from './top-text.js';
+import { layoutNoticeCards } from './notice-cards.js';
 
 export const RED = 1;
 export const GREEN = 2;
@@ -32,7 +32,7 @@ function settledSignal(ui, t) {
 const GLIDE = 0.08; // 자리를 옮기는 빠르기(초)
 const CLEAR = 14; // 신호등과 앞차 박스 사이
 
-/** 문구가 나타나거나 사라지면 튀지 않고 짧게 미끄러진다 */
+/** 카드가 나타나거나 사라지면 튀지 않고 짧게 미끄러진다 */
 function glide(ui, want, still) {
   const { memory, time } = ui;
   const m = memory.signalTop;
@@ -46,13 +46,13 @@ export function layoutSignalLight(ui) {
   const t = ui.tokens('traffic-light');
   const now = settledSignal(ui, t);
   const shown = mix(now.from ? 1 : 0, now.value ? 1 : 0, now.k);
-  const top = glide(ui, topTextEnd(ui) + t.gap, shown < 0.01);
+  const top = glide(ui, layoutNoticeCards(ui).end + t.gap, shown < 0.01);
   return { now, shown, x: ui.screen.width / 2, y: top + t.height / 2 };
 }
 
-/** 도로 위 그림이 올라갈 수 있는 가장 높은 자리. 앞차 박스는 글자와 신호등보다 위로 올라가지 않는다 */
+/** 도로 위 그림이 올라갈 수 있는 가장 높은 자리. 앞차 박스는 카드와 신호등보다 위로 올라가지 않는다 */
 export function roadTop(ui) {
-  const end = topTextEnd(ui);
+  const { end } = layoutNoticeCards(ui);
   const t = ui.tokens('traffic-light');
   return settledSignal(ui, t).value ? end + t.gap + t.height + CLEAR : end;
 }

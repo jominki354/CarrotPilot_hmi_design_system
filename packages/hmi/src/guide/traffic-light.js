@@ -1,3 +1,4 @@
+import { plate } from '@carrot-hmi/tokens';
 import { alpha } from '../core/color.js';
 import { drawGlow } from '../core/glow.js';
 import { clamp } from '../core/number.js';
@@ -35,7 +36,7 @@ export function drawTrafficLight(ui) {
     if (lens.id !== AMBER && lens.lit > 0) drawGlow(ctx, lens.x, y, t.glow, t.glow, lens.color, t.glowAlpha * lens.lit);
   }
   ctx.save();
-  ctx.shadowColor = alpha(ui.color.scrim, 0.82);
+  ctx.shadowColor = alpha(ui.color.scrim, plate.shadowAlpha);
   ctx.shadowBlur = t.shadowBlur;
   ctx.shadowOffsetY = t.shadowY;
   fillRounded(ctx, left, top, w, h, h / 2, alpha(t.body, t.bodyAlpha));

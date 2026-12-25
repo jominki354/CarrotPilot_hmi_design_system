@@ -48,7 +48,7 @@ function visibleTargets(ui, scene, t) {
 export function drawRadarTarget(ui, scene) {
   const { ctx, frame, big } = ui;
   const mode = Math.round(num(frame.showRadarInfo));
-  if (mode <= 0 || !frame.radarLeads?.length || (frame.alert && !big)) return;
+  if (mode <= 0 || !frame.radarLeads?.length) return;
   const t = ui.tokens('radar-target');
   const { view } = scene;
   const margin = big ? 28 : 10;

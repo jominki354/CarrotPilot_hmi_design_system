@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>자동 방향지시등</h1>
-  <p class="doc-lead">운전자가 켜지 않은 방향지시등이 켜지면 놀랍니다. 당근이 차선변경을 준비할 때부터 끝날 때까지 어느 쪽인지, 실제 램프가 켜졌는지 두 줄로 알립니다.</p>
+  <p class="doc-lead">운전자가 켜지 않은 방향지시등이 켜지면 놀랍니다. 당근이 차선변경을 준비할 때부터 끝날 때까지 어느 쪽인지, 실제 램프가 켜졌는지 작은 카드로 알립니다.</p>
   {{component:auto-signal}}
 </header>
 
@@ -21,9 +21,9 @@
     <figure data-at="12"><figcaption>종료. 한 단계 어두워지고 사라집니다.</figcaption></figure>
   </div>
   <div class="hmi-states" data-scene="auto" data-at="8">
-    <figure data-device="c4" data-crop="0 0 476 238"><figcaption>C4. 표지판과 속도 사이에 작게 두 줄로 적습니다.</figcaption></figure>
+    <figure data-device="c4" data-crop="0 0 476 238"><figcaption>C4. 시각 아래, 설정속도와 DM 사이에 놓습니다.</figcaption></figure>
     <figure data-device="c4" data-crop="0 0 476 238" data-patch='{"indicator":{"text1":"Blinker seen","text2":"","status":"pending"},"leftBlinker":false,"rightBlinker":true}'><figcaption>C4. 운전자가 켠 방향지시등을 패럴랙스가 알아봤을 때. 속도는 그대로 보입니다.</figcaption></figure>
-    <figure data-device="c3" data-only="alert auto-signal" data-crop="200 170 1760 420" data-patch='{"alert":{"size":2,"status":1,"text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>C3에서 경고와 함께일 때. 경고 두 줄 아래로 내려갑니다.</figcaption></figure>
+    <figure data-device="c3" data-only="alert auto-signal" data-crop="380 0 1400 480" data-patch='{"alert":{"size":2,"status":1,"text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>C3에서 경고와 함께일 때. 경고 카드 아래로 내려갑니다.</figcaption></figure>
   </div>
 </section>
 
@@ -42,7 +42,7 @@
   </div>
   <ul>
     <li><strong>첫 줄</strong>: 방향, 기능, 단계입니다. C3 {{value.auto-signal.c3.size}}px, C4 {{value.auto-signal.c4.size}}px.</li>
-    <li><strong>꺾쇠</strong>: C3는 가려는 쪽 끝에 <code>‹</code> 나 <code>›</code> 를 붙입니다. 글자를 읽기 전에 방향을 압니다.</li>
+    <li><strong>꺾쇠</strong>: 가려는 쪽 끝에 붙입니다. 글자를 읽기 전에 방향을 압니다.</li>
     <li><strong>둘째 줄</strong>: 기다리는 조건과 차량 램프의 상태입니다. 색은 늘 아이보리입니다.</li>
   </ul>
 </section>
@@ -51,10 +51,10 @@
   <h2>규칙</h2>
   <ul>
     <li>초록은 요청했을 때가 아니라 램프가 켜진 것을 확인했을 때만 씁니다.</li>
-    <li>전체 화면 <a href="alert.html">경고</a>에서는 나오지 않습니다. C4는 모든 경고에서 자리를 내줍니다.</li>
+    <li>카드는 <a href="alert.html">경고</a>와 같습니다. C3는 경고 카드 아래로 내려가고, C4는 큰 경고 카드가 뜨면 자리를 내줍니다. 접힌 안내보다는 먼저입니다.</li>
     <li><code>Blinker seen</code>은 C4에서 패럴랙스가 조향하고 있을 때만 적습니다. 자동 방향지시등 안내나 다른 경고가 있으면 그쪽이 먼저입니다. 켠 쪽 사각지대에 차가 있으면 이 문구 대신 <a href="alert.html">경고</a>가 뜹니다.</li>
-    <li>C4에서는 이 안내가 뜬 동안 <a href="speed-reason.html">속도 이유</a>를 숨깁니다. 두 글자가 같은 높이를 쓰기 때문입니다.</li>
-    <li>C3는 나타날 때 {{value.motion.show}}ms, 사라질 때 {{value.motion.hide}}ms가 걸립니다. 단계가 바뀔 때는 글자만 바뀝니다.</li>
+    <li>C4에서는 이 안내가 뜬 동안 <a href="speed-reason.html">속도 이유</a>를 숨깁니다. 같은 높이를 쓰기 때문입니다.</li>
+    <li>나타날 때 {{value.motion.show}}ms에 내려오고 사라질 때 {{value.motion.hide}}ms에 올라갑니다. 단계가 바뀔 때는 제자리에서 글자와 크기만 바뀝니다.</li>
     <li>문구는 기기가 보낸 레거시 표기 그대로이며 번역하지 않습니다.</li>
   </ul>
   <div class="doc-grid-2">

@@ -18,8 +18,8 @@
     },
     "alarm": {
       "$type": "color",
-      "$value": "{palette.crimson.950}",
-      "$description": "위험 경고 바탕"
+      "$value": "{palette.crimson.650}",
+      "$description": "위험 카드 바탕"
     },
     "skyFallback": {
       "$type": "color",
@@ -183,7 +183,7 @@
       "body": {
         "$type": "color",
         "$value": "{palette.charcoal.930}",
-        "$description": "신호등 몸통"
+        "$description": "신호등과 알림 카드 바탕"
       },
       "shine": {
         "$type": "color",
@@ -369,6 +369,24 @@
         "$type": "dimension",
         "$value": 2.4
       }
+    }
+  },
+  "plate": {
+    "$description": "카메라 위에 띄우는 판. 신호등과 알림 카드만 쓰고, 둘은 같은 재질이다",
+    "alpha": {
+      "$type": "number",
+      "$value": 0.62,
+      "$description": "바탕 진하기. 아래 깔린 그림자와 겹쳐 뒤가 약 20% 비친다"
+    },
+    "rimAlpha": {
+      "$type": "number",
+      "$value": 0.22,
+      "$description": "둘레 선 진하기"
+    },
+    "shadowAlpha": {
+      "$type": "number",
+      "$value": 0.82,
+      "$description": "그림자 진하기"
     }
   },
   "ambient": {

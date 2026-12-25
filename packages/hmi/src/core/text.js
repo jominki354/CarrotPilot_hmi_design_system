@@ -1,6 +1,6 @@
 /*
  * 글자. 카메라 위에서도 읽히도록 얇은 어두운 외곽선과 옅은 그림자를 함께 그린다.
- * 뒤에 판을 깔지 않으므로 카메라 영상이 가려지지 않는다.
+ * 알림 카드를 빼면 뒤에 판을 깔지 않으므로 카메라 영상이 가려지지 않는다.
  * 네이티브에서는 글자를 거리장으로 굽고 외곽선·그림자·채움을 셰이더 한 번에 끝낸다.
  */
 import { ambient, font, outline, shadow } from '@carrot-hmi/tokens';
@@ -79,7 +79,8 @@ function ellipsize(ctx, text, maxWidth) {
 
 /**
  * 글자 한 줄. 그린 폭을 돌려준다.
- * @param {{size:number, weight?:number, color:string, align?:CanvasTextAlign, alpha?:number, maxWidth?:number}} style
+ * 카드 위 글자는 이미 어두운 판이 있으므로 plain 으로 외곽선을 뺀다.
+ * @param {{size:number, weight?:number, color:string, align?:CanvasTextAlign, alpha?:number, maxWidth?:number, plain?:boolean}} style
  */
 export function drawText(ui, value, x, y, style) {
   const { ctx } = ui;
@@ -90,7 +91,7 @@ export function drawText(ui, value, x, y, style) {
   if (style.alpha !== undefined) ctx.globalAlpha *= style.alpha;
   let text = value == null ? '' : String(value);
   if (style.maxWidth > 0) text = ellipsize(ctx, text, style.maxWidth);
-  strokeGlyphs(ui, text, x, y, style.size);
+  if (!style.plain) strokeGlyphs(ui, text, x, y, style.size);
   ctx.fillStyle = ui.ink(solid(style.color));
   ctx.fillText(text, x, y);
   const { width } = ctx.measureText(text);
@@ -137,18 +138,32 @@ export function drawFittedNumber(ctx, value, cx, cy, maxWidth, maxSize, color) {
   ctx.fillText(text, cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
 }
 
-/** 말줄임 대신 먼저 글자를 줄이고, 그래도 길면 두 줄로 나눈다 */
-export function fitLines(ctx, value, maxWidth, size, minSize) {
-  const text = String(value || '');
-  for (let s = size; s >= minSize; s -= 2) {
-    if (measureText(ctx, text, s, weight.value) <= maxWidth) return { size: s, lines: [text] };
-  }
-  const words = text.split(' ');
-  let best = null;
-  for (let i = 1; i < words.length; i++) {
-    const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
-    const width = Math.max(...lines.map((l) => measureText(ctx, l, minSize, weight.value)));
-    if (!best || width < best.width) best = { width, lines };
-  }
-  return { size: minSize, lines: best ? best.lines : [text] };
+/** 띄어쓰기 없이도 줄을 바꿀 수 있는 곳. 한글·한자·가나·태국 글자 옆뿐이고 영어 낱말은 쪼개지 않는다. 문장부호 앞은 뺀다 */
+const LOOSE = /[\u0e00-\u0e7f\u1100-\u11ff\u2e80-\uffff]/;
+const STICKS_BACK = /[\u0e30-\u0e3a\u0e45-\u0e4e。、，！？.,!?)ーっゃゅょ]/;
+const STICKS_FORWARD = /[\u0e40-\u0e44(]/;
+const WORD_SHRINK = 0.75; // 낱말을 지키려고 가장 작은 크기에서 더 줄여도 되는 정도
+
+/**
+ * 말줄임 대신 글자를 minSize 까지 줄이고, 그래도 길면 두 줄로 나눈다. 두 줄로도 길면 들어갈 때까지 줄인다.
+ * 줄바꿈이 적힌 글은 거기서 나눈다.
+ */
+export function fitLines(ctx, value, maxWidth, size, minSize, fontWeight = weight.value) {
+  const text = String(value || '').trimEnd();
+  const unit = (part) => Math.max(1e-3, measureText(ctx, part, 100, fontWeight) / 100);
+  const fitted = maxWidth / unit(text);
+  const written = text.indexOf('\n');
+  if (fitted >= minSize && written < 0) return { size: Math.max(minSize, size - Math.ceil(Math.max(0, size - fitted) / 2) * 2), lines: [text] };
+  const split = (cuts) => cuts.reduce((best, [end, start]) => {
+    const lines = [text.slice(0, end), text.slice(start)];
+    const wide = Math.max(...lines.map(unit));
+    return best && best.wide <= wide ? best : { wide, lines };
+  }, null);
+  const at = [...text].length === text.length ? [...text].map((_, i) => i) : [];
+  const words = split(written >= 0 ? [[written, written + 1]] : at.filter((i) => text[i] === ' ' && text[i + 1] !== ':').map((i) => [i, i + 1]));
+  const loose = () => split(at.filter((i) => i > 0 && (LOOSE.test(text[i - 1]) || LOOSE.test(text[i])) && !STICKS_FORWARD.test(text[i - 1]) && !STICKS_BACK.test(text[i])).map((i) => [i, i]));
+  // 낱말을 쪼개느니 글자를 더 줄인다
+  const best = (words && maxWidth / words.wide >= minSize * WORD_SHRINK && words) || loose() || words;
+  if (!best) return { size: fitted, lines: [text] };
+  return { size: Math.min(minSize, maxWidth / best.wide), lines: [best.lines[0].trimEnd(), best.lines[1].trimStart()] };
 }

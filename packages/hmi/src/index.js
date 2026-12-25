@@ -72,7 +72,14 @@ export function createRenderer(canvas, { device = 'c3', locale = 'ko' } = {}) {
       const only = toSet(options.only);
       const hide = toSet(options.hide);
       const ui = createUi({ ctx, device, locale, frame, time: options.time || 0, memory, options: { ...options, video: options.video || options.image } });
-      const layer = (id, paint) => { if ((!only || only.has(id)) && !hide?.has(id)) paint(); };
+      // alpha 는 알림 카드에 자리를 내준 정도. 다 비켰으면 그리지 않는다
+      const layer = (id, paint, alpha = 1) => {
+        if ((only && !only.has(id)) || hide?.has(id) || alpha < 0.01) return;
+        ctx.save();
+        ctx.globalAlpha *= alpha;
+        paint();
+        ctx.restore();
+      };
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = ui.color.canvas;

@@ -11,12 +11,12 @@
     <table class="doc-table">
       <thead><tr><th>순서</th><th>원칙</th><th>화면에서 하는 일</th><th>자세한 기준</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>위험 경고가 먼저</td><td>전체 화면 경고가 뜨면 경고 문구와 테두리, 길 그림만 남기고 나머지 정보를 숨깁니다.</td><td><a href="../guidelines/alert-priority.html">경고 우선순위</a></td></tr>
-        <tr><td>2</td><td>도로를 가리지 않는다</td><td>글자 뒤에 어두운 상자를 깔지 않습니다. 얇은 외곽선과 옅은 그림자로 읽히게 합니다.</td><td><a href="../guidelines/camera-visibility.html">카메라 영상 가리지 않기</a></td></tr>
+        <tr><td>1</td><td>위험 경고가 먼저</td><td>전체 화면 경고가 뜨면 네 변을 색으로 감싸고, 상태, 표지판, 회전 안내를 숨깁니다. 속도와 앞차는 남습니다.</td><td><a href="../guidelines/alert-priority.html">경고 우선순위</a></td></tr>
+        <tr><td>2</td><td>도로를 가리지 않는다</td><td>글자 뒤에 어두운 상자를 깔지 않습니다. 알림 카드만 예외이고 하늘 쪽에만 둡니다. 얇은 외곽선과 옅은 그림자로 읽히게 합니다.</td><td><a href="../guidelines/camera-visibility.html">카메라 영상 가리지 않기</a></td></tr>
         <tr><td>3</td><td>한 색은 한 뜻</td><td>엠버는 당근이 운전 중일 때, 앰버는 주의, 크림슨은 위험에만 씁니다.</td><td><a href="color.html">색</a></td></tr>
         <tr><td>4</td><td>늘 보는 정보는 늘 같은 자리</td><td>속도, 시각, 연결 상태는 켜져 있든 꺼져 있든 자리를 옮기지 않습니다.</td><td><a href="layout.html">배치</a></td></tr>
         <tr><td>5</td><td>색만으로 알리지 않는다</td><td>위험하면 색과 함께 선 굵기, 모양, 문구 중 하나가 같이 바뀝니다.</td><td><a href="../guidelines/accessibility.html">접근성</a></td></tr>
-        <tr><td>6</td><td>정보는 처음부터 읽힌다</td><td>나타나는 움직임 중에도 첫 장면부터 글자가 보입니다. 경고는 처음부터 또렷합니다.</td><td><a href="motion.html">움직임</a></td></tr>
+        <tr><td>6</td><td>정보는 처음부터 읽힌다</td><td>나타나는 움직임 중에도 첫 장면부터 글자가 보입니다. 경고 카드의 글자는 옅어지지 않습니다.</td><td><a href="motion.html">움직임</a></td></tr>
         <tr><td>7</td><td>한 번 움직이고 멈춘다</td><td>되풀이되는 것은 방향지시등, 앞차 박스 둘레의 옅은 빛, 끼어들기 예고 길의 흐르는 빛, 녹화 점 둘레의 빛뿐입니다. 경고 문구와 표지판은 깜빡이지 않습니다.</td><td><a href="../guidelines/motion-behavior.html">움직임 사용</a></td></tr>
         <tr><td>8</td><td>모르면 모른다고 쓴다</td><td>값이 없으면 <code>--</code> 로 씁니다. 0이나 마지막 값을 진짜처럼 남기지 않습니다.</td><td><a href="states.html">상태</a></td></tr>
       </tbody>
@@ -33,7 +33,7 @@
     <table class="doc-table">
       <thead><tr><th>상황</th><th>이기는 쪽</th><th>실제 처리</th></tr></thead>
       <tbody>
-        <tr><td>전체 화면 경고와 현재속도</td><td>경고</td><td>경고 동안 현재속도도 숨깁니다. 카메라 영상은 남습니다.</td></tr>
+        <tr><td>경고 카드와 상태 줄</td><td>경고 카드</td><td>카드가 떠 있는 동안 상태 줄이 비킵니다. 현재속도는 남습니다.</td></tr>
         <tr><td>글자와 도로 그림이 겹침</td><td>글자</td><td>글자 자리의 차선과 경로를 옅게 덜어냅니다. 영상은 어둡게 하지 않습니다.</td></tr>
         <tr><td>글자와 BSD가 겹침</td><td>둘 다</td><td>BSD는 안전 정보라 다 지우지 않고 일부를 남깁니다. C3 {{value.road-layer.c3.blindspot}}, C4 {{value.road-layer.c4.blindspot}} 만큼만 덜어냅니다.</td></tr>
         <tr><td>방향지시등과 BSD가 같은 쪽</td><td>BSD</td><td>옆빛은 BSD 색 하나만 보입니다.</td></tr>
@@ -70,7 +70,7 @@
   <h2>하지 않는 것</h2>
   <ul>
     <li>빈자리가 있다는 이유로 정보를 더하지 않습니다.</li>
-    <li>상자, 카드, 테두리로 정보를 묶지 않습니다. 가까이 놓는 것으로 묶습니다.</li>
+    <li>상자, 카드, 테두리로 정보를 묶지 않습니다. 가까이 놓는 것으로 묶습니다. 카드는 잠깐 뜨는 알림에만 씁니다.</li>
     <li>장식용 빛이나 배경 무늬를 넣지 않습니다. 모든 빛은 뜻이 있습니다.</li>
   </ul>
 </section>

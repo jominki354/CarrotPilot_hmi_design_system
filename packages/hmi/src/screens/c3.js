@@ -2,7 +2,6 @@
 import { num } from '../core/number.js';
 import { RoadProjection } from '../core/projection.js';
 import { pathInk, roadShift } from '../core/road-paint.js';
-import { isFullAlert } from '../core/state.js';
 import { measureText, weight } from '../core/text.js';
 import { drawCarrotMark } from '../drive/carrot-mark.js';
 import { drawDriveMode } from '../drive/drive-mode.js';
@@ -19,10 +18,11 @@ import { drawTrafficLight } from '../guide/traffic-light.js';
 import { drawTurnGuide } from '../guide/turn-guide.js';
 import { layoutGuideBlock } from '../layout/guide-block.js';
 import { layoutLaneDock } from '../layout/lane-dock.js';
+import { layoutNoticeCards } from '../layout/notice-cards.js';
 import { speedBlockAreas } from '../layout/speed-block.js';
 import { drawCamera } from '../road/camera.js';
 import { drawScrim } from '../road/scrim.js';
-import { drawAlert, drawFullAlert } from '../safety/alert.js';
+import { drawAlert } from '../safety/alert.js';
 import { drawAutoSignal } from '../safety/auto-signal.js';
 import { drawDriverMonitor } from '../safety/driver-monitor.js';
 import { drawSideLight } from '../safety/side-light.js';
@@ -37,7 +37,6 @@ import { createRoadScene, drawRoad } from './road.js';
 /** 도로 그림을 덜어낼 글자 자리 */
 function hudAreas(ui) {
   const { ctx, frame, screen } = ui;
-  if (isFullAlert(frame)) return [{ x: 380, y: 420, w: 1400, h: 250 }];
   const areas = speedBlockAreas(ui);
   const dock = layoutLaneDock(ui);
   const lane = ui.tokens('lane-guide');
@@ -82,20 +81,23 @@ export function drawC3(ui, layer) {
     road = createRoadScene(ui, { projection, view, scale, areas: options.only ? [] : hudAreas(ui) });
     drawRoad(ui, road, layer);
   });
-  if (isFullAlert(frame)) { layer('alert', () => drawFullAlert(ui, screen.width)); return; }
 
+  // 큰 카드가 뜨면 상태 줄이, 전체 화면 경고면 위쪽과 오른쪽의 나머지도 비킨다. 속도 묶음과 차로는 늘 남는다
+  const cards = layoutNoticeCards(ui);
+  const rows = 1 - cards.above;
+  const extra = 1 - cards.full;
   // 빛은 글자 아래에 깔아 글자색이 물들지 않게 한다
-  layer('state-glow', () => drawStateGlow(ui));
-  layer('side-light', () => drawSideLight(ui, screen.width, screen.height));
+  layer('state-glow', () => drawStateGlow(ui), extra);
+  layer('side-light', () => drawSideLight(ui, screen.width, screen.height), extra);
 
-  layer('clock', () => drawClock(ui));
-  layer('carrot-mark', () => drawCarrotMark(ui));
-  layer('tire-pressure', () => drawTirePressure(ui));
-  layer('device-status', () => drawDeviceStatus(ui));
-  layer('link-status', () => drawLinkStatus(ui));
-  layer('compute-badge', () => drawComputeBadge(ui));
+  layer('clock', () => drawClock(ui), extra);
+  layer('carrot-mark', () => drawCarrotMark(ui), extra);
+  layer('tire-pressure', () => drawTirePressure(ui), extra);
+  layer('device-status', () => drawDeviceStatus(ui), rows);
+  layer('link-status', () => drawLinkStatus(ui), rows);
+  layer('compute-badge', () => drawComputeBadge(ui), rows);
 
-  layer('junction-badge', () => drawJunctionBadge(ui));
+  layer('junction-badge', () => drawJunctionBadge(ui), extra);
   layer('driver-monitor', () => drawDriverMonitor(ui));
   layer('set-speed', () => drawSetSpeed(ui)); // 바뀐 순간의 빛이 옆의 글자를 덮지 않게 먼저 그린다
   layer('speed', () => drawSpeed(ui));
@@ -106,10 +108,10 @@ export function drawC3(ui, layer) {
   const shift = road.path.length > 1 ? roadShift(ui, road) : 0; // 길 위에 눕힌 것은 길을 따라 옆으로 옮긴다
   layer('lane-mode', () => drawLaneMode(ui, shift));
   layer('lane-guide', () => drawLaneGuide(ui, pathInk(ui, road), shift));
-  layer('turn-guide', () => drawTurnGuide(ui));
-  layer('speed-limit', () => drawSpeedLimit(ui));
+  layer('turn-guide', () => drawTurnGuide(ui), extra);
+  layer('speed-limit', () => drawSpeedLimit(ui), extra);
   layer('traffic-light', () => drawTrafficLight(ui));
 
-  layer('alert', () => drawAlert(ui));
-  layer('auto-signal', () => drawAutoSignal(ui));
+  layer('auto-signal', () => drawAutoSignal(ui)); // 경고 뒤에서 내려온다
+  layer('alert', () => drawAlert(ui, screen.width));
 }

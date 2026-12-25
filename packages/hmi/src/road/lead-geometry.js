@@ -87,7 +87,7 @@ export function leadHole(ui, scene) {
   const lead = ui.frame.leadOne;
   const t = ui.tokens('lead-box');
   const distance = lead && lead.status !== false ? num(lead.dRel, null) : null;
-  if (scene.yielding || distance === null || distance <= t.minDistance) return [];
+  if (distance === null || distance <= t.minDistance) return [];
   let box = ui.memory.leadBox;
   if (!box || ui.time < box.time || ui.time - box.time > 0.35) {
     const raw = projectLead(ui, scene, lead, t);

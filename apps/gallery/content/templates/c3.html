@@ -21,7 +21,7 @@
         <tr><td>왼쪽 위</td><td><a href="../components/clock.html">시각·날짜</a></td></tr>
         <tr><td>위 가운데</td><td><a href="../components/device-status.html">기기 상태</a>, 그 아래 <a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a></td></tr>
         <tr><td>오른쪽 위</td><td><a href="../components/carrot-mark.html">당근</a>, 양옆에 <a href="../components/tire-pressure.html">타이어 공기압</a>, 아래에 <a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
-        <tr><td>위쪽 문구 자리</td><td><a href="../components/alert.html">경고</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
+        <tr><td>위쪽 카드 자리</td><td><a href="../components/alert.html">경고</a>, <a href="../components/auto-signal.html">자동 방향지시등</a></td></tr>
         <tr><td>왼쪽 아래</td><td><a href="../components/junction-badge.html">분기 배지</a>, <a href="../components/set-speed.html">설정속도</a>와 <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>와 <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/drive-mode.html">기어·주행모드</a>와 <a href="../components/driver-monitor.html">DM</a></td></tr>
         <tr><td>아래 가운데</td><td><a href="../components/lane-guide.html">차로 안내</a>, 바로 위에 <a href="../components/lane-mode.html">lanemode·laneless</a></td></tr>
         <tr><td>오른쪽 아래</td><td>끝에 <a href="../components/speed-limit.html">제한속도</a>, 그 위에 <a href="../components/traffic-light.html">신호등</a>, 왼쪽에 <a href="../components/turn-guide.html">회전 안내</a>. 셋 다 자리가 고정입니다.</td></tr>
@@ -62,14 +62,15 @@
       <tbody>
         <tr><td>차선·경로와 글자</td><td>차선과 경로</td><td>글자 자리만 {{value.road-layer.c3.road}}만큼 덜어냅니다. BSD는 {{value.road-layer.c3.blindspot}}, 앞차 테두리는 {{value.road-layer.c3.lead}}입니다.</td></tr>
         <tr><td>차선·경로와 앞차</td><td>차선과 경로</td><td>박스 안을 {{value.road-layer.common.holeStrength}}만큼 비웁니다.</td></tr>
-        <tr><td>위쪽 문구와 앞차 박스</td><td>앞차 박스</td><td>윗변을 문구 아래로 내립니다. 앞차를 놓치지 않게 화면 위에서 580px까지만 내립니다.</td></tr>
+        <tr><td>위쪽 문구와 앞차 박스</td><td>앞차 박스</td><td>윗변을 카드 아래로 내립니다. 앞차를 놓치지 않게 화면 위에서 580px까지만 내립니다.</td></tr>
         <tr><td>차로 안내와 앞차 박스</td><td>앞차 박스</td><td>옮기지 않습니다. 박스와 거리 숫자가 차로 안내와 lanemode·laneless 뒤로 들어갑니다.</td></tr>
         <tr><td>앞차와 TF</td><td>TF</td><td>선과 글자가 함께 서서히 물러납니다.</td></tr>
         <tr><td>차로 안내와 lanemode·laneless</td><td>lanemode·laneless</td><td>차로 안내 바로 위로 올립니다. 안내가 없으면 바닥 줄에 섭니다.</td></tr>
         <tr><td>차로 안내와 회전 안내</td><td>회전 안내</td><td>글자를 놓는 폭을 줄입니다.</td></tr>
         <tr><td>세 자리 속도와 차간 막대</td><td>차간 막대</td><td>99.5에서 한 칸 오른쪽으로 옮기고 94.5 아래에서 돌아옵니다.</td></tr>
         <tr><td>타이어 공기압과 당근</td><td>당근</td><td>숫자 폭만큼 안쪽으로 들어옵니다.</td></tr>
-        <tr><td>경고와 자동 방향지시등</td><td>자동 방향지시등</td><td>경고가 한 줄이면 {{value.auto-signal.c3.yUnderAlert}}px, 두 줄이면 {{value.auto-signal.c3.yUnderTwoLines}}px 높이로 내려갑니다.</td></tr>
+        <tr><td>경고 카드와 상태 줄</td><td>상태 줄</td><td>기기 상태, GPS·NAVI·ROUTE·APN, eGPU·Jetson이 옅어져 비킵니다. 카드가 접히면 돌아옵니다.</td></tr>
+        <tr><td>경고와 자동 방향지시등</td><td>자동 방향지시등</td><td>경고 카드에서 {{value.notice-card.c3.gap}}px 아래로 내려갑니다.</td></tr>
       </tbody>
     </table>
   </div>
@@ -81,8 +82,8 @@
     <figure data-scene="lane" data-at="3"><figcaption>laneless. 경로에 가장자리 선이 있고 아래 글자가 <code>laneless</code>입니다.</figcaption></figure>
     <figure data-scene="lane" data-at="8"><figcaption>lanemode. 색이 양쪽 차선까지 닿고 차선 둘레에 띠가 생깁니다.</figcaption></figure>
     <figure data-scene="bsd" data-at="6"><figcaption>BSD. 차선 위의 빛과 화면 끝의 옆빛이 함께 켜집니다.</figcaption></figure>
-    <figure data-scene="alert" data-at="5"><figcaption>중간 경고. 문구만 더해지고 나머지는 그대로입니다.</figcaption></figure>
-    <figure data-scene="alert" data-at="9"><figcaption>전체 화면 경고. 문구와 테두리, 경로, 차선, BSD만 남습니다.</figcaption></figure>
+    <figure data-scene="alert" data-at="5"><figcaption>중간 경고. 상태 줄만 비키고 나머지는 그대로입니다.</figcaption></figure>
+    <figure data-scene="alert" data-at="9"><figcaption>전체 화면 경고. 속도 묶음과 앞차, 도로 그림은 남습니다.</figcaption></figure>
     <figure data-scene="base" data-patch='{"engaged":false,"state":"disengaged","latActive":false,"setSpeedKph":null}'><figcaption>모두 꺼짐. 부품은 제자리에 있고 엠버만 사라집니다.</figcaption></figure>
   </div>
 </section>

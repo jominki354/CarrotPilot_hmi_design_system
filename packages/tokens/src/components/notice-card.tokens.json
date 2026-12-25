@@ -1,0 +1,213 @@
+{
+  "notice-card": {
+    "$description": "알림 카드",
+    "common": {
+      "body": {
+        "$type": "color",
+        "$value": "{color.lens.body}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.alarm}",
+        "$description": "위험 단계 바탕"
+      },
+      "bodyAlpha": {
+        "$type": "number",
+        "$value": "{plate.alpha}"
+      },
+      "dangerAlpha": {
+        "$type": "number",
+        "$value": 0.92
+      },
+      "rim": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "rimAlpha": {
+        "$type": "number",
+        "$value": "{plate.rimAlpha}"
+      },
+      "shadowAlpha": {
+        "$type": "number",
+        "$value": "{plate.shadowAlpha}"
+      },
+      "padX": {
+        "$type": "number",
+        "$value": 0.52,
+        "$description": "좌우 여백. 첫 줄 글자 크기 대비"
+      },
+      "padY": {
+        "$type": "number",
+        "$value": 0.32,
+        "$description": "위아래 여백. 첫 줄 글자 크기 대비"
+      },
+      "icon": {
+        "$type": "number",
+        "$value": 0.96,
+        "$description": "한 줄 카드의 그림. 첫 줄 글자 크기 대비"
+      },
+      "iconTall": {
+        "$type": "number",
+        "$value": 1.16,
+        "$description": "두 줄 카드의 그림"
+      },
+      "iconGap": {
+        "$type": "number",
+        "$value": 0.32,
+        "$description": "그림과 글자 사이"
+      },
+      "line": {
+        "$type": "number",
+        "$value": 1.16,
+        "$description": "줄 높이. 글자 크기 대비"
+      },
+      "shrink": {
+        "$type": "number",
+        "$value": 0.75,
+        "$description": "첫 줄을 줄이는 한계. 더 길면 두 줄로 나눈다"
+      },
+      "fold": {
+        "$type": "duration",
+        "$value": 4000,
+        "$description": "안내가 이보다 오래 가면 한 줄로 접는다"
+      },
+      "again": {
+        "$type": "duration",
+        "$value": 1000,
+        "$description": "같은 문구가 이 안에 돌아오면 다시 내려오지 않는다"
+      }
+    },
+    "c3": {
+      "top": {
+        "$type": "dimension",
+        "$value": 22
+      },
+      "fullTop": {
+        "$type": "dimension",
+        "$value": 40,
+        "$description": "전체 화면 경고. 테두리에 닿지 않게 내린다"
+      },
+      "slot": {
+        "$type": "dimension",
+        "$value": 224,
+        "$description": "작은 카드 자리. 상태 줄 아래, 신호등과 같은 높이"
+      },
+      "centerX": {
+        "$type": "dimension",
+        "$value": 1080
+      },
+      "slotX": {
+        "$type": "dimension",
+        "$value": 1080
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": 1340,
+        "$description": "카드가 넓어지는 한계. 시각과 당근을 가리지 않는다"
+      },
+      "fullWidth": {
+        "$type": "dimension",
+        "$value": 1800
+      },
+      "slotWidth": {
+        "$type": "dimension",
+        "$value": 1200
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 14,
+        "$description": "카드 사이"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": 41,
+        "$description": "신호등 모서리와 같다"
+      },
+      "rimWidth": {
+        "$type": "dimension",
+        "$value": 3
+      },
+      "shadowBlur": {
+        "$type": "dimension",
+        "$value": 14
+      },
+      "shadowY": {
+        "$type": "dimension",
+        "$value": 3
+      },
+      "minSubSize": {
+        "$type": "dimension",
+        "$value": "{font.c3.note}",
+        "$description": "둘째 줄을 줄이는 한계"
+      }
+    },
+    "c4": {
+      "top": {
+        "$type": "dimension",
+        "$value": 8
+      },
+      "fullTop": {
+        "$type": "dimension",
+        "$value": 12,
+        "$description": "전체 화면 경고. 테두리에 닿지 않게 내린다"
+      },
+      "slot": {
+        "$type": "dimension",
+        "$value": 64,
+        "$description": "작은 카드 자리. 시각과 상태 줄 아래"
+      },
+      "centerX": {
+        "$type": "dimension",
+        "$value": 238
+      },
+      "slotX": {
+        "$type": "dimension",
+        "$value": 253
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": 420
+      },
+      "fullWidth": {
+        "$type": "dimension",
+        "$value": 440
+      },
+      "slotWidth": {
+        "$type": "dimension",
+        "$value": 324,
+        "$description": "설정속도와 DM 사이"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": 6,
+        "$description": "카드 사이"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": 18
+      },
+      "rimWidth": {
+        "$type": "dimension",
+        "$value": 1.5
+      },
+      "shadowBlur": {
+        "$type": "dimension",
+        "$value": 5
+      },
+      "shadowY": {
+        "$type": "dimension",
+        "$value": 1
+      },
+      "minSubSize": {
+        "$type": "dimension",
+        "$value": "{font.c4.tag}",
+        "$description": "둘째 줄을 줄이는 한계"
+      },
+      "deep": {
+        "$type": "dimension",
+        "$value": 124,
+        "$description": "카드가 이보다 내려오면 현재속도도 비킨다"
+      }
+    }
+  }
+}

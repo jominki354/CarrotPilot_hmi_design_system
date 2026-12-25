@@ -112,15 +112,15 @@
         "$value": "#F0384E",
         "$description": "위험"
       },
+      "650": {
+        "$type": "color",
+        "$value": "#C9253B",
+        "$description": "위험 카드 바탕. 흰 글자가 또렷하게 읽힌다"
+      },
       "800": {
         "$type": "color",
         "$value": "#A3211E",
         "$description": "표지판 빨강"
-      },
-      "950": {
-        "$type": "color",
-        "$value": "#220606",
-        "$description": "위험 경고 바탕"
       }
     },
     "black": {

@@ -1,31 +1,32 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>경고</h1>
-  <p class="doc-lead">운전자가 지금 알아야 할 일을 문장으로 알립니다. 급할수록 글자가 커지고 다른 정보가 물러나며, 가장 급할 때는 네 변을 색으로 감쌉니다.</p>
+  <p class="doc-lead">운전자가 지금 알아야 할 일을 카드 한 장으로 알립니다. 카드는 위에서 내려오고, 급할수록 커지고 색이 바뀝니다. 가장 급할 때는 네 변을 색으로 감쌉니다.</p>
   {{component:alert}}
 </header>
 
 <section class="doc-section">
   <h2>예시</h2>
   <figure class="hmi-demo" data-device="c3" data-scene="alert" data-play>
-    <figcaption>작은 안내, 중간 경고, 전체 화면 경고가 차례로 나옵니다. 어느 단계에서도 도로가 보입니다.</figcaption>
+    <figcaption>작은 안내, 중간 경고, 전체 화면 경고가 차례로 나옵니다. 같은 카드가 제자리에서 커집니다.</figcaption>
   </figure>
 </section>
 
 <section class="doc-section">
   <h2>단계</h2>
   <div class="hmi-states" data-device="c4" data-scene="alert">
-    <figure data-at="0"><figcaption>C4 작은 안내. 길면 먼저 글자를 줄이고, 그래도 길면 두 줄로 나눕니다.</figcaption></figure>
-    <figure data-at="5"><figcaption>C4 중간 경고. 속도와 표지판이 사라지고 문구가 자리를 씁니다.</figcaption></figure>
+    <figure data-at="1"><figcaption>C4 작은 안내. 길면 먼저 글자를 줄이고, 그래도 길면 두 줄로 나눕니다.</figcaption></figure>
+    <figure data-at="5"><figcaption>C4 중간 경고. 위쪽 정보가 비키고 현재속도는 남습니다.</figcaption></figure>
     <figure data-at="9"><figcaption>C4 전체 화면 경고</figcaption></figure>
   </div>
   <div class="table-wrap">
     <table class="doc-table">
-      <thead><tr><th>단계</th><th>C3</th><th>C4</th></tr></thead>
+      <thead><tr><th>단계</th><th>C3 첫 줄</th><th>C3 둘째 줄</th><th>C4 첫 줄</th><th>C4 둘째 줄</th></tr></thead>
       <tbody>
-        <tr><td>작은 안내</td><td>{{value.alert.c3.smallSize}}px 한 줄. 둘째 줄은 적지 않음</td><td>{{value.alert.c4.smallSize}}px에서 {{value.alert.c4.minSize}}px까지</td></tr>
-        <tr><td>중간 경고</td><td>{{value.alert.c3.midSize}}px, 둘째 줄 {{value.alert.c3.subSize}}px</td><td>위와 같고 둘째 줄 {{value.alert.c4.subSize}}px</td></tr>
-        <tr><td>전체 화면</td><td>{{value.alert.c3.fullSize}}px, 테두리 {{value.alert.c3.frame}}px</td><td>{{value.alert.c4.fullSize}}px에서 {{value.alert.c4.fullMinSize}}px까지, 테두리 {{value.alert.c4.frame}}px</td></tr>
+        <tr><td>작은 안내</td><td>{{value.alert.c3.smallSize}}px</td><td>{{value.alert.c3.subSize}}px</td><td>{{value.alert.c4.smallSize}}px</td><td>{{value.alert.c4.subSize}}px</td></tr>
+        <tr><td>중간 경고</td><td>{{value.alert.c3.midSize}}px</td><td>{{value.alert.c3.subSize}}px</td><td>{{value.alert.c4.midSize}}px</td><td>{{value.alert.c4.subSize}}px</td></tr>
+        <tr><td>전체 화면</td><td>{{value.alert.c3.fullSize}}px</td><td>{{value.alert.c3.fullSubSize}}px</td><td>{{value.alert.c4.fullSize}}px</td><td>{{value.alert.c4.fullSubSize}}px</td></tr>
+        <tr><td>접힌 안내</td><td>{{value.alert.c3.foldedSize}}px</td><td>없음</td><td>{{value.alert.c4.foldedSize}}px</td><td>없음</td></tr>
       </tbody>
     </table>
   </div>
@@ -34,36 +35,74 @@
 <section class="doc-section">
   <h2>등급과 색</h2>
   <p>크기와 색은 따로 정해집니다. 크기는 자리를 얼마나 쓰는지, 색은 얼마나 위험한지입니다.</p>
-  <div class="hmi-states" data-device="c3" data-scene="base" data-only="alert" data-crop="200 170 1760 260">
-    <figure data-patch='{"alert":{"size":2,"status":0,"text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>안내. {{swatch.alert.common.info}}</figcaption></figure>
-    <figure data-patch='{"alert":{"size":2,"status":1,"text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>주의. {{swatch.alert.common.caution}}</figcaption></figure>
-    <figure data-patch='{"alert":{"size":2,"status":2,"text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>위험. {{swatch.alert.common.danger}}</figcaption></figure>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="alert" data-crop="380 0 1400 330">
+    <figure data-patch='{"alert":{"size":2,"status":0,"type":"laneChangeBlocked/warning","text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>안내. {{swatch.alert.common.info}}</figcaption></figure>
+    <figure data-patch='{"alert":{"size":2,"status":1,"type":"laneChangeBlocked/warning","text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>주의. {{swatch.alert.common.caution}}</figcaption></figure>
+    <figure data-patch='{"alert":{"size":2,"status":2,"type":"laneChangeBlocked/warning","text1":"사각지대에 차량이 감지되었습니다","text2":"차선 변경이 일시 보류됩니다"}}'><figcaption>위험. 바탕 {{swatch.notice-card.common.danger}}</figcaption></figure>
   </div>
-  <p>둘째 줄은 등급과 상관없이 아이보리입니다. 전체 화면 경고는 첫 줄도 아이보리로 쓰고 색은 테두리가 맡습니다.</p>
+  <p>둘째 줄은 등급과 상관없이 아이보리입니다. 위험은 바탕이 빨강이고 첫 줄도 아이보리입니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>그림</h2>
+  <p>말이 달라도 뜻을 알 수 있게 그림을 하나 붙입니다. 경고 이름에서 정하고, 감긴 눈과 핸들은 <a href="driver-monitor.html">DM</a> 과 같은 그림입니다.</p>
+  <div class="hmi-states" data-device="c3" data-scene="base" data-only="alert" data-crop="380 0 1400 290">
+    <figure data-patch='{"alert":{"size":2,"status":1,"type":"driverDistracted2/warning","text1":"도로를 주시하세요","text2":"운전자 도로주시 불안"}}'><figcaption>감긴 눈. 앞을 보지 않음</figcaption></figure>
+    <figure data-patch='{"alert":{"size":2,"status":1,"type":"driverUnresponsive2/warning","text1":"핸들을 잡아주세요","text2":"운전자 응답없음"}}'><figcaption>핸들. 직접 잡아야 함</figcaption></figure>
+    <figure data-patch='{"alert":{"size":2,"status":1,"type":"radarStationaryLead/warning","text1":"전방 물체 주의","text2":"전방을 확인하고 감속을 준비하세요"}}'><figcaption>세모 느낌표. 그 밖의 주의와 위험</figcaption></figure>
+    <figure data-patch='{"alert":{"size":2,"status":0,"type":"seatbeltNotLatched/noEntry","text1":"openpilot 사용 불가","text2":"안전벨트를 착용해주세요"}}'><figcaption>빗금 원. 켤 수 없음</figcaption></figure>
+    <figure data-patch='{"alert":{"size":1,"status":0,"type":"userBookmark/permanent","text1":"북마크 저장됨","text2":""}}'><figcaption>동그라미 i. 그 밖의 안내</figcaption></figure>
+    <figure data-patch='{"alert":{"size":1,"status":0,"type":"preLaneChangeRight/warning","text1":"안전하면 핸들을 오른쪽으로 돌리세요","text2":""}}'><figcaption>꺾쇠. 가려는 쪽에 붙임</figcaption></figure>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>카드</h2>
+  <p>경고와 <a href="auto-signal.html">자동 방향지시등</a>은 같은 카드를 쓰고, 판은 <a href="traffic-light.html">신호등</a>과 같습니다. 여백과 그림은 첫 줄 글자 크기에서 정해져 두 기기와 모든 단계의 비율이 같습니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>곳</th><th>첫 줄 크기 대비</th></tr></thead>
+      <tbody>
+        <tr><td>좌우 여백</td><td>{{value.notice-card.common.padX}}</td></tr>
+        <tr><td>위아래 여백</td><td>{{value.notice-card.common.padY}}</td></tr>
+        <tr><td>그림</td><td>한 줄 {{value.notice-card.common.icon}}, 두 줄 {{value.notice-card.common.iconTall}}</td></tr>
+        <tr><td>그림과 글자 사이</td><td>{{value.notice-card.common.iconGap}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>움직임</h2>
+  <ul>
+    <li>{{value.motion.show}}ms에 내려오고 {{value.motion.hide}}ms에 올라갑니다. 위험은 두 배 빠르게 내려옵니다.</li>
+    <li>떠 있는 동안 단계나 문구가 바뀌면 다시 내려오지 않고 제자리에서 {{value.motion.roll}}ms 동안 커지거나 줄어듭니다. 숫자만 바뀌면 움직이지 않습니다.</li>
+    <li>안내가 {{value.notice-card.common.fold}}ms보다 오래 가면 상태 줄 아래 한 줄로 접습니다. 비켜 있던 정보가 돌아옵니다. 주의와 위험은 접지 않습니다.</li>
+    <li>같은 문구가 {{value.notice-card.common.again}}ms 안에 돌아오면 바로 제자리에 놓습니다.</li>
+  </ul>
 </section>
 
 <section class="doc-section">
   <h2>규칙</h2>
   <ul>
-    <li>경고는 첫 화면부터 또렷합니다. 서서히 나타나지 않습니다. C3의 작은 안내와 중간 경고만 {{value.motion.hide}}ms에 걸쳐 사라집니다.</li>
-    <li><a href="driver-monitor.html">DM</a>은 C3에서 작은 안내나 중간 경고 동안 그대로 남고, C4에서는 어떤 경고든 자리를 내줍니다.</li>
-    <li>C3에서는 <a href="auto-signal.html">자동 방향지시등</a> 안내가 경고 아래로 내려가고, <a href="lead-box.html">앞차 박스</a>가 문구 밑으로 낮아집니다.</li>
-    <li>C4에서는 단계와 상관없이 앞차 박스, 정지 콘, 속도, 표지판, 회전 안내, 자동 방향지시등이 자리를 비웁니다. 시각, 당근, <a href="side-light.html">옆빛</a>은 남습니다.</li>
-    <li>전체 화면 경고에서는 글자와 빛을 모두 거두고 도로 위 그림만 남깁니다. <a href="path.html">경로</a>, <a href="lane-line.html">차선</a>, <a href="blindspot.html">BSD</a>는 남고 앞차 박스, <a href="stop-cone.html">정지 콘</a>, <a href="phase-label.html">주행 상태 문구</a>, <a href="follow-line.html">TF</a>, <a href="radar-target.html">레이더 표시</a>는 빠집니다. C4의 <a href="side-column.html">오른쪽 열</a>도 그대로입니다. 이때 남은 표시는 흐르는 움직임을 멈춥니다.</li>
-    <li>C3 문구는 {{value.alert.c3.maxWidth}}px를 넘으면 끝을 줄임표로 자릅니다.</li>
+    <li>C3는 카드가 떠 있는 동안 <a href="device-status.html">기기 상태</a>, <a href="link-status.html">GPS·NAVI·ROUTE·APN</a>, <a href="compute-badge.html">eGPU·Jetson</a>이 비킵니다. 자동 방향지시등과 신호등은 카드 아래로 내려가고, <a href="lead-box.html">앞차 박스</a>는 그보다 위로 올라가지 않습니다.</li>
+    <li>C4는 화면이 낮아 위쪽 정보가 모두 비킵니다. 현재속도, 주행모드, 차간 막대, 앞차, 회전 안내는 남습니다.</li>
+    <li>전체 화면 경고에서는 네 변을 색으로 감싸고 시각, 당근, 표지판, 회전 안내, <a href="side-light.html">옆빛</a>을 숨깁니다. 남은 표시는 흐르는 움직임을 멈춥니다.</li>
+    <li>문구는 자르지 않습니다. 카드를 넓히고, 첫 줄을 {{value.notice-card.common.shrink}}배까지 줄이고, 그래도 길면 두 줄로 나눕니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>첫 줄에 할 일, 둘째 줄에 까닭</li><li>단계를 글자 크기와 테두리로도 구분하기</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>화면을 까맣게 덮고 글자만 띄우기</li><li>문구나 테두리를 깜박이기</li><li>경고 문구를 화면에서 고쳐 쓰기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>화면을 까맣게 덮고 글자만 띄우기</li><li>카드나 테두리를 깜박이기</li><li>카드를 앞차나 앞길 위에 두기</li><li>경고 문구를 화면에서 고쳐 쓰기</li></ul></div>
   </div>
 </section>
 
 <section class="doc-section">
   <h2>토큰</h2>
   {{tokens:alert}}
+  {{tokens:notice-card}}
 </section>
 
 <section class="doc-section">
   <h2>관련</h2>
-  <div class="doc-links"><a href="../guidelines/alert-priority.html">경고 우선순위</a><a href="auto-signal.html">자동 방향지시등</a><a href="driver-monitor.html">DM</a><a href="../foundations/states.html">상태</a></div>
+  <div class="doc-links"><a href="../guidelines/alert-priority.html">경고 우선순위</a><a href="auto-signal.html">자동 방향지시등</a><a href="driver-monitor.html">DM</a><a href="traffic-light.html">신호등</a><a href="../foundations/states.html">상태</a></div>
 </section>

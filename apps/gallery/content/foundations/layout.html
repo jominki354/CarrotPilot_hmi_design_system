@@ -15,7 +15,7 @@
       <thead><tr><th>자리</th><th>부품</th><th>이유</th></tr></thead>
       <tbody>
         <tr><td>왼쪽 위</td><td><a href="../components/clock.html">시각·날짜</a></td><td>자주 보지 않지만 늘 같은 곳에서 찾습니다.</td></tr>
-        <tr><td>가운데 위</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, 그 아래 <a href="../components/traffic-light.html">신호등</a>, <a href="../components/alert.html">경고</a> 와 <a href="../components/auto-signal.html">자동 방향지시등</a></td><td>경고는 도로를 보던 눈에서 가까운 쪽에 둡니다.</td></tr>
+        <tr><td>가운데 위</td><td><a href="../components/device-status.html">기기 상태</a>, <a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, 그 아래 <a href="../components/traffic-light.html">신호등</a>. <a href="../components/alert.html">경고</a> 카드는 맨 위에서 내려옵니다.</td><td>카드는 하늘 쪽에만 있어 앞길을 가리지 않습니다.</td></tr>
         <tr><td>오른쪽 위</td><td><a href="../components/device-status.html">기기 상태</a>, <a href="../components/carrot-mark.html">당근</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a></td><td>기기 상태를 한곳에 모읍니다.</td></tr>
         <tr><td>왼쪽 아래</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/speed-reason.html">속도 이유</a>, <a href="../components/speed.html">현재속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/drive-mode.html">기어·주행모드</a>, <a href="../components/driver-monitor.html">DM</a></td><td>속도에 관한 것은 모두 여기 있습니다.</td></tr>
         <tr><td>가운데 아래</td><td><a href="../components/lane-guide.html">차로 안내</a>, 바로 위에 <a href="../components/lane-mode.html">lanemode·laneless</a></td><td>내 차가 놓인 차로 바로 아래라 화살표와 실제 차로가 이어집니다.</td></tr>
@@ -79,7 +79,7 @@
         <tr><td>회전 안내의 마지막 줄이 김</td><td>글자를 {{value.turn-guide.c3.etaSize}}px 에서 {{value.turn-guide.c3.etaMin}}px 으로 줄임</td><td>도착 시각부터 뺍니다.</td></tr>
         <tr><td>차로가 많아 회전 안내와 가까워짐</td><td>길 이름과 마지막 줄의 폭을 줄임</td><td>차로 폭을 좁힙니다. 표지판은 움직이지 않습니다.</td></tr>
         <tr><td>세 자리 속도와 차간 막대</td><td>막대를 오른쪽으로 옮김</td><td>옮길 때와 돌아올 때의 기준 속도를 다르게 두어 100 근처에서 왔다 갔다 하지 않습니다.</td></tr>
-        <tr><td>C4 경고 문구가 김</td><td>글자를 줄임</td><td>두 줄로 나눕니다.</td></tr>
+        <tr><td>경고 문구가 김</td><td>카드를 넓히고, 첫 줄을 {{value.notice-card.common.shrink}}배까지 줄임</td><td>두 줄로 나눕니다. 자르지 않습니다.</td></tr>
       </tbody>
     </table>
   </div>
@@ -102,7 +102,7 @@
   <ul>
     <li>가운데 도로 위에 고정된 글자를 두지 않습니다. 주행 상태 문구처럼 도로와 관련된 글자만 잠깐 나옵니다.</li>
     <li>정보가 생겼다고 옆 정보를 밀어내지 않습니다.</li>
-    <li>상자나 구분선으로 구역을 나누지 않습니다.</li>
+    <li>상자나 구분선으로 구역을 나누지 않습니다. 판을 쓰는 것은 신호등과 알림 카드뿐입니다.</li>
   </ul>
 </section>
 
