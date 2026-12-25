@@ -23,6 +23,11 @@
         "$type": "dimension",
         "$value": 18,
         "$description": "설정속도와 바로 위 속도 이유 사이"
+      },
+      "sideDigits": {
+        "$type": "number",
+        "$value": 3.4,
+        "$description": "설정속도와 이유가 함께 쓰는 칸의 폭. 설정속도 숫자 칸 수"
       }
     },
     "c4": {

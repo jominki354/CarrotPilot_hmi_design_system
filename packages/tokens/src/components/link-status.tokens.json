@@ -24,7 +24,7 @@
       },
       "y": {
         "$type": "dimension",
-        "$value": 180
+        "$value": "{layout.c3.row2}"
       },
       "gap": {
         "$type": "dimension",
@@ -46,7 +46,7 @@
       },
       "y": {
         "$type": "dimension",
-        "$value": 56
+        "$value": "{layout.c4.row2}"
       },
       "rightInset": {
         "$type": "dimension",

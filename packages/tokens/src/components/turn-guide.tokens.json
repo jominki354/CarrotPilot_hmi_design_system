@@ -49,19 +49,15 @@
       },
       "distanceLift": {
         "$type": "dimension",
-        "$value": 144
+        "$value": 140
       },
       "glyphLift": {
         "$type": "dimension",
-        "$value": 202
+        "$value": 198
       },
       "roadLift": {
         "$type": "dimension",
-        "$value": 68
-      },
-      "etaLift": {
-        "$type": "dimension",
-        "$value": 4
+        "$value": 64
       },
       "maxWidth": {
         "$type": "dimension",
@@ -92,11 +88,11 @@
       },
       "glyphY": {
         "$type": "dimension",
-        "$value": 152
+        "$value": 156
       },
       "distanceY": {
         "$type": "dimension",
-        "$value": 220
+        "$value": 226
       },
       "insetX": {
         "$type": "dimension",

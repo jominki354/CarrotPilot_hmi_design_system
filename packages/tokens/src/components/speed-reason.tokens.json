@@ -15,13 +15,13 @@
     "c3": {
       "size": {
         "$type": "dimension",
-        "$value": "{font.c3.note}"
+        "$value": "{font.c3.sub}"
       }
     },
     "c4": {
       "size": {
         "$type": "dimension",
-        "$value": 23
+        "$value": "{font.c4.sub}"
       },
       "gap": {
         "$type": "dimension",

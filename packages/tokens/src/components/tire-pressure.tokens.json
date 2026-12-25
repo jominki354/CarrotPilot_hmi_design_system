@@ -6,10 +6,6 @@
         "$type": "color",
         "$value": "{color.text.primary}"
       },
-      "low": {
-        "$type": "color",
-        "$value": "{color.status.danger}"
-      },
       "empty": {
         "$type": "color",
         "$value": "{color.text.off}"
@@ -50,7 +46,7 @@
       },
       "reserve": {
         "$type": "dimension",
-        "$value": 92,
+        "$value": 108,
         "$description": "오른쪽 숫자 자리"
       },
       "leftReserve": {

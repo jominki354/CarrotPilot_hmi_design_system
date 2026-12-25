@@ -31,7 +31,7 @@ export function drawTurnGuide(ui) {
   if (turn.code) drawTurnArrow(ui, turn.code, turn.right - turn.distanceW - t.glyphGap / 2, baseY - t.glyphLift, t.glyph, turn.status.color, { size: t.arriveSize, width: t.glyphGap - 16 });
   if (turn.road) drawText(ui, turn.road, turn.right, baseY - t.roadLift, { size: t.roadSize, color: t.color, maxWidth: turn.maxWidth, ...right });
   if (turn.eta.text) {
-    drawText(ui, turn.eta.text, turn.right, baseY - t.etaLift, { size: turn.eta.size, color: turn.status.color === t.caution ? t.caution : t.sub, maxWidth: turn.maxWidth, ...right });
+    drawText(ui, turn.eta.text, turn.right, baseY, { size: turn.eta.size, color: turn.status.color === t.caution ? t.caution : t.sub, maxWidth: turn.maxWidth, ...right });
   }
   ctx.restore();
 }

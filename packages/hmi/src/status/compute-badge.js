@@ -1,5 +1,5 @@
 import { fadeIn } from '../core/motion.js';
-import { drawText, fitLines, measureText, outlineColor, outlineWidth, weight } from '../core/text.js';
+import { drawBadge, drawText, fitLines, measureText, outlineColor, outlineWidth, weight } from '../core/text.js';
 import { fillCircle } from '../core/shape.js';
 import { layoutCarrotCorner } from '../layout/carrot-corner.js';
 import { layoutCompactTop } from '../layout/compact-top.js';
@@ -43,14 +43,16 @@ function drawWide(ui, source, t) {
   const width = Math.max(...lines.map((line) => measureText(ctx, line, t.size, weight.text)));
   if (width + lead > room) return;
   const x = Math.min(layoutCarrotCorner(ui).x + (width + lead) / 2, right);
-  lines.forEach((line, i) => drawText(ui, line, x, t.y + i * t.lineHeight, { size: t.size, color: badge.color, align: 'right' }));
+  const draw = badge.state === 'error' ? drawBadge : drawText;
+  lines.forEach((line, i) => draw(ui, line, x, t.y + i * t.lineHeight, { size: t.size, color: badge.color, align: 'right' }));
   drawDot(ui, badge, x - measureText(ctx, lines[0], t.size, weight.text) - t.dotGap - t.dot, t.y - t.size * 0.36, t.dot);
 }
 
 function drawCompact(ui, t) {
   const { badge } = layoutCompactTop(ui);
   if (!badge) return;
-  badge.lines.forEach((line, i) => drawText(ui, line, badge.x + t.textX, t.y + i * t.lineHeight, { size: t.size, color: badge.color, maxWidth: badge.width }));
+  const draw = badge.state === 'error' ? drawBadge : drawText;
+  badge.lines.forEach((line, i) => draw(ui, line, badge.x + t.textX, t.y + i * t.lineHeight, { size: t.size, color: badge.color, maxWidth: badge.width }));
   drawDot(ui, badge, badge.x + t.dotX, t.dotY, t.dot);
 }
 

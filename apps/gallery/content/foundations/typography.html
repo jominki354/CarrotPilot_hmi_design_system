@@ -17,11 +17,11 @@
         <tr><td>본문</td><td>{{value.font.c3.body}}px</td><td>{{value.font.c4.body}}px</td><td><a href="../components/alert.html">경고</a> 작은 단계, 도로 이름</td></tr>
         <tr><td>보조</td><td>{{value.font.c3.sub}}px</td><td>{{value.font.c4.sub}}px</td><td>날짜, <a href="../components/device-status.html">기기 상태</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/drive-mode.html">기어·주행모드</a></td></tr>
         <tr><td>상태</td><td>{{value.font.c3.tag}}px</td><td>{{value.font.c4.tag}}px</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a>, 이름표</td></tr>
-        <tr><td>가장 작음</td><td>{{value.font.c3.note}}px</td><td>-</td><td>C3 <a href="../components/speed-reason.html">속도 이유</a>. 설정속도 바로 위에 붙습니다.</td></tr>
+        <tr><td>가장 작음</td><td>{{value.font.c3.note}}px</td><td>-</td><td>알림 카드 안 둘째 줄의 하한. 카메라 위에는 쓰지 않습니다.</td></tr>
       </tbody>
     </table>
   </div>
-  <p>"쓰는 곳"은 C3 기준입니다. C4의 제목 단계 {{value.font.c4.title}}px 는 정해 두었지만 지금 쓰는 부품이 없습니다. C3에서는 이 가장 작은 단계보다 작은 글자를 쓰지 않습니다. 노면에 붙은 <a href="../components/follow-line.html">TF</a> 와 멀리 있는 앞차의 거리만 예외입니다. 각 크기가 눈에 얼마나 크게 보이는지는 <a href="../guidelines/measurement.html">크기와 시야각</a> 에 있습니다.</p>
+  <p>"쓰는 곳"은 C3 기준입니다. C4의 제목 단계 {{value.font.c4.title}}px 는 정해 두었지만 지금 쓰는 부품이 없습니다. C3에서 카메라 위에 놓는 글자는 상태 단계 {{value.font.c3.tag}}px 이 가장 작습니다. 빨간 판 안의 글자는 판이 원래 자리에 들어가도록 {{value.badge.scale}}배로 줄입니다. 노면에 붙은 <a href="../components/follow-line.html">TF</a> 와 멀리 있는 앞차의 거리만 예외입니다. 각 크기가 눈에 얼마나 크게 보이는지는 <a href="../guidelines/measurement.html">크기와 시야각</a> 에 있습니다.</p>
   <h3>단계 밖의 크기</h3>
   <div class="table-wrap">
     <table class="doc-table">
@@ -31,7 +31,6 @@
         <tr><td>C4 <a href="../components/alert.html">경고</a></td><td>{{value.alert.c4.midSize}}px, 둘째 줄 {{value.alert.c4.subSize}}px</td><td>카드 안에 그림과 두 줄이 들어갑니다.</td></tr>
         <tr><td>C4 <a href="../components/clock.html">시각·날짜</a></td><td>{{value.clock.c4.size}}px, 날짜 없이 {{value.clock.c4.sizeAlone}}px</td><td>폭이 좁아 날짜가 함께 있을 때와 시각만 있을 때를 나눕니다.</td></tr>
         <tr><td>C4 <a href="../components/drive-mode.html">기어·주행모드</a></td><td>{{value.drive-mode.c4.size}}px</td><td>기어, 모드, 막대가 한 줄에 들어갑니다.</td></tr>
-        <tr><td>C4 <a href="../components/speed-reason.html">속도 이유</a></td><td>{{value.speed-reason.c4.size}}px</td><td>설정속도 옆에 붙습니다.</td></tr>
         <tr><td>C4 <a href="../components/turn-guide.html">회전 안내</a></td><td>{{value.turn-guide.c4.distanceSize}}px</td><td>거리 하나만 보이므로 본문보다 큽니다.</td></tr>
         <tr><td>C3 <a href="../components/lead-box.html">앞차 박스</a> 거리</td><td>{{value.lead-box.c3.digitMin}}px 에서 {{value.lead-box.c3.digitMax}}px 사이</td><td>앞차가 멀어 박스가 작아지면 숫자도 줄입니다.</td></tr>
       </tbody>

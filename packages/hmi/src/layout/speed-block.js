@@ -27,7 +27,7 @@ export function layoutSpeedBlock(ui) {
   const cap = (size) => size * block.cap;
 
   const x = big ? screen.padX : block.x;
-  const baseline = screen.height - (big ? screen.speedBottom : block.bottom);
+  const baseline = screen.height - (big ? screen.bottom : block.bottom);
   const speedY = baseline - block.row;
   const heroSize = !big && num(frame.speedKph) >= 99.5 ? speedT.sizeWide : speedT.size;
   const slots = speedSlots(ui);
@@ -35,9 +35,9 @@ export function layoutSpeedBlock(ui) {
   const speedText = String(Math.round(num(frame.speedKph)));
   const speed = { text: speedText, x, y: speedY, size: heroSize, w: speedText.length * digitWidth(ctx, heroSize, weight.value) };
 
-  // C3 는 현재속도 바로 오른쪽 한 칸에 이유와 설정속도를 쌓는다. 칸 폭이 세 자리로 정해져 있어 글자가 바뀌어도 막대가 밀리지 않는다
+  // C3 는 현재속도 바로 오른쪽 한 칸에 이유와 설정속도를 쌓는다. 칸 폭이 정해져 있어 글자가 바뀌어도 막대가 밀리지 않는다
   const sideX = big ? x + slots * digitWidth(ctx, speedT.size, weight.value) + block.side : x;
-  const sideW = big ? 3 * digitWidth(ctx, setT.size, weight.value) : 0;
+  const sideW = big ? block.sideDigits * digitWidth(ctx, setT.size, weight.value) : 0;
   const setY = big ? speedY : speedY - cap(block.liftBase) - block.lift;
   const known = hasSetSpeed(frame);
   const setText = known ? String(Math.round(frame.setSpeedKph)) : '--';
@@ -72,7 +72,7 @@ export function layoutSpeedBlock(ui) {
   if (state) {
     const t = ui.tokens('driver-monitor');
     const word = monitorWord(state);
-    monitor = { state, word, r: t.radius, x: rowEnd + t.gap + t.radius, y: baseline - cap(modeT.size) / 2, w: t.radius * 2 + t.wordGap + measureText(ctx, word, t.wordSize, weight.text) };
+    monitor = { state, word, baseline, r: t.radius, x: rowEnd + t.gap + t.radius, y: baseline - cap(modeT.size) / 2, w: t.radius * 2 + t.wordGap + measureText(ctx, word, t.wordSize, weight.text) };
   }
   return { speed, setSpeed, reason, gear, mode, gap, monitor, slots, baseline };
 }

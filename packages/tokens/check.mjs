@@ -46,6 +46,8 @@ for (const name of checked) {
 }
 expect(contrast(value['color.sign.ink'], value['color.sign.face']) >= 7, 'color.sign.ink: 표지판 숫자의 대비가 7 보다 낮습니다');
 
+expect(contrast(value['badge.ink'], value['badge.body']) >= MIN_CONTRAST, 'badge.ink: 빨간 판 위 글자의 대비가 4.5 보다 낮습니다');
+
 const baselineFile = path.join(packageRoot, 'tokens.baseline.json');
 const names = tokens.map((t) => t.path).sort();
 if (process.argv.includes('--update')) await writeFile(baselineFile, `${JSON.stringify(names, null, 1)}\n`);

@@ -12,7 +12,7 @@
   </figure>
   <div class="hmi-states" data-device="c3" data-scene="white" data-crop="0 0 1080 240">
     <figure data-patch='{"light":null}'><figcaption>눈부실 때, 맞추기 전</figcaption></figure>
-    <figure data-patch='{}'><figcaption>눈부실 때, 맞춘 뒤. 외곽선과 그림자, 위쪽 음영이 진합니다.</figcaption></figure>
+    <figure data-patch='{}'><figcaption>눈부실 때, 맞춘 뒤. 외곽선과 둘레의 번짐, 위쪽 음영이 진합니다.</figcaption></figure>
   </div>
   <div class="hmi-states" data-device="c3" data-scene="tunnel" data-at="0" data-crop="0 580 1080 500">
     <figure data-patch='{"light":null}'><figcaption>어두울 때, 맞추기 전</figcaption></figure>
@@ -43,7 +43,7 @@
       <tbody>
         <tr><td>외곽선 두께</td><td>1배</td><td>{{value.ambient.outlineGrow}}배</td><td>같음</td></tr>
         <tr><td>외곽선 진하기</td><td>{{value.outline.alpha}}</td><td>{{value.ambient.outlineAlpha}}</td><td>같음</td></tr>
-        <tr><td>그림자 진하기</td><td>{{value.shadow.alpha}}</td><td>{{value.ambient.shadowAlpha}}</td><td>같음</td></tr>
+        <tr><td>둘레 음영 진하기</td><td>{{value.shadow.alpha}}</td><td>{{value.ambient.shadowAlpha}}</td><td>같음</td></tr>
         <tr><td>위쪽 음영</td><td>{{value.scrim.common.strength}}</td><td>{{value.scrim.common.glare}}</td><td>{{value.scrim.common.night}}</td></tr>
         <tr><td>아래쪽 음영</td><td>{{value.scrim.common.strength}}</td><td>같음</td><td>{{value.scrim.common.night}}</td></tr>
         <tr><td>하얀 글자, 표지판</td><td>1배</td><td>같음</td><td>밝기 {{value.ambient.ink}}배</td></tr>

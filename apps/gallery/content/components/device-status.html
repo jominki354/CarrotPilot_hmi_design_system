@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>기기 상태</h1>
-  <p class="doc-lead">기기가 뜨겁거나 저장 공간이 모자라면 당근이 멈출 수 있습니다. 평소에는 조용한 숫자로 두고, 한계를 넘은 칸만 빨강으로 바꿉니다.</p>
+  <p class="doc-lead">기기가 뜨겁거나 저장 공간이 모자라면 당근이 멈출 수 있습니다. 평소에는 조용한 숫자로 두고, 한계를 넘은 칸만 빨간 판으로 바꿉니다.</p>
   {{component:device-status}}
 </header>
 
@@ -16,7 +16,7 @@
   <h2>칸</h2>
   <div class="table-wrap">
     <table class="doc-table">
-      <thead><tr><th>이름</th><th>값</th><th>빨강이 되는 때</th></tr></thead>
+      <thead><tr><th>이름</th><th>값</th><th>빨간 판이 되는 때</th></tr></thead>
       <tbody>
         <tr><td><code>SR</code></td><td>조향비. 소수 한 자리</td><td>없음</td></tr>
         <tr><td><code>CPU</code></td><td>처리 장치 온도</td><td>{{value.device-status.common.cpuLimit}}°C 초과</td></tr>
@@ -27,7 +27,7 @@
     </table>
   </div>
   <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="device-status carrot-mark" data-crop="560 0 1600 240" data-patch='{"showTpms":0,"device":{"cpuTempC":86,"memoryPct":42,"freeSpacePct":62,"voltage":13.9}}'>
-    <figcaption>온도만 높음. 이름과 값이 함께 빨강입니다.</figcaption>
+    <figcaption>온도만 높음. 값에 빨간 판이 생기고 이름이 또렷해집니다.</figcaption>
   </figure>
   <figure class="hmi-demo" data-device="c3" data-scene="base" data-only="device-status carrot-mark" data-crop="560 0 1600 240" data-patch='{"showTpms":0,"borderInfo":null,"device":{"cpuTempC":58,"memoryPct":42,"freeSpacePct":62,"voltage":null}}'>
     <figcaption>받지 못한 <code>SR</code> 과 <code>VOLT</code> 는 칸을 빼고 나머지를 오른쪽으로 모읍니다.</figcaption>
@@ -50,14 +50,14 @@
 <section class="doc-section">
   <h2>규칙</h2>
   <ul>
-    <li>평소 색은 {{swatch.device-status.common.value}}, 한계를 넘으면 {{swatch.device-status.common.danger}} 입니다. 중간 단계의 주의색은 없습니다.</li>
+    <li>평소 색은 {{swatch.device-status.common.value}}, 한계를 넘으면 {{swatch.badge.body}} 판 위의 {{swatch.badge.ink}} 입니다. 판은 원래 칸 안에 들어가 옆 칸을 밀지 않습니다. 중간 단계의 주의색은 없습니다.</li>
     <li><code>DISK</code> 는 원본과 같이 남은 공간이 아니라 쓴 공간입니다. 숫자가 클수록 찬 것입니다.</li>
     <li>C3는 설정에서 끌 수 있습니다. C4는 디버그 표시를 켰을 때만 나옵니다.</li>
     <li>C4에서 값을 받지 못하면 <code>--</code> 와 <code>--.-</code> 로 자리를 지킵니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>한계를 넘은 칸만 색을 바꾸기</li><li>값이 떨려도 자리는 고정</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>정상을 초록으로 칠하기</li><li>막대나 계기 그림으로 바꾸기</li><li>빨강이 된 칸을 깜박이기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>정상을 초록으로 칠하기</li><li>막대나 계기 그림으로 바꾸기</li><li>빨간 판이 된 칸을 깜박이기</li></ul></div>
   </div>
 </section>
 

@@ -3,12 +3,12 @@ import { holdValue, presence, stay } from '../core/motion.js';
 import { num } from '../core/number.js';
 import { fillCircle } from '../core/shape.js';
 import { speedLimit } from '../core/state.js';
-import { drawFittedNumber, drawText, weight } from '../core/text.js';
+import { drawBadge, drawFittedNumber, drawText, weight } from '../core/text.js';
 import { layoutGuideBlock } from '../layout/guide-block.js';
 
 export const speedLimitMeta = {
   id: 'speed-limit', name: '제한속도', group: 'guide', devices: ['c3', 'c4'], tokens: ['speed-limit'],
-  summary: '실제 표지판 모양의 제한속도. 표지판은 바뀌지 않고, 넘으면 위에 넘은 만큼(+11)을 적습니다. 카메라 앞에서는 빨강입니다.',
+  summary: '실제 표지판 모양의 제한속도. 표지판은 바뀌지 않고, 넘으면 위에 넘은 만큼(+11)을 적습니다. 카메라 앞에서는 CAM 위에 빨간 판으로 적습니다.',
 };
 
 /** 제한속도 근처에서 넘은 표시가 오락가락하지 않게: 2 km/h 넘으면 켜고, 제한속도 아래로 내려와야 끈다 */
@@ -28,13 +28,15 @@ function signPlace(ui, t) {
   return limit.value > 0 ? { ...limit, x: ui.screen.contentWidth - t.insetX, y: t.y } : null;
 }
 
-/** 표지판 위 글자. 카메라 앞이면 CAM, 넘으면 넘은 만큼을 붙인다 */
+/** 표지판 위 글자. 카메라 앞이면 CAM 이 늘 같은 자리에 있고, 넘은 만큼은 그 위에 쌓는다 */
 function drawLabel(ui, sign, over, x, y, t) {
   const style = { size: t.labelSize, weight: weight.value, align: 'center' };
   const extra = holdValue(ui, 'overBy', Math.round(num(ui.frame.speedKph) - sign.value), t.overInterval / 1000, t.overJump);
-  const label = stay(ui, 'overText', over && extra > 0 ? { text: `${sign.camera ? 'CAM ' : ''}+${extra}`, color: sign.camera ? t.labelCamera : t.labelOver } : null);
-  if (label && presence(label) > 0.01) drawText(ui, label.data.text, x, y, { ...style, color: label.data.color, alpha: presence(label) });
-  else if (sign.camera) drawText(ui, 'CAM', x, y, { ...style, color: t.label });
+  const label = stay(ui, 'overText', over && extra > 0 ? { text: `+${extra}`, camera: !!sign.camera } : null);
+  const shown = label && presence(label) > 0.01 ? { ...style, alpha: presence(label) } : null;
+  if (shown && label.data.camera) drawBadge(ui, label.data.text, x, y - t.overRise, shown);
+  else if (shown) drawText(ui, label.data.text, x, y, { ...shown, color: t.labelOver });
+  if (sign.camera && !(shown && !label.data.camera)) drawText(ui, 'CAM', x, y, { ...style, color: t.label });
 }
 
 export function drawSpeedLimit(ui) {

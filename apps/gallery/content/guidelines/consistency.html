@@ -14,6 +14,7 @@
         <tr><td>당근이 운전 중</td><td>엠버</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, <a href="../components/path.html">경로</a>, C3 <a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
         <tr><td>운전자가 개입함</td><td>아이보리</td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/gap-bar.html">차간 막대</a>, C3 <a href="../components/state-glow.html">조향·크루즈 빛</a></td></tr>
         <tr><td>옆 차로에 차가 있음</td><td>한쪽 감지는 앰버, 양쪽 감지는 크림슨</td><td><a href="../components/blindspot.html">BSD</a> 과 <a href="../components/side-light.html">옆빛</a> 가 함께 바뀜</td></tr>
+        <tr><td>작은 값이 위험함</td><td>빨간 판 위 아이보리 글자</td><td><a href="../components/device-status.html">기기 상태</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, <a href="../components/speed-limit.html">단속 카메라 초과</a>, <a href="../components/driver-monitor.html">DM</a>, <a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
         <tr><td>값이 없음</td><td><code>--</code></td><td><a href="../components/set-speed.html">설정속도</a>, <a href="../components/tire-pressure.html">타이어 공기압</a></td></tr>
         <tr><td>추천</td><td>경로의 색으로 채운 차로</td><td><a href="../components/lane-guide.html">차로 안내</a> 의 갈 차로</td></tr>
         <tr><td>거리</td><td>숫자 바로 뒤에 <code>m</code> 이나 <code>km</code></td><td><a href="../components/lead-box.html">앞차 박스</a>, <a href="../components/turn-guide.html">회전 안내</a>, <a href="../components/radar-target.html">레이더 표시</a></td></tr>
@@ -35,7 +36,7 @@
       <tbody>
         <tr><td>상태 판단을 한 파일에서만 한다 (<code>packages/hmi/src/core/state.js</code>)</td><td>켜짐, 개입, 꺼짐, 옆차, 신호의 기준이 부품마다 달라지지 않습니다.</td></tr>
         <tr><td>뜻 토큰을 함께 쓴다</td><td>색을 바꾸면 같은 뜻을 가진 곳이 모두 바뀝니다.</td></tr>
-        <tr><td>글자와 빛을 그리는 함수가 하나다</td><td>외곽선과 번짐의 모양이 어디서나 같습니다.</td></tr>
+        <tr><td>글자와 빛을 그리는 함수가 하나다</td><td>외곽선과 번짐, 빨간 판의 모양이 어디서나 같습니다.</td></tr>
         <tr><td>화면 문구를 한 파일에 둔다</td><td>같은 말이 다르게 적히지 않습니다.</td></tr>
       </tbody>
     </table>

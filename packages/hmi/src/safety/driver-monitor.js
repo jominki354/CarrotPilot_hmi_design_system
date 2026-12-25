@@ -1,6 +1,6 @@
 import { alpha } from '../core/color.js';
 import { num } from '../core/number.js';
-import { drawText, outlineWidth } from '../core/text.js';
+import { drawBadge, drawText, outlineWidth } from '../core/text.js';
 import { layoutSpeedBlock } from '../layout/speed-block.js';
 import { monitorState } from '../layout/monitor-word.js';
 import { closedEye, figurePen, wheelShape } from './figures.js';
@@ -52,6 +52,8 @@ export function drawDriverMonitor(ui) {
   const { monitor } = layoutSpeedBlock(ui);
   if (!monitor) return;
   const color = drawEye(ui, monitor.state, monitor.x, monitor.y, monitor.r, t);
-  const alarmed = monitor.state === 'warning' || monitor.state === 'wheel';
-  drawText(ui, monitor.word, monitor.x + monitor.r + t.wordGap, monitor.y + t.wordSize * 0.364, { size: t.wordSize, color: alarmed ? color : monitor.state === 'idle' ? t.off : t.word });
+  // 옆의 기어·주행모드와 같은 줄에 선다
+  const x = monitor.x + monitor.r + t.wordGap;
+  if (monitor.state === 'warning') drawBadge(ui, monitor.word, x, monitor.baseline, { size: t.wordSize });
+  else drawText(ui, monitor.word, x, monitor.baseline, { size: t.wordSize, color: monitor.state === 'wheel' ? color : monitor.state === 'idle' ? t.off : t.word });
 }

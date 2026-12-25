@@ -62,11 +62,11 @@
       },
       "y": {
         "$type": "dimension",
-        "$value": 128
+        "$value": "{layout.c3.row1}"
       },
       "dateY": {
         "$type": "dimension",
-        "$value": 200
+        "$value": "{layout.c3.row2}"
       },
       "dateOnlyY": {
         "$type": "dimension",
@@ -135,7 +135,7 @@
       },
       "y": {
         "$type": "dimension",
-        "$value": 35
+        "$value": "{layout.c4.row1}"
       },
       "yAlone": {
         "$type": "dimension",
@@ -143,7 +143,7 @@
       },
       "dateY": {
         "$type": "dimension",
-        "$value": 58
+        "$value": "{layout.c4.row2}"
       },
       "dateYAlone": {
         "$type": "dimension",
@@ -156,7 +156,7 @@
       },
       "recY": {
         "$type": "dimension",
-        "$value": 57,
+        "$value": "{layout.c4.row2}",
         "$description": "REC 글자 밑줄"
       },
       "recGap": {

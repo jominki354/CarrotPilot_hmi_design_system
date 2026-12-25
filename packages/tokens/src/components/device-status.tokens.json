@@ -15,10 +15,6 @@
         "$value": 0.76,
         "$description": "값이 먼저 읽히게 이름은 한 단계 낮춘다"
       },
-      "danger": {
-        "$type": "color",
-        "$value": "{color.status.danger}"
-      },
       "cpuLimit": {
         "$type": "number",
         "$value": 80,
@@ -51,7 +47,7 @@
       },
       "y": {
         "$type": "dimension",
-        "$value": 114
+        "$value": "{layout.c3.row1}"
       },
       "nameGap": {
         "$type": "dimension",
@@ -73,7 +69,7 @@
       },
       "y": {
         "$type": "dimension",
-        "$value": 32
+        "$value": "{layout.c4.row1}"
       },
       "gap": {
         "$type": "dimension",

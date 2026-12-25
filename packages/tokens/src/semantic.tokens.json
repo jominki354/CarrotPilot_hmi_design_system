@@ -239,7 +239,7 @@
       "sub": {
         "$type": "dimension",
         "$value": 60,
-        "$description": "날짜 · 상태 값 · 안내 두 번째 줄"
+        "$description": "날짜 · 상태 값 · 속도 이유 · 안내 두 번째 줄"
       },
       "tag": {
         "$type": "dimension",
@@ -249,7 +249,7 @@
       "note": {
         "$type": "dimension",
         "$value": 44,
-        "$description": "속도 이유. 가장 작은 글자이며 이보다 작게 쓰지 않는다"
+        "$description": "알림 카드 안 둘째 줄의 하한. 카메라 위에는 쓰지 않는다"
       }
     },
     "c4": {
@@ -329,46 +329,71 @@
     }
   },
   "shadow": {
-    "$description": "외곽선 오른쪽 아래로 떨어지는 옅은 그림자",
+    "$description": "외곽선 둘레로 고르게 번지는 어두운 음영. 한쪽으로 떨어뜨리지 않는다",
     "alpha": {
       "$type": "number",
-      "$value": 0.5,
+      "$value": 0.8,
       "$description": "진하기"
     },
     "ratio": {
       "$type": "number",
-      "$value": 0.045,
-      "$description": "글자 크기 대비 거리"
-    },
-    "shiftX": {
-      "$type": "number",
-      "$value": 0.7,
-      "$description": "세로 대비 가로 거리"
-    },
-    "blur": {
-      "$type": "number",
-      "$value": 1.1,
-      "$description": "거리 대비 번짐"
+      "$value": 0.16,
+      "$description": "글자 크기 대비 번짐(시그마)"
     },
     "c3": {
-      "min": {
-        "$type": "dimension",
-        "$value": 2.5
-      },
       "max": {
         "$type": "dimension",
-        "$value": 7
+        "$value": 12,
+        "$description": "번짐의 한계"
       }
     },
     "c4": {
-      "min": {
-        "$type": "dimension",
-        "$value": 1
-      },
       "max": {
         "$type": "dimension",
-        "$value": 2.4
+        "$value": 2.5,
+        "$description": "번짐의 한계"
       }
+    }
+  },
+  "badge": {
+    "$description": "작은 글자로 위험을 알릴 때 두르는 빨간 판. 글자 색 대신 판이 빨갛다",
+    "ink": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "body": {
+      "$type": "color",
+      "$value": "{color.alarm}"
+    },
+    "alpha": {
+      "$type": "number",
+      "$value": 0.92,
+      "$description": "판 진하기. 위험 알림 카드와 같다"
+    },
+    "scale": {
+      "$type": "number",
+      "$value": 0.93,
+      "$description": "원래 글자 크기 대비 판 안의 글자 크기. 판까지 원래 자리에 들어간다"
+    },
+    "padX": {
+      "$type": "number",
+      "$value": 0.2,
+      "$description": "글자 크기 대비 좌우 여백"
+    },
+    "rise": {
+      "$type": "number",
+      "$value": 0.93,
+      "$description": "글자 크기 대비 기준선에서 판 위 끝까지"
+    },
+    "drop": {
+      "$type": "number",
+      "$value": 0.2,
+      "$description": "글자 크기 대비 기준선에서 판 아래 끝까지"
+    },
+    "radius": {
+      "$type": "number",
+      "$value": 0.32,
+      "$description": "글자 크기 대비 모서리"
     }
   },
   "plate": {
@@ -437,7 +462,7 @@
     },
     "shadowAlpha": {
       "$type": "number",
-      "$value": 0.72,
+      "$value": 0.9,
       "$description": "눈부실 때 그림자 진하기"
     },
     "ink": {
@@ -548,13 +573,18 @@
       },
       "bottom": {
         "$type": "dimension",
-        "$value": 54,
-        "$description": "아래 기준선 여백"
-      },
-      "speedBottom": {
-        "$type": "dimension",
         "$value": 44,
-        "$description": "속도 묶음 아래 여백"
+        "$description": "아래 기준선 여백. 속도, 회전 안내, 차로 모드가 함께 쓴다"
+      },
+      "row1": {
+        "$type": "dimension",
+        "$value": 128,
+        "$description": "위쪽 첫 줄 기준선. 시각과 상태 값이 함께 쓴다"
+      },
+      "row2": {
+        "$type": "dimension",
+        "$value": 200,
+        "$description": "위쪽 둘째 줄 기준선. 날짜와 연결 상태가 함께 쓴다"
       }
     },
     "c4": {
@@ -575,6 +605,16 @@
         "$type": "dimension",
         "$value": 60,
         "$description": "원본 오른쪽 열"
+      },
+      "row1": {
+        "$type": "dimension",
+        "$value": 35,
+        "$description": "위쪽 첫 줄 기준선. 시각과 상태 값이 함께 쓴다"
+      },
+      "row2": {
+        "$type": "dimension",
+        "$value": 58,
+        "$description": "위쪽 둘째 줄 기준선. 날짜와 연결 상태가 함께 쓴다"
       }
     }
   },

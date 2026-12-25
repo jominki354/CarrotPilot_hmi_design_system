@@ -48,7 +48,7 @@ function hudAreas(ui) {
     const width = Math.max(turn.distanceW + (turn.code ? t.glyphGap : 0), road, turn.eta.w);
     areas.push({ x: turn.right - width - 24, y: baseY - 276, w: width + 24, h: 460 });
   }
-  if (sign?.camera || (sign && num(frame.speedKph) > sign.value)) areas.push({ x: sign.x - 74, y: baseY - 240, w: 148, h: 72 });
+  if (sign?.camera || (sign && num(frame.speedKph) > sign.value)) areas.push({ x: sign.x - 74, y: baseY - 316, w: 148, h: 148 });
   return areas;
 }
 

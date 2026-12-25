@@ -54,13 +54,14 @@
 </section>
 
 <section class="doc-section">
-  <h2>표지판</h2>
-  <p>표지판은 자기 바탕이 있어 영상과 상관없이 계산됩니다.</p>
+  <h2>표지판과 빨간 판</h2>
+  <p>자기 바탕이 있는 글자는 영상의 영향을 거의 받지 않습니다. 작은 글자로 위험을 알릴 때는 글자를 빨갛게 하지 않고 빨간 판에 밝은 글자로 적습니다. 빨강은 어두운 바탕에서도 밝은 바탕에서도 대비가 낮고, 빨강에 둔한 눈에는 더 어둡게 보입니다. 판은 색을 못 봐도 모양으로 남습니다.</p>
   <div class="table-wrap">
     <table class="doc-table">
       <thead><tr><th>짝</th><th>비율</th><th>부품</th></tr></thead>
       <tbody>
         <tr><td>흰 판 위 검은 숫자</td><td>17.16</td><td><a href="../components/speed-limit.html">제한속도</a>. 넘어도 같음</td></tr>
+        <tr><td>빨간 판 위 아이보리 글자</td><td>4.55~5.77</td><td>기준을 넘은 <a href="../components/device-status.html">기기 상태</a>, <a href="../components/tire-pressure.html">타이어 공기압</a>, 단속 카메라 초과, <code>DM ALERT</code>, 연산 장치 오류. 뒤가 하얄 때부터 까말 때까지</td></tr>
       </tbody>
     </table>
   </div>
@@ -93,8 +94,8 @@
 <section class="doc-section">
   <h2>하지 않는 것</h2>
   <ul>
-    <li>대비를 높이려고 글자 뒤에 판을 깔지 않습니다.</li>
-    <li>작은 크림슨 글자를 더 늘리지 않습니다. 지금 C3에서 가장 작은 것은 <code>DM ALERT</code> 와 연산 장치 오류로 {{value.font.c3.tag}}px 입니다.</li>
+    <li>평소 글자의 대비를 높이려고 뒤에 판을 깔지 않습니다. 판은 위험할 때만 나오므로 눈에 띕니다.</li>
+    <li>작은 크림슨 글자를 쓰지 않습니다. 빨간 판으로 바꿉니다. 앰버는 외곽선 위에서 충분히 밝아 그대로 글자 색으로 씁니다.</li>
     <li>하얀 하늘 숫자만 보고 색을 바꾸지 않습니다. 외곽선까지 합쳐서 봅니다.</li>
   </ul>
 </section>
@@ -103,8 +104,8 @@
   <h2>아직 확인하지 않은 것</h2>
   <ul>
     <li>화면 밝기, 유리 반사, 햇빛은 계산에 없습니다. 실제 대비는 이보다 낮을 수 있습니다.</li>
-    <li>C4의 크림슨 글자는 {{value.device-status.c4.size}}px 까지 작아집니다. 이 크기에서 읽히는지 확인하지 않았습니다.</li>
-    <li>그림자가 더하는 효과는 계산에 넣지 않았습니다.</li>
+    <li>C4의 빨간 판 안 글자는 약 17px 입니다. 이 크기에서 읽히는지 확인하지 않았습니다.</li>
+    <li>둘레의 번지는 음영이 더하는 효과는 계산에 넣지 않았습니다.</li>
   </ul>
   <div class="doc-links"><a href="../foundations/legibility.html">외곽선과 음영</a><a href="outside-light.html">밖의 밝기</a><a href="accessibility.html">접근성</a><a href="camera-visibility.html">카메라 영상 가리지 않기</a></div>
 </section>

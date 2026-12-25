@@ -26,8 +26,8 @@
         <tr><td>설정속도</td><td>{{value.font.c3.set}}px</td><td>4.5</td><td>25.5</td><td><a href="../components/set-speed.html">설정속도</a></td></tr>
         <tr><td>제목</td><td>{{value.font.c3.title}}px</td><td>4.8</td><td>27.6</td><td><a href="../components/clock.html">시각·날짜</a>, <a href="../components/turn-guide.html">회전 안내</a></td></tr>
         <tr><td>본문</td><td>{{value.font.c3.body}}px</td><td>3.4</td><td>19.4</td><td><a href="../components/alert.html">경고</a> 작은 단계, <a href="../components/turn-guide.html">회전 안내</a> 길 이름</td></tr>
-        <tr><td>보조</td><td>{{value.font.c3.sub}}px</td><td>2.7</td><td>15.3</td><td><a href="../components/device-status.html">기기 상태</a>, 앞차 거리는 이보다 작은 {{value.lead-box.c3.digitMax}}px까지</td></tr>
-        <tr><td>가장 작음</td><td>{{value.font.c3.tag}}px</td><td>2.1</td><td>12.3</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>. <a href="../components/speed-reason.html">속도 이유</a>는 {{value.font.c3.note}}px 로 조금 더 작습니다. 노면에 붙은 <a href="../components/follow-line.html">TF</a> 와 멀리 있는 앞차의 거리는 이보다 작습니다.</td></tr>
+        <tr><td>보조</td><td>{{value.font.c3.sub}}px</td><td>2.7</td><td>15.3</td><td><a href="../components/device-status.html">기기 상태</a>, <a href="../components/speed-reason.html">속도 이유</a>, 앞차 거리는 이보다 작은 {{value.lead-box.c3.digitMax}}px까지</td></tr>
+        <tr><td>가장 작음</td><td>{{value.font.c3.tag}}px</td><td>2.1</td><td>12.3</td><td><a href="../components/link-status.html">GPS·NAVI·ROUTE·APN</a>. 노면에 붙은 <a href="../components/follow-line.html">TF</a> 와 멀리 있는 앞차의 거리는 이보다 작습니다.</td></tr>
       </tbody>
     </table>
   </div>
@@ -49,7 +49,7 @@
         <tr><td>시각</td><td>{{value.clock.c4.size}}px</td><td>2.2</td><td>12.4</td><td><a href="../components/clock.html">시각·날짜</a></td></tr>
         <tr><td>경고 둘째 줄</td><td>{{value.alert.c4.subSize}}px</td><td>1.3</td><td>7.5</td><td><a href="../components/alert.html">경고</a></td></tr>
         <tr><td>기어, 주행모드</td><td>{{value.drive-mode.c4.size}}px</td><td>1.5</td><td>8.6</td><td><a href="../components/drive-mode.html">기어·주행모드</a></td></tr>
-        <tr><td>속도 이유</td><td>{{value.speed-reason.c4.size}}px</td><td>1.4</td><td>7.9</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
+        <tr><td>속도 이유</td><td>{{value.speed-reason.c4.size}}px</td><td>1.7</td><td>9.6</td><td><a href="../components/speed-reason.html">속도 이유</a></td></tr>
         <tr><td>상태 글자</td><td>{{value.font.c4.tag}}px</td><td>1.1</td><td>6.2</td><td><a href="../components/compute-badge.html">eGPU·Jetson</a></td></tr>
       </tbody>
     </table>
@@ -88,7 +88,7 @@
       </tbody>
     </table>
   </div>
-  <p>C3의 보조 글자와 가장 작은 글자, C4의 대부분은 이 기준보다 작습니다. 상태를 확인하는 정보라 자리를 아끼는 쪽을 택했습니다. 급한 정보는 이보다 크게 쓰는 것이 맞지만 C4의 경고 문구와 C3의 <code>DM ALERT</code> 는 이 기준에 못 미칩니다.</p>
+  <p>C3의 보조 글자와 가장 작은 글자, C4의 대부분은 이 기준보다 작습니다. 상태를 확인하는 정보라 자리를 아끼는 쪽을 택했습니다. 급한 정보는 이보다 크게 쓰는 것이 맞지만 C4의 경고 문구와 C3의 <code>DM ALERT</code> 는 감은 눈 그림과 빨간 판으로 돕지만 이 기준에 못 미칩니다.</p>
   <div class="doc-callout"><strong>필요한 크기.</strong> 600mm에서 20분각이 되려면 C3는 79px, C4는 59px 이상이어야 합니다. 16분각은 C3 63px, C4 47px 입니다. 계산값입니다.</div>
 </section>
 

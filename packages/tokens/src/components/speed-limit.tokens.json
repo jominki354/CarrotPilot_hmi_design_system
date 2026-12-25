@@ -51,11 +51,6 @@
         "$type": "number",
         "$value": 0.5
       },
-      "labelCamera": {
-        "$type": "color",
-        "$value": "{color.status.danger}",
-        "$description": "카메라 앞에서 넘은 만큼"
-      },
       "labelLift": {
         "$type": "number",
         "$value": 1.2,
@@ -88,6 +83,11 @@
       "gap": {
         "$type": "dimension",
         "$value": 24
+      },
+      "overRise": {
+        "$type": "dimension",
+        "$value": 68,
+        "$description": "카메라 앞에서 넘은 만큼을 CAM 위로 올리는 높이"
       }
     },
     "c4": {

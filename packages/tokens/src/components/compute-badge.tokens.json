@@ -60,7 +60,7 @@
       },
       "y": {
         "$type": "dimension",
-        "$value": 56
+        "$value": "{layout.c4.row2}"
       },
       "lineHeight": {
         "$type": "dimension",
@@ -76,7 +76,7 @@
       },
       "dotY": {
         "$type": "dimension",
-        "$value": 50
+        "$value": 52
       },
       "textX": {
         "$type": "dimension",

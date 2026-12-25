@@ -50,11 +50,12 @@
     <table class="doc-table">
       <thead><tr><th>기준</th><th>값</th><th>이유</th></tr></thead>
       <tbody>
-        <tr><td>C3 좌우 여백</td><td>{{value.layout.c3.padX}}px</td><td>왼쪽 위 시각과 왼쪽 아래 속도의 왼쪽 끝이 한 줄로 맞습니다.</td></tr>
+        <tr><td>C3 좌우 여백</td><td>{{value.layout.c3.padX}}px</td><td>시각과 속도의 왼쪽 끝, 공기압 숫자와 표지판의 오른쪽 끝이 각각 한 줄로 맞습니다. 표지판 위 글자도 이 안에 있습니다.</td></tr>
         <tr><td>C3 위 여백</td><td>{{value.layout.c3.padY}}px</td><td>위쪽 음영 안에 글자가 들어갑니다.</td></tr>
-        <tr><td>C3 아래 기준선</td><td>{{value.layout.c3.bottom}}px, 속도 묶음은 {{value.layout.c3.speedBottom}}px</td><td>글자 아래쪽이 음영의 진한 곳에 놓입니다.</td></tr>
+        <tr><td>위쪽 두 줄의 기준선</td><td>C3 {{value.layout.c3.row1}}px, {{value.layout.c3.row2}}px. C4 {{value.layout.c4.row1}}px, {{value.layout.c4.row2}}px</td><td>시각과 상태 값이 첫 줄에, 날짜와 연결 상태가 둘째 줄에 섭니다. 글자 크기가 달라도 밑이 맞습니다.</td></tr>
+        <tr><td>C3 아래 기준선</td><td>{{value.layout.c3.bottom}}px</td><td>기어, DM, 차로 모드, 회전 안내의 마지막 줄이 한 줄에 섭니다. 글자 아래쪽이 음영의 진한 곳에 놓입니다.</td></tr>
         <tr><td>차로 안내 높이</td><td>바닥에서 {{value.lane-guide.c3.height}}px</td><td>화면 아래에 붙여 도로를 덜 가립니다.</td></tr>
-        <tr><td>C4 속도 묶음 여백</td><td>왼쪽 {{value.speed-block.c4.x}}px, 아래 {{value.speed-block.c4.bottom}}px</td><td>좁은 화면에서도 숫자가 모서리에 닿지 않습니다.</td></tr>
+        <tr><td>C4 속도 묶음 여백</td><td>왼쪽 {{value.speed-block.c4.x}}px, 아래 {{value.speed-block.c4.bottom}}px</td><td>좁은 화면에서도 숫자가 모서리에 닿지 않습니다. 회전 거리도 같은 아래 줄에 섭니다.</td></tr>
         <tr><td>C3 카메라와 도로 그림</td><td>{{value.layout.c3.viewWidth}}px×{{value.layout.c3.viewHeight}}px 를 화면 가득 확대</td><td>검은 띠가 없고 도로 그림과 영상이 같은 비율로 커집니다.</td></tr>
       </tbody>
     </table>
@@ -102,7 +103,7 @@
   <ul>
     <li>가운데 도로 위에 고정된 글자를 두지 않습니다. 주행 상태 문구처럼 도로와 관련된 글자만 잠깐 나옵니다.</li>
     <li>정보가 생겼다고 옆 정보를 밀어내지 않습니다.</li>
-    <li>상자나 구분선으로 구역을 나누지 않습니다. 판을 쓰는 것은 신호등과 알림 카드뿐입니다.</li>
+    <li>상자나 구분선으로 구역을 나누지 않습니다. 판을 쓰는 것은 신호등, 알림 카드, 작은 위험 값뿐입니다.</li>
   </ul>
 </section>
 

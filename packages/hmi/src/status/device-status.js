@@ -1,6 +1,6 @@
 import { alpha } from '../core/color.js';
 import { num } from '../core/number.js';
-import { drawNumber, drawText, measureNumber, measureText, weight } from '../core/text.js';
+import { drawBadge, drawNumber, drawText, measureNumber, measureText, weight } from '../core/text.js';
 import { layoutCarrotCorner } from '../layout/carrot-corner.js';
 import { layoutCompactTop, showsDebugRow } from '../layout/compact-top.js';
 
@@ -31,8 +31,9 @@ function drawWide(ui, t) {
   let x = layoutCarrotCorner(ui).leftEdge - t.carrotGap;
   for (const { name, value, widest, bad } of slots(frame, t).reverse()) {
     x -= measureNumber(ctx, widest, t.size, weight.text);
-    drawNumber(ui, value, x, t.y, { size: t.size, color: bad ? t.danger : t.value });
-    drawText(ui, name, x - t.nameGap, t.y, { size: t.nameSize, weight: weight.label, color: bad ? t.danger : alpha(t.name, t.nameAlpha), align: 'right' });
+    if (bad) drawBadge(ui, value, x, t.y, { size: t.size });
+    else drawNumber(ui, value, x, t.y, { size: t.size, color: t.value });
+    drawText(ui, name, x - t.nameGap, t.y, { size: t.nameSize, weight: weight.label, color: bad ? t.value : alpha(t.name, t.nameAlpha), align: 'right' });
     x -= t.nameGap + measureText(ctx, name, t.nameSize, weight.label) + t.gap;
   }
 }
@@ -43,7 +44,8 @@ function drawCompact(ui, t) {
   const { start } = layoutCompactTop(ui);
   const cpu = frame.device?.cpuTempC;
   const ratio = steerRatio(frame);
-  const width = drawText(ui, `CPU ${cpu != null ? Math.round(cpu) : '--'}`, start, t.y, { size: t.size, color: num(cpu) > t.cpuLimit ? t.danger : t.value });
+  const drawCpu = num(cpu) > t.cpuLimit ? drawBadge : drawText;
+  const width = drawCpu(ui, `CPU ${cpu != null ? Math.round(cpu) : '--'}`, start, t.y, { size: t.size, color: t.value });
   drawText(ui, `SR ${ratio != null ? ratio.toFixed(1) : '--.-'}`, start + Math.max(width, t.minCpu) + t.gap, t.y, { size: t.size, color: t.value });
 }
 

@@ -1,11 +1,12 @@
 /*
- * 글자. 카메라 위에서도 읽히도록 얇은 어두운 외곽선과 옅은 그림자를 함께 그린다.
+ * 글자. 카메라 위에서도 읽히도록 얇은 어두운 외곽선과 둘레로 번지는 음영을 함께 그린다.
  * 알림 카드를 빼면 뒤에 판을 깔지 않으므로 카메라 영상이 가려지지 않는다.
  * 네이티브에서는 글자를 거리장으로 굽고 외곽선·그림자·채움을 셰이더 한 번에 끝낸다.
  */
-import { ambient, font, outline, shadow } from '@carrot-hmi/tokens';
+import { ambient, badge, font, outline, shadow } from '@carrot-hmi/tokens';
 import { alpha, solid } from './color.js';
 import { clamp, mix } from './number.js';
+import { fillRounded } from './shape.js';
 
 export const weight = font.weight;
 
@@ -56,15 +57,12 @@ export const outlineColor = (ui, a = outline.alpha) => alpha(ui.color.scrim, mix
 
 function strokeGlyphs(ui, text, x, y, size) {
   const { ctx, device, color } = ui;
-  const s = shadow[device];
-  const drop = clamp(size * shadow.ratio, s.min, s.max);
   ctx.save();
   ctx.lineJoin = 'round';
   ctx.miterLimit = 2;
   ctx.shadowColor = alpha(color.scrim, mix(shadow.alpha, ambient.shadowAlpha, ui.ambient.glare));
-  ctx.shadowOffsetX = drop * shadow.shiftX;
-  ctx.shadowOffsetY = drop;
-  ctx.shadowBlur = drop * shadow.blur;
+  // shadowBlur 는 시그마의 두 배이고 화면 배율을 따르지 않는다
+  ctx.shadowBlur = Math.min(size * shadow.ratio, shadow[device].max) * 2 * Math.hypot(ctx.getTransform().a, ctx.getTransform().b);
   ctx.strokeStyle = outlineColor(ui);
   ctx.lineWidth = outlineWidth(ui, size) * 2;
   ctx.strokeText(text, x, y);
@@ -129,6 +127,26 @@ export function drawNumber(ui, value, x, y, style) {
   eachGlyph((ch, cx) => ctx.fillText(ch, cx, y));
   ctx.restore();
   return total;
+}
+
+/**
+ * 작은 글자로 위험을 알릴 때. 빨간 글자는 카메라 위에서 흐려지므로 빨간 판에 밝은 글자로 적는다.
+ * 글자를 조금 줄여 판까지 원래 글자 자리에 들어가고, x 는 판의 끝이다. 판의 폭을 돌려준다.
+ */
+export function drawBadge(ui, value, x, y, style) {
+  const { ctx } = ui;
+  const size = Math.round(style.size * badge.scale);
+  const pad = size * badge.padX;
+  const maxWidth = style.maxWidth > 0 ? style.maxWidth - pad * 2 : undefined;
+  const text = measureText(ctx, value, size, style.weight);
+  const width = Math.min(text, maxWidth ?? text) + pad * 2;
+  const left = style.align === 'right' ? x - width : style.align === 'center' ? x - width / 2 : x;
+  ctx.save();
+  if (style.alpha !== undefined) ctx.globalAlpha *= style.alpha;
+  fillRounded(ctx, left, y - size * badge.rise, width, size * (badge.rise + badge.drop), size * badge.radius, alpha(badge.body, badge.alpha));
+  drawText(ui, value, left + pad, y, { size, weight: style.weight, color: badge.ink, plain: true, maxWidth });
+  ctx.restore();
+  return width;
 }
 
 /** 외곽선 없이 도형 안에 꽉 차게 놓는 숫자 (표지판). 실제 글자 모양의 가운데를 맞춘다 */
