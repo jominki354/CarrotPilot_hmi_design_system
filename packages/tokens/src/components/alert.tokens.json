@@ -36,7 +36,7 @@
       },
       "midSize": {
         "$type": "dimension",
-        "$value": "{font.c3.set}"
+        "$value": 100
       },
       "fullSize": {
         "$type": "dimension",

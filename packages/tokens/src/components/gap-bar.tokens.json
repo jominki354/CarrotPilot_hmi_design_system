@@ -24,7 +24,7 @@
     "c3": {
       "width": {
         "$type": "dimension",
-        "$value": 43.2
+        "$value": 38
       },
       "gapRatio": {
         "$type": "number",
@@ -33,7 +33,7 @@
       },
       "offset": {
         "$type": "dimension",
-        "$value": 24,
+        "$value": 20,
         "$description": "설정속도 칸 오른쪽으로 띄우는 폭"
       },
       "radius": {

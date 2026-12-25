@@ -218,12 +218,12 @@
     "c3": {
       "hero": {
         "$type": "dimension",
-        "$value": 232,
+        "$value": 216,
         "$description": "현재속도"
       },
       "set": {
         "$type": "dimension",
-        "$value": 100,
+        "$value": 92,
         "$description": "설정속도"
       },
       "title": {
@@ -520,7 +520,7 @@
       },
       "padX": {
         "$type": "dimension",
-        "$value": 64,
+        "$value": 52,
         "$description": "좌우 여백"
       },
       "padY": {

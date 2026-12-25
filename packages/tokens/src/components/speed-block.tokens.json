@@ -11,17 +11,17 @@
     "c3": {
       "row": {
         "$type": "dimension",
-        "$value": 86,
+        "$value": 80,
         "$description": "맨 아랫줄에서 현재속도까지"
       },
       "side": {
         "$type": "dimension",
-        "$value": 28,
+        "$value": 22,
         "$description": "현재속도에서 설정속도까지 옆으로 띄우는 폭"
       },
       "stack": {
         "$type": "dimension",
-        "$value": 20,
+        "$value": 18,
         "$description": "설정속도와 바로 위 속도 이유 사이"
       }
     },
