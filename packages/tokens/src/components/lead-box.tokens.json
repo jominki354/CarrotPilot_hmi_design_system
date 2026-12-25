@@ -472,15 +472,15 @@
       },
       "innerBottom": {
         "$type": "number",
-        "$value": 0.14
+        "$value": 0.12
       },
       "innerMid": {
         "$type": "number",
-        "$value": 0.07
+        "$value": 0.06
       },
       "innerTop": {
         "$type": "number",
-        "$value": 0.12
+        "$value": 0.1
       }
     }
   }
