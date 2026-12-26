@@ -10,7 +10,8 @@
  *   cars             지금과 2초 뒤의 앞차 [확률, 거리, 오른쪽 자리, 길에서 벗어난 양, 거리 오차]
  */
 import { bent, followBend } from './bend.js';
-import { between } from './geometry.js';
+import { onFloor } from './floor.js';
+import { aside, between } from './geometry.js';
 import { clamp, mix } from './number.js';
 
 /** 이보다 오래 끊기면 처음부터 다시 본다(초) */
@@ -20,6 +21,7 @@ export const smooth = (u) => { const v = clamp(u, 0, 1); return v * v * (3 - 2 *
 const CALM = 0.28; // 새 선을 믿는 몫. 낮을수록 잔잔하다
 const REAL = [0.12, 0.5]; // 한쪽으로 이만큼(m) 계속 벗어나면 떨림이 아니라 진짜 변화로 본다
 const HOLD = 0.4; // 놓친 앞차를 이어 두는 시간(초)
+const PAINT = 0.09; // 모델의 차선은 칠한 선의 안쪽 가장자리다. 가운데까지의 거리(m)
 const NOSE = 1.5; // 앞차까지의 거리는 앞범퍼부터, 길은 카메라부터 잰다
 
 /** 선을 앞에서 뒤로 한 번만 훑으며 읽는다. x 는 커지는 순서로만 묻는다. 끝에서는 마지막 기울기로 잇는다 */
@@ -171,6 +173,9 @@ function steadyLead(past, now, path, car, step, time) {
   return { last, at, aside, shown: { ...last, yRel: -(center + aside) } };
 }
 
+/** 칠한 선의 가운데로 옮긴 차선. 앞의 둘은 왼쪽, 뒤의 둘은 오른쪽 차선이다 */
+const painted = (line, i) => (line?.length ? aside(line, i < 2 ? -PAINT : PAINT) : line);
+
 /** 앞 프레임에서 여기까지의 움직임. 처음이거나 되감았거나 오래 끊겼으면 null */
 function stepFrom(past, { v, w }, time) {
   const dt = past ? time - past.time : 0;
@@ -186,12 +191,12 @@ export function calmFrame(memory, frame, time) {
   const step = stepFrom(past, motion, time);
   const bend = followBend(step && past.bend, frame.path, frame.laneLines, motion);
   const path = steadyLine(past?.path, frame.path, step, true);
-  const lines = (frame.laneLines || []).map((line, i) => steadyLine(past?.lines[i], bent(line, bend), step, false));
+  const lines = (frame.laneLines || []).map((line, i) => steadyLine(past?.lines[i], painted(bent(line, bend), i), step, false));
   const edges = (frame.roadEdges || []).map((line, i) => steadyEdge(past?.edges[i], bent(line, bend), frame.roadEdgeStds?.[i] ?? 1, step));
   const lanes = (frame.laneLineProbs || []).map((p, i) => steadyLane(past?.lanes[i], p, step));
   const lead = steadyLead(past?.lead, frame.leadOne, path.line, frame.ahead?.cars?.[0], step, time);
   const out = {
-    path: path.line,
+    path: onFloor(path.line, lines[1]?.line, lines[2]?.line),
     laneLines: lines.map((l) => l.line),
     laneLineProbs: lanes.map((l) => l.p),
     laneShow: lanes.map((l) => l.k),
