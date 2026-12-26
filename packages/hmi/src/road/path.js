@@ -1,5 +1,5 @@
 import { alpha, mixColor } from '../core/color.js';
-import { aside, projectLine, smoothLine } from '../core/geometry.js';
+import { aside, projectLine, smoothLine, withinReach } from '../core/geometry.js';
 import { easeOut } from '../core/motion.js';
 import { clamp, mix, num } from '../core/number.js';
 import { fillPolygon, linearFade } from '../core/shape.js';
@@ -29,7 +29,7 @@ function lanelessStrips(surface, t) {
 function lanemodeStrips(ui, scene, surface, t) {
   const seen = (index) => num(ui.frame.laneLineProbs?.[index]) >= ui.tokens('lane-line').minProbability;
   if (!seen(1) || !seen(2)) return null;
-  const line = (index) => smoothLine((scene.lanes[index] || []).filter((p) => +p[0] >= 0 && +p[0] <= surface.maxDistance));
+  const line = (index) => smoothLine(withinReach(scene.lanes[index] || [], surface.maxDistance));
   const inset = (index, shift) => projectLine(scene.projection, aside(line(index), shift), Infinity);
   const left = inset(1, t.laneInset);
   const right = inset(2, -t.laneInset);

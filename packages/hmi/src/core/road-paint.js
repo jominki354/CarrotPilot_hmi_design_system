@@ -1,6 +1,6 @@
 /* 길에 붙여 그리는 것들이 함께 쓰는 자리·면·색 */
 import { alpha, mixColor } from './color.js';
-import { pointAt } from './geometry.js';
+import { beside } from './geometry.js';
 import { clamp } from './number.js';
 import { fillPolygon } from './shape.js';
 import { driveState } from './state.js';
@@ -9,10 +9,10 @@ import { driveState } from './state.js';
 export const HALF = 0.89;
 export const smooth = (u) => { const v = clamp(u, 0, 1); return v * v * (3 - 2 * v); };
 
-/** 경로를 따라 x 미터 앞에서 옆으로 side, 바닥에서 위로 height 미터인 점. 화면 밖이어도 돌려준다 */
+/** 경로를 따라 x 미터 앞에서 길과 직각으로 side, 바닥에서 위로 height 미터인 점. 화면 밖이어도 돌려준다 */
 export function at(ui, scene, x, side, height = 0) {
-  const p = pointAt(scene.path, x);
-  return scene.projection.mapToScreen(x, p.y + side, p.z + ui.tokens('path').lift - height, false);
+  const [ahead, right, down] = beside(scene.path, x, side);
+  return scene.projection.mapToScreen(ahead, right, down + ui.tokens('path').lift - height, false);
 }
 
 /** 도로를 따라 이어지는 면 하나. 거리 xs 마다 두 변의 [옆, 높이]와 진하기를 받는다. 진하기는 앞뒤로 부드럽게 바뀐다 */

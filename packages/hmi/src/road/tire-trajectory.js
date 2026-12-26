@@ -1,5 +1,5 @@
 import { alpha, mixColor } from '../core/color.js';
-import { pointAt } from '../core/geometry.js';
+import { withinReach } from '../core/geometry.js';
 import { drawLaid } from '../core/lay.js';
 import { stay } from '../core/motion.js';
 import { clamp, mix, num } from '../core/number.js';
@@ -42,7 +42,9 @@ export function drawTireTrajectory(ui, scene) {
   if (scene.leaving > 0) info.color = null; // 스스로 차선을 넘는 것은 쏠린 것이 아니다
   scene.drift = info;
   const reach = Math.min(maxDistance, t.reach);
-  const end = projection.mapToScreen(reach, pointAt(segment, reach).y, pointAt(segment, reach).z + lift);
+  const line = withinReach(segment, reach);
+  const last = line.at(-1);
+  const end = projection.mapToScreen(+last[0], +last[1], +last[2] + lift);
   const top = clamp(end ? end.y : surface.top, surface.top, bottom - 1);
   for (const side of [-1, 1]) {
     const leaning = info.color && (side < 0 ? info.drift > t.minDrift : info.drift < -t.minDrift);
@@ -52,7 +54,7 @@ export function drawTireTrajectory(ui, scene) {
     const layer = (at) => 1 - Math.sqrt(1 - Math.min(0.95, at * strength)); // 두 겹이 겹친 가운데가 정한 진하기가 된다
     const ink = linearFade(ctx, 0, bottom, 0, top, [[0, alpha(color, layer(t.near))], [0.55, alpha(color, layer(t.mid))], [1, alpha(color, 0)]]);
     for (const half of [t.half + t.feather, t.half]) {
-      const ribbon = projection.projectRibbon(segment, half, { lift, shift: side * t.offset, maxDistance: reach });
+      const ribbon = projection.projectRibbon(line, half, { lift, shift: side * t.offset });
       if (ribbon.length >= 4) fillPolygon(ctx, ribbon, ink);
     }
   }

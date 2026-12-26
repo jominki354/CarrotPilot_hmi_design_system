@@ -5,6 +5,7 @@
  *   selfdrive/ui/onroad/path_geometry.py        project_path
  *   common/transformations/{camera,orientation}.py
  */
+import { aside } from './geometry.js';
 import { clamp } from './number.js';
 
 const multiply = (a, b) => a.map((row) => [0, 1, 2].map((c) => row[0] * b[0][c] + row[1] * b[1][c] + row[2] * b[2][c]));
@@ -94,40 +95,23 @@ export class RoadProjection {
     return p && (!clip || this._inside(p)) ? p : null;
   }
 
-  /** 좌우 폭이 있는 띠. 왼쪽 변을 앞으로, 오른쪽 변을 되돌아오며 잇는다 */
-  _band(points, sides) {
-    const pairs = [];
-    for (const point of points) {
-      const x = +point[0];
-      const y = +point[1];
-      const z = +point[2];
-      if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) continue;
-      const [leftY, rightY, lift] = sides(x);
-      const left = this._project(x, y + leftY, z + lift);
-      const right = this._project(x, y + rightY, z + lift);
-      if (left && right && this._inside(left) && this._inside(right)) pairs.push([left, right]);
-    }
+  /** 선에서 직각으로 벌어진 띠. 왼쪽 변을 앞으로, 오른쪽 변을 되돌아오며 잇는다 */
+  _band(line, [from, to], lift) {
+    const points = line.filter((p) => p.slice(0, 3).every((v) => Number.isFinite(+v)));
+    const seen = ([x, y, z]) => this.mapToScreen(x, y, z + lift);
+    const right = aside(points, to);
+    const pairs = aside(points, from).map((p, i) => [seen(p), seen(right[i])]).filter(([a, b]) => a && b);
     return [...pairs.map((p) => p[0]), ...pairs.reverse().map((p) => p[1])];
   }
 
   /** 차선처럼 폭이 일정한 띠. shift 만큼 옆으로 옮길 수 있다 */
-  projectRibbon(line, halfWidth, { lift = 0, shift = 0, maxDistance }) {
-    if (!line.length) return [];
-    let last = 0;
-    for (let i = 0; i < line.length; i++) if (+line[i][0] <= maxDistance) last = i; else break;
-    const points = line.slice(0, last + 1);
-    const next = line[last + 1];
-    if (last > 0 && next && maxDistance >= 0) {
-      const from = line[last];
-      const t = (maxDistance - +from[0]) / (+next[0] - +from[0]);
-      points.push([maxDistance, +from[1] + t * (+next[1] - +from[1]), +from[2] + t * (+next[2] - +from[2])]);
-    }
-    return this._band(points.filter((p) => +p[0] >= 0), () => [-halfWidth + shift, halfWidth + shift, lift]);
+  projectRibbon(line, halfWidth, { lift = 0, shift = 0 }) {
+    return this._band(line, [shift - halfWidth, shift + halfWidth], lift);
   }
 
   /** 경로. 높이에 따라 폭을 넓히는 openpilot 규칙을 따른다 */
   projectPath(line, width, lift) {
     const half = (clamp(Math.abs(lift), 0, 3) / 3 + 0.5) * width;
-    return this._band(line, () => [-half, half, lift]);
+    return this._band(line, [-half, half], lift);
   }
 }

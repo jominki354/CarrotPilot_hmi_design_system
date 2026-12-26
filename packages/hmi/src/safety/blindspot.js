@@ -1,5 +1,5 @@
 import { alpha } from '../core/color.js';
-import { farEnd, pointAt } from '../core/geometry.js';
+import { beside, farEnd } from '../core/geometry.js';
 import { easeOut, lingering, presence } from '../core/motion.js';
 import { clamp, mix, num } from '../core/number.js';
 import { fillPolygon, strokeLine } from '../core/shape.js';
@@ -24,15 +24,14 @@ function drawSide(ui, scene, side, state, t) {
   const color = blindspotColor(ui, state.data);
 
   const foot = (distance) => {
-    const p = pointAt(path, distance);
-    const onPath = [p.y + side.direction * t.pathOffset, p.z + LIFT];
+    const [x, y, z] = beside(path, distance, side.direction * t.pathOffset);
+    const onPath = [x, y, z + LIFT];
     if (side.onPath >= 1) return onPath;
-    const q = pointAt(lane, distance);
-    return [q.y + side.direction * t.laneOffset, q.z].map((v, i) => mix(v, onPath[i], side.onPath));
+    return beside(lane, distance, side.direction * t.laneOffset).map((v, i) => mix(v, onPath[i], side.onPath));
   };
   const wall = (distance, height) => {
-    const [y, z] = foot(distance);
-    const s = projection.mapToScreen(distance, y, z - height, false);
+    const [x, y, z] = foot(distance);
+    const s = projection.mapToScreen(x, y, z - height, false);
     return s && s.x >= -view.w && s.x <= view.w * 2 && s.y >= -view.h && s.y <= view.h * 2 ? s : null;
   };
   const trace = (height) => {

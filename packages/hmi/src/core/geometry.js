@@ -1,5 +1,5 @@
 /* 도로 위 선: 앞으로 x 미터, 오른쪽 y 미터, 아래 z 미터 점들의 목록 */
-import { clamp } from './number.js';
+import { clamp, mix } from './number.js';
 
 const BULGE = 0.1; // 곧은 선에서 벗어날 수 있는 한계. 점 사이 거리의 배수
 
@@ -65,7 +65,7 @@ export function aside(line, by) {
     const [a, b] = [line[i - 1] || p, line[i + 1] || p];
     const [dx, dy] = [+b[0] - +a[0], +b[1] - +a[1]];
     const length = Math.hypot(dx, dy);
-    if (!(dx > 0)) return [+p[0], +p[1] + by, +p[2]];
+    if (!(length > 0.05)) return [+p[0], +p[1] + by, +p[2]]; // 멈춰 있으면 점들이 한자리에 모인다
     return [+p[0] - (dy / length) * by, +p[1] + (dx / length) * by, +p[2]];
   });
 }
@@ -79,6 +79,45 @@ export function stripe(projection, line, from, to) {
 }
 
 export const farEnd = (line) => +line[line.length - 1][0];
+
+/** 선 위 distance 미터 앞에서 직각으로 by 미터 떨어진 점 [앞, 오른쪽, 아래] */
+export function beside(line, distance, by) {
+  const p = pointAt(line, distance);
+  if (!by || line.length < 2) return [distance, p.y + by, p.z];
+  const [from, to] = [Math.max(distance - 0.5, +line[0][0]), Math.min(distance + 0.5, farEnd(line))];
+  if (!(to > from)) return [distance, p.y + by, p.z];
+  const [dx, dy] = [to - from, pointAt(line, to).y - pointAt(line, from).y];
+  const length = Math.hypot(dx, dy);
+  return [distance - (dy / length) * by, p.y + (dx / length) * by, p.z];
+}
+
+/** 내 차에서 곧게 잰 거리가 reach 를 넘기 전까지의 선. 되돌아 굽은 길도 끊기지 않는다 */
+export function withinReach(line, reach) {
+  const out = [];
+  for (const p of line) {
+    if (!out.length && +p[0] < 0) continue;
+    const far = Math.hypot(+p[0], +p[1]);
+    if (far > reach) {
+      const last = out.at(-1);
+      if (!last) return out;
+      const near = Math.hypot(+last[0], +last[1]);
+      const t = clamp((reach - near) / (far - near), 0, 1);
+      if (t > 0.01) out.push([0, 1, 2].map((axis) => mix(+last[axis], +p[axis], t)));
+      return out;
+    }
+    out.push(p);
+  }
+  return out;
+}
+
+/** 짧은 선을 가던 쪽으로 by 미터 더 이은 것. 멈춰 있으면 점들이 한자리에 모여 방향이 없으므로 곧게 잇는다 */
+export function extended(line, by) {
+  if (!(by > 0) || !line.length) return line;
+  const last = line.at(-1);
+  const before = line.findLast((p) => Math.hypot(+last[0] - +p[0], +last[1] - +p[1]) > 0.3);
+  const heading = before ? Math.atan2(+last[1] - +before[1], +last[0] - +before[0]) * clamp((Math.hypot(+last[0], +last[1]) - 1) / 3, 0, 1) : 0;
+  return [...line, [+last[0] + Math.cos(heading) * by, +last[1] + Math.sin(heading) * by, +last[2]]];
+}
 
 export function lastIndexWithin(line, maxDistance) {
   let index = 0;

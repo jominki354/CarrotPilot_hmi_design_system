@@ -9,6 +9,7 @@
  *   x, lat           6.5초 앞까지의 거리(m)와 거기서 몸이 쏠리는 세기(m/s², 오른쪽 커브가 양수)
  *   cars             지금과 2초 뒤의 앞차 [확률, 거리, 오른쪽 자리, 길에서 벗어난 양, 거리 오차]
  */
+import { bent, followBend } from './bend.js';
 import { between } from './geometry.js';
 import { clamp, mix } from './number.js';
 
@@ -171,10 +172,9 @@ function steadyLead(past, now, path, car, step, time) {
 }
 
 /** 앞 프레임에서 여기까지의 움직임. 처음이거나 되감았거나 오래 끊겼으면 null */
-function stepFrom(past, frame, time) {
+function stepFrom(past, { v, w }, time) {
   const dt = past ? time - past.time : 0;
   if (!(dt > 0 && dt <= LONGEST)) return null;
-  const { v, w } = frame.ahead?.motion || { v: [frame.vEgoMps, 0, 0], w: [0, 0, frame.vEgoMps * (frame.curvature || 0)] };
   return { dt, move: mover({ v, w, dt }) };
 }
 
@@ -182,10 +182,12 @@ function stepFrom(past, frame, time) {
 export function calmFrame(memory, frame, time) {
   const past = memory.calm;
   if (past && past.time === time) return { ...frame, ...past.out }; // 멈춘 화면을 다시 그릴 때
-  const step = stepFrom(past, frame, time);
+  const motion = frame.ahead?.motion || { v: [frame.vEgoMps, 0, 0], w: [0, 0, frame.vEgoMps * (frame.curvature || 0)] };
+  const step = stepFrom(past, motion, time);
+  const bend = followBend(step && past.bend, frame.path, frame.laneLines, motion);
   const path = steadyLine(past?.path, frame.path, step, true);
-  const lines = (frame.laneLines || []).map((line, i) => steadyLine(past?.lines[i], line, step, false));
-  const edges = (frame.roadEdges || []).map((line, i) => steadyEdge(past?.edges[i], line, frame.roadEdgeStds?.[i] ?? 1, step));
+  const lines = (frame.laneLines || []).map((line, i) => steadyLine(past?.lines[i], bent(line, bend), step, false));
+  const edges = (frame.roadEdges || []).map((line, i) => steadyEdge(past?.edges[i], bent(line, bend), frame.roadEdgeStds?.[i] ?? 1, step));
   const lanes = (frame.laneLineProbs || []).map((p, i) => steadyLane(past?.lanes[i], p, step));
   const lead = steadyLead(past?.lead, frame.leadOne, path.line, frame.ahead?.cars?.[0], step, time);
   const out = {
@@ -197,6 +199,6 @@ export function calmFrame(memory, frame, time) {
     edgeShow: edges.map((e) => e.show * (1 - smooth((e.std - 1.5) / 0.9))), // 모델도 모르는 자리는 그리지 않는다
     leadOne: lead.shown,
   };
-  memory.calm = { time, path, lines, edges, lanes, lead, out };
+  memory.calm = { time, bend, path, lines, edges, lanes, lead, out };
   return { ...frame, ...out };
 }
