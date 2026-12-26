@@ -8,6 +8,7 @@
  *   motion { v, w }  앞 프레임에서 여기까지의 속도(m/s)와 구르기·숙이기·돌기(rad/s)
  *   x, lat           6.5초 앞까지의 거리(m)와 거기서 몸이 쏠리는 세기(m/s², 오른쪽 커브가 양수)
  *   cars             지금과 2초 뒤의 앞차 [확률, 거리, 오른쪽 자리, 길에서 벗어난 양, 거리 오차]
+ * 보정이 잰 카메라 높이(m)가 있으면 frame.cameraHeight 로 받는다. 차선을 보기 전에 길을 바닥에 놓는 데 쓴다.
  */
 import { bent, followBend } from './bend.js';
 import { onFloor } from './floor.js';
@@ -194,9 +195,12 @@ export function calmFrame(memory, frame, time) {
   const lines = (frame.laneLines || []).map((line, i) => steadyLine(past?.lines[i], painted(bent(line, bend), i), step, false));
   const edges = (frame.roadEdges || []).map((line, i) => steadyEdge(past?.edges[i], bent(line, bend), frame.roadEdgeStds?.[i] ?? 1, step));
   const lanes = (frame.laneLineProbs || []).map((p, i) => steadyLane(past?.lanes[i], p, step));
+  // 놓친 차선은 바로 믿지 않고, 다시 보인 차선은 천천히 믿는다
+  const seen = [1, 2].map((i) => Math.min(lanes[i]?.p ?? 0, frame.laneLineProbs?.[i] ?? 0));
+  const floor = onFloor(past?.floor, path.line, [lines[1]?.line, lines[2]?.line], seen, step?.dt ?? 0, frame.cameraHeight);
   const lead = steadyLead(past?.lead, frame.leadOne, path.line, frame.ahead?.cars?.[0], step, time);
   const out = {
-    path: onFloor(path.line, lines[1]?.line, lines[2]?.line),
+    path: floor.line,
     laneLines: lines.map((l) => l.line),
     laneLineProbs: lanes.map((l) => l.p),
     laneShow: lanes.map((l) => l.k),
@@ -204,6 +208,6 @@ export function calmFrame(memory, frame, time) {
     edgeShow: edges.map((e) => e.show * (1 - smooth((e.std - 1.5) / 0.9))), // 모델도 모르는 자리는 그리지 않는다
     leadOne: lead.shown,
   };
-  memory.calm = { time, bend, path, lines, edges, lanes, lead, out };
+  memory.calm = { time, bend, path, floor, lines, edges, lanes, lead, out };
   return { ...frame, ...out };
 }
