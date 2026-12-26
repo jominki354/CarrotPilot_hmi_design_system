@@ -2,6 +2,11 @@
   "palette": {
     "$description": "화면이 쓰는 모든 색의 원본. 컴포넌트는 직접 쓰지 않고 semantic 색을 거친다",
     "charcoal": {
+      "700": {
+        "$type": "color",
+        "$value": "#262420",
+        "$description": "밤 신호등 몸통"
+      },
       "800": {
         "$type": "color",
         "$value": "#161513",

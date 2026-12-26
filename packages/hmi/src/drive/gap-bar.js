@@ -29,7 +29,7 @@ export function drawGapBar(ui) {
   const all = cells(gap, t);
   for (const c of all) fillRounded(ctx, c.x - t.grow, c.y - t.grow, c.w + t.grow * 2, c.h + t.grow * 2, t.radius + t.grow, outlineColor(ui, t.underAlpha));
   all.forEach((c, i) => {
-    fillRounded(ctx, c.x, c.y, c.w, c.h, t.radius, alpha(t.empty, t.emptyAlpha));
+    fillRounded(ctx, c.x, c.y, c.w, c.h, t.radius, alpha(t.empty, ui.night(t.emptyAlpha, t.nightEmptyAlpha)));
     if (levels[i] <= 0.01) return;
     ctx.save();
     ctx.globalAlpha *= levels[i];

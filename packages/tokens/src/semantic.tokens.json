@@ -185,6 +185,11 @@
         "$value": "{palette.charcoal.930}",
         "$description": "신호등과 알림 카드 바탕"
       },
+      "bodyNight": {
+        "$type": "color",
+        "$value": "{palette.charcoal.700}",
+        "$description": "어두울 때 신호등 바탕"
+      },
       "shine": {
         "$type": "color",
         "$value": "{palette.white}",
@@ -408,6 +413,11 @@
       "$value": 0.22,
       "$description": "둘레 선 진하기"
     },
+    "nightRimAlpha": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "어두울 때 둘레 선 진하기. 검은 영상 위에서 판의 모양을 남긴다"
+    },
     "shadowAlpha": {
       "$type": "number",
       "$value": 0.82,
@@ -465,10 +475,10 @@
       "$value": 0.9,
       "$description": "눈부실 때 그림자 진하기"
     },
-    "ink": {
+    "lift": {
       "$type": "number",
-      "$value": 0.86,
-      "$description": "어두울 때 아이보리와 하얀 판의 밝기"
+      "$value": 0.45,
+      "$description": "어두울 때 흐린 회색을 밝은 글자 쪽으로 끌어올리는 몫"
     }
   },
   "motion": {

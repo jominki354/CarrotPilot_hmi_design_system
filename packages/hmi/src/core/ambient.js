@@ -6,8 +6,8 @@
  * 색은 뒤집지 않고 진하기만 천천히 바꾼다. 작은 변화는 무시해 글자가 숨 쉬듯 변하지 않게 한다.
  */
 import { ambient, motion } from '@carrot-hmi/tokens';
-import { dim } from './color.js';
-import { clamp, mix, num } from './number.js';
+import { lift } from './color.js';
+import { clamp, num } from './number.js';
 
 const share = (value, { from, to }) => clamp((value - from) / (to - from), 0, 1);
 const settled = (next, before) => (next === 0 || next === 1 || Math.abs(next - before) > ambient.hold ? next : before);
@@ -31,5 +31,5 @@ export function readAmbient(frame, memory, time) {
   return { glare, dark };
 }
 
-/** 밤에 아이보리 글자와 하얀 판을 살짝 누른다. 상태색은 그대로 두고, 전체 화면 경고 중에는 누르지 않는다 */
-export const nightInk = (dark) => (color) => (dark > 0 ? dim(color, mix(1, ambient.ink, dark)) : color);
+/** 밤에는 기기가 화면을 크게 어둡게 하므로 흐린 회색을 끌어올린다. 밝은 글자와 상태색은 그대로다 */
+export const nightInk = (dark) => (color) => (dark > 0 ? lift(color, ambient.lift * dark) : color);

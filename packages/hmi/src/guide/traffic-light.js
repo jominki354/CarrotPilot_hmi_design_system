@@ -1,5 +1,5 @@
 import { plate } from '@carrot-hmi/tokens';
-import { alpha } from '../core/color.js';
+import { alpha, mixColor } from '../core/color.js';
 import { drawGlow } from '../core/glow.js';
 import { clamp } from '../core/number.js';
 import { fillCircle, fillRounded, strokeRounded } from '../core/shape.js';
@@ -26,6 +26,8 @@ export function drawTrafficLight(ui) {
   if (shown < 0.01) return;
   const { width: w, height: h } = t;
   const left = x - w / 2;
+  // 깜깜한 영상 위에서는 검은 몸통이 묻힌다. 몸통, 둘레, 꺼진 렌즈를 밝혀 등 모양과 켜진 자리를 남긴다
+  const { night } = ui;
   const top = y - h / 2;
   const lenses = [[RED, t.red, -1], [AMBER, t.amber, 0], [GREEN, t.green, 1]]
     .map(([id, color, column]) => ({ id, color, x: x + column * w * LENS_GAP, lit: shareInTurn(now, id) }));
@@ -39,14 +41,14 @@ export function drawTrafficLight(ui) {
   ctx.shadowColor = alpha(ui.color.scrim, plate.shadowAlpha);
   ctx.shadowBlur = t.shadowBlur;
   ctx.shadowOffsetY = t.shadowY;
-  fillRounded(ctx, left, top, w, h, h / 2, alpha(t.body, t.bodyAlpha));
+  fillRounded(ctx, left, top, w, h, h / 2, alpha(mixColor(t.body, t.nightBody, night(0, 1)), night(t.bodyAlpha, t.nightBodyAlpha)));
   ctx.restore();
-  strokeRounded(ctx, left, top, w, h, h / 2, alpha(t.rim, t.rimAlpha), t.rimWidth);
+  strokeRounded(ctx, left, top, w, h, h / 2, alpha(t.rim, night(t.rimAlpha, t.nightRimAlpha)), t.rimWidth);
 
   for (const lens of lenses) {
-    fillCircle(ctx, lens.x, y, t.lens, alpha(lens.color, t.dimAlpha));
+    fillCircle(ctx, lens.x, y, t.lens, alpha(lens.color, night(t.dimAlpha, t.nightDimAlpha)));
     if (lens.lit <= 0) continue;
-    fillCircle(ctx, lens.x, y, t.lens * t.litScale, alpha(lens.color, lens.lit));
+    fillCircle(ctx, lens.x, y, t.lens * t.litScale, alpha(mixColor(lens.color, t.shine, night(0, t.nightLitMix)), lens.lit));
     fillCircle(ctx, lens.x - t.lens * 0.26, y - t.lens * 0.26, t.lens * 0.28, alpha(t.shine, t.shineAlpha * lens.lit));
   }
   drawPause(ctx, x, y, t, shareInTurn(now, 'paused'));

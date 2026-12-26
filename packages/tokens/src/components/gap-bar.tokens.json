@@ -11,6 +11,11 @@
         "$value": 0.3,
         "$description": "빈 칸"
       },
+      "nightEmptyAlpha": {
+        "$type": "number",
+        "$value": 0.48,
+        "$description": "어두울 때 빈 칸"
+      },
       "underAlpha": {
         "$type": "number",
         "$value": 0.7,

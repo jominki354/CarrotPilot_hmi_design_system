@@ -27,6 +27,10 @@
         "$type": "number",
         "$value": "{plate.rimAlpha}"
       },
+      "nightRimAlpha": {
+        "$type": "number",
+        "$value": "{plate.nightRimAlpha}"
+      },
       "shadowAlpha": {
         "$type": "number",
         "$value": "{plate.shadowAlpha}"

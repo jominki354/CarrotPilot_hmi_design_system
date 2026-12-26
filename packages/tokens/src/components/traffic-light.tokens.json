@@ -10,6 +10,16 @@
         "$type": "number",
         "$value": "{plate.alpha}"
       },
+      "nightBody": {
+        "$type": "color",
+        "$value": "{color.lens.bodyNight}",
+        "$description": "어두울 때 바탕"
+      },
+      "nightBodyAlpha": {
+        "$type": "number",
+        "$value": 0.92,
+        "$description": "어두울 때 바탕 진하기"
+      },
       "red": {
         "$type": "color",
         "$value": "{color.status.danger}"
@@ -30,10 +40,19 @@
         "$type": "number",
         "$value": "{plate.rimAlpha}"
       },
+      "nightRimAlpha": {
+        "$type": "number",
+        "$value": "{plate.nightRimAlpha}"
+      },
       "dimAlpha": {
         "$type": "number",
         "$value": 0.18,
         "$description": "꺼진 렌즈"
+      },
+      "nightDimAlpha": {
+        "$type": "number",
+        "$value": 0.34,
+        "$description": "어두울 때 꺼진 렌즈"
       },
       "shine": {
         "$type": "color",
@@ -60,6 +79,11 @@
         "$type": "number",
         "$value": 1.1,
         "$description": "켜진 렌즈 크기"
+      },
+      "nightLitMix": {
+        "$type": "number",
+        "$value": 0.08,
+        "$description": "어두울 때 켜진 렌즈에 흰색을 섞는 양"
       },
       "waitRed": {
         "$type": "duration",
@@ -90,15 +114,15 @@
     "c3": {
       "width": {
         "$type": "dimension",
-        "$value": 192
+        "$value": 232
       },
       "height": {
         "$type": "dimension",
-        "$value": 82
+        "$value": 98
       },
       "lens": {
         "$type": "dimension",
-        "$value": 21.5
+        "$value": 26
       },
       "rimWidth": {
         "$type": "dimension",

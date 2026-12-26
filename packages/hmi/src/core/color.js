@@ -13,12 +13,16 @@ export function mixColor(a, b, k) {
   return `#${from.map((v, i) => Math.round(v + (to[i] - v) * k).toString(16).padStart(2, '0')).join('')}`;
 }
 
-/** 색기가 거의 없는 밝은 색만 어둡게 한다. 상태색과 이미 흐린 회색은 그대로 둔다 */
-export function dim(color, k) {
+const LIFTED = [60, 200]; // 이 사이의 회색만 올린다. 표지판 숫자처럼 일부러 검은 색과 이미 밝은 글자는 그대로다
+
+/** 흐린 회색을 밝은 글자 쪽으로 k 만큼 끌어올린다. 상태색은 그대로 둔다 */
+export function lift(color, k) {
   const list = color[0] === '#' ? channels(color) : (/^rgb\(([^)]+)\)$/.exec(color)?.[1].split(',').map(Number) ?? null);
-  if (!list || Math.max(...list) - Math.min(...list) > 30) return color;
-  const share = 1 - (1 - k) * Math.min(1, Math.max(0, (Math.max(...list) - 160) / 50));
-  return `rgb(${list.map((v) => Math.round(v * share)).join(',')})`;
+  if (!list) return color;
+  const high = Math.max(...list);
+  if (high - Math.min(...list) > 30 || high < LIFTED[0] || high >= LIFTED[1]) return color;
+  const scale = 1 + ((LIFTED[1] - high) / high) * k;
+  return `rgb(${list.map((v) => Math.round(v * scale)).join(',')})`;
 }
 
 /** 반투명 글자는 아래 외곽선이 비쳐 얼룩지므로, 어두운 바탕에 얹었을 때와 같은 불투명 색으로 바꾼다 */

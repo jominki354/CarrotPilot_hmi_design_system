@@ -20,7 +20,7 @@ export function drawNoticeCard(ui, card) {
   ctx.shadowOffsetY = t.shadowY;
   fillRounded(ctx, x, y, w, h, radius, alpha(mixColor(from[0], to[0], fresh), mix(from[1], to[1], fresh)));
   ctx.restore();
-  strokeRounded(ctx, x, y, w, h, radius, alpha(t.rim, t.rimAlpha), t.rimWidth);
+  strokeRounded(ctx, x, y, w, h, radius, alpha(t.rim, ui.night(t.rimAlpha, t.nightRimAlpha)), t.rimWidth);
 
   ctx.globalAlpha *= card.ink;
   const center = x + w / 2 + (card.side / 2) * (card.iconRight ? -1 : 1);

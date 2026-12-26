@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Guideline</p>
   <h1>밖의 밝기</h1>
-  <p class="doc-lead">하얀 하늘 앞에서는 글자가 묻히고, 깜깜한 밤에는 하얀 글자가 눈부십니다. 화면은 카메라가 잰 밝기를 읽어 외곽선, 음영, 하얀 글자를 천천히 맞춥니다. 설정할 것은 없습니다.</p>
+  <p class="doc-lead">하얀 하늘 앞에서는 글자가 묻히고, 깜깜한 밤에는 기기가 화면을 크게 어둡게 해 흐린 글자부터 사라집니다. 화면은 카메라가 잰 밝기를 읽어 외곽선, 음영, 흐린 회색을 천천히 맞춥니다. 설정할 것은 없습니다.</p>
   <div class="doc-tags"><span class="doc-tag">자동</span><span class="doc-tag">색은 그대로</span><span class="doc-tag">번쩍임 없음</span></div>
 </header>
 
@@ -16,7 +16,7 @@
   </div>
   <div class="hmi-states" data-device="c3" data-scene="tunnel" data-at="0" data-crop="0 580 1080 500">
     <figure data-patch='{"light":null}'><figcaption>어두울 때, 맞추기 전</figcaption></figure>
-    <figure data-patch='{}'><figcaption>어두울 때, 맞춘 뒤. 하얀 숫자만 눌리고 상태색은 같습니다.</figcaption></figure>
+    <figure data-patch='{}'><figcaption>어두울 때, 맞춘 뒤. 흐린 회색과 신호등만 밝아지고 하얀 글자와 상태색은 같습니다.</figcaption></figure>
   </div>
 </section>
 
@@ -46,11 +46,16 @@
         <tr><td>둘레 음영 진하기</td><td>{{value.shadow.alpha}}</td><td>{{value.ambient.shadowAlpha}}</td><td>같음</td></tr>
         <tr><td>위쪽 음영</td><td>{{value.scrim.common.strength}}</td><td>{{value.scrim.common.glare}}</td><td>{{value.scrim.common.night}}</td></tr>
         <tr><td>아래쪽 음영</td><td>{{value.scrim.common.strength}}</td><td>같음</td><td>{{value.scrim.common.night}}</td></tr>
-        <tr><td>하얀 글자, 표지판</td><td>1배</td><td>같음</td><td>밝기 {{value.ambient.ink}}배</td></tr>
+        <tr><td>흐린 회색 글자</td><td>그대로</td><td>같음</td><td>밝은 글자 쪽으로 {{value.ambient.lift}}만큼</td></tr>
+        <tr><td>신호등 몸통</td><td>{{swatch.traffic-light.common.body}}</td><td>같음</td><td>{{swatch.traffic-light.common.nightBody}}</td></tr>
+        <tr><td>꺼진 렌즈 진하기</td><td>{{value.traffic-light.common.dimAlpha}}</td><td>같음</td><td>{{value.traffic-light.common.nightDimAlpha}}</td></tr>
+        <tr><td>신호등과 카드의 둘레 선</td><td>{{value.plate.rimAlpha}}</td><td>같음</td><td>{{value.plate.nightRimAlpha}}</td></tr>
+        <tr><td>차간 막대의 빈 칸</td><td>{{value.gap-bar.common.emptyAlpha}}</td><td>같음</td><td>{{value.gap-bar.common.nightEmptyAlpha}}</td></tr>
       </tbody>
     </table>
   </div>
   <p>밤에는 영상이 이미 어두워 음영이 덜 필요합니다. 옅게 해서 어두운 길을 더 보여 줍니다.</p>
+  <p>하얀 글자는 밤에도 누르지 않습니다. 기기가 이미 화면 밝기를 낮추므로 글자까지 누르면 두 번 어두워집니다. 꺼진 항목도 어두운 바탕과 5:1 넘게 갈려야 합니다.</p>
 </section>
 
 <section class="doc-section">
@@ -59,7 +64,7 @@
     <li>{{value.ambient.settle}}ms에 걸쳐 따라갑니다. 기기의 화면 밝기가 바뀌는 속도와 같아 둘이 따로 놀지 않습니다.</li>
     <li>{{value.ambient.hold}}보다 작은 변화는 무시합니다. 나무 그늘이나 가로등을 지날 때마다 글자가 변하지 않습니다.</li>
     <li>엠버, 앰버, 크림슨, 세이지는 밤에도 그대로입니다. 뜻이 있는 색은 늘 같은 색이어야 합니다.</li>
-    <li>전체 화면 경고에서는 글자를 누르지 않습니다.</li>
+    <li>전체 화면 경고에서는 흐린 회색을 올리지 않습니다. 경고만 보이게 합니다.</li>
     <li>밝기 값이 없으면 기본 화면을 그립니다. 값이 끊겨도 글자는 읽힙니다.</li>
   </ul>
   <div class="doc-grid-2">
@@ -80,7 +85,7 @@
   <h2>아직 확인하지 않은 것</h2>
   <ul>
     <li>실제 기기의 햇빛 반사와 밤의 눈부심에서 이 세기가 맞는지 보지 않았습니다.</li>
-    <li>밤에는 기기가 화면 밝기도 함께 낮춥니다. 기록에서는 4%까지 내려갔습니다. 여기에 글자까지 누르면 너무 어두운지 실차에서 확인해야 합니다.</li>
+    <li>밤에는 기기가 화면 밝기도 함께 낮춥니다. 기록에서는 4%까지 내려갔습니다. 그 밝기에서 꺼진 항목과 신호등이 충분히 보이는지 실차에서 확인해야 합니다.</li>
     <li>터널을 지나는 기록은 없습니다. 위의 장면은 낮 영상의 밝기를 바꾼 것입니다.</li>
   </ul>
   <div class="doc-links"><a href="../foundations/legibility.html">외곽선과 음영</a><a href="contrast.html">대비</a><a href="../components/scrim.html">위아래 음영</a><a href="camera-visibility.html">카메라 영상 가리지 않기</a></div>
