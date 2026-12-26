@@ -3,7 +3,6 @@ import { alpha, mixColor } from './color.js';
 import { beside } from './geometry.js';
 import { clamp } from './number.js';
 import { fillPolygon } from './shape.js';
-import { driveState } from './state.js';
 
 /** 경로 반폭 m */
 export const HALF = 0.89;
@@ -39,11 +38,11 @@ export function sheet(ui, scene, xs, low, high, ink, strength) {
   fillPolygon(ctx, [...a, ...b.reverse()], fill);
 }
 
-/** 지금 길 색. 길이 당근색이면 길 위 표시도 당근색이고, 꺼져 있으면 함께 회색이 된다 */
+/** 지금 길 색. 길이 당근색이면 길 위 표시도 당근색이고, 꺼져 있으면 함께 회색이 된다. 감속 예고의 붉은색은 따라가지 않는다 */
 export function pathInk(ui, scene) {
   const t = ui.tokens('path');
   if (ui.frame.brakeLights) return t.brake;
-  return driveState(ui.frame) === 'override' ? t.override : mixColor(t.off, t.on, scene.pathPhase.k);
+  return mixColor(t.override, mixColor(t.off, t.on, scene.pathPhase.k), smooth(scene.tint.own));
 }
 
 /** 화면 아래 글자 높이에서 길 한가운데가 화면 가운데를 벗어난 만큼. 잔떨림은 따라가지 않는다. 한 프레임에 한 번 셈해 기억에 둔다 */

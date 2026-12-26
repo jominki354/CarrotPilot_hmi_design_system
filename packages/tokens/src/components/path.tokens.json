@@ -148,6 +148,86 @@
         "$type": "number",
         "$value": 0.055,
         "$description": "가장자리 선 굵기 · 양쪽 선 사이 대비"
+      },
+      "retakeFill": {
+        "$type": "duration",
+        "$value": 750,
+        "$description": "개입을 놓으면 당근색이 앞으로 차오르는 시간"
+      },
+      "retakeDrain": {
+        "$type": "duration",
+        "$value": 300,
+        "$description": "개입하면 당근색이 물러나는 시간"
+      },
+      "retakeTouch": {
+        "$type": "duration",
+        "$value": 200,
+        "$description": "핸들을 이보다 짧게 스치면 길 색을 바꾸지 않는다"
+      },
+      "retakeSoft": {
+        "$type": "number",
+        "$value": 0.22,
+        "$description": "차오르는 색의 앞머리가 번지는 길이 비율"
+      },
+      "slowOn": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "2.5초 안에 줄일 속도가 이보다 크면 붉어진다 km/h"
+      },
+      "slowOff": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "이보다 작아지면 물러난다 km/h"
+      },
+      "slowFull": {
+        "$type": "number",
+        "$value": 18,
+        "$description": "가장 가까이 내려오는 감속 km/h"
+      },
+      "slowWait": {
+        "$type": "duration",
+        "$value": 150,
+        "$description": "붉어지기 전에 이어져야 하는 시간"
+      },
+      "slowHold": {
+        "$type": "duration",
+        "$value": 300,
+        "$description": "물러나기 전에 이어져야 하는 시간"
+      },
+      "slowRise": {
+        "$type": "duration",
+        "$value": 350,
+        "$description": "내려오는 빠르기. 시간 상수"
+      },
+      "slowFall": {
+        "$type": "duration",
+        "$value": 450,
+        "$description": "물러나는 빠르기. 시간 상수"
+      },
+      "slowLeast": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "가장 적게 줄일 때 붉은 부분의 몫"
+      },
+      "slowMost": {
+        "$type": "number",
+        "$value": 0.78,
+        "$description": "가장 많이 줄일 때 붉은 부분의 몫"
+      },
+      "slowSoft": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "붉은색의 앞머리가 번지는 길이 비율"
+      },
+      "slowNear": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "붉은 채움 · 가까운 곳"
+      },
+      "slowFar": {
+        "$type": "number",
+        "$value": 0.22,
+        "$description": "붉은 채움 · 먼 곳"
       }
     },
     "c3": {

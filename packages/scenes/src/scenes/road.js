@@ -49,6 +49,21 @@ export const roadScenes = [
   },
   {
     ...base,
+    id: 'slowdown',
+    title: '감속 예고 · 다시 맡기',
+    clip: 'multilane',
+    start: 16,
+    steps: [[0, '평소'], [2, '조금 줄임'], [5, '많이 줄임'], [8, '지나감'], [10, '운전자 개입'], [12, '다시 맡음']],
+    look: '곧 속도를 줄이면 길 끝에서부터 붉어지고 많이 줄일수록 내 차 가까이 내려옵니다. 운전자가 개입했다가 놓으면 당근색이 내 차에서 앞으로 차오릅니다. 줄일 속도는 예시 값입니다',
+    change: (frame, seconds, step) => ({
+      ...driving(frame),
+      ...(step === 4 ? { state: 'override', steeringPressed: true } : {}),
+      brakeLights: false,
+      slowdownKph: [0, 5, 16][step] ?? 0,
+    }),
+  },
+  {
+    ...base,
     id: 'fast',
     title: '세 자리 속도 · 96 ↔ 128',
     look: '100을 넘나들어도 차간 막대와 설정속도가 튀지 않고 서로 겹치지 않는지 봅니다',

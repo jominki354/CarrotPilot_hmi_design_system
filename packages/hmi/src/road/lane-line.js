@@ -1,9 +1,9 @@
-import { alpha } from '../core/color.js';
+import { alpha, mixColor } from '../core/color.js';
 import { dashSegments, farEnd, smoothLine, stripe, verticalRange } from '../core/geometry.js';
 import { settled } from '../core/motion.js';
 import { clamp, num } from '../core/number.js';
 import { fillPolygon, linearFade } from '../core/shape.js';
-import { driveState } from '../core/state.js';
+import { smooth } from '../core/road-paint.js';
 
 export const laneLineMeta = {
   id: 'lane-line', name: '차선', group: 'road', devices: ['c3', 'c4'], tokens: ['lane-line'],
@@ -67,7 +67,7 @@ export function drawLaneLine(ui, scene) {
   const path = ui.tokens('path');
   if (!(lanes[0]?.length > 1)) return;
   const farthest = clamp(farEnd(lanes[0]), 10, 95);
-  const lockColor = frame.brakeLights ? path.brake : driveState(frame) === 'override' ? path.override : path.on;
+  const lockColor = frame.brakeLights ? path.brake : mixColor(path.override, path.on, smooth(scene.tint.own));
   const codes = [-1, frame.leftLaneLine, frame.rightLaneLine, -1].map((v) => Math.round(num(v, -1)));
 
   lanes.forEach((source, index) => {

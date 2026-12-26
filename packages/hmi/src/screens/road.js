@@ -17,6 +17,7 @@ import { drawLaneLine } from '../road/lane-line.js';
 import { drawLeadBox } from '../road/lead-box.js';
 import { compactTextEnds, leadHole } from '../road/lead-geometry.js';
 import { drawPath } from '../road/path.js';
+import { followTint } from '../road/path-tint.js';
 import { drawPhaseOnRoad } from '../road/phase-label.js';
 import { drawRadarTarget } from '../road/radar-target.js';
 import { drawRoadEdge } from '../road/road-edge.js';
@@ -38,6 +39,7 @@ export function createRoadScene(ui, { projection, view, scale, areas }) {
     edges: list(frame.roadEdges, 2),
     laneMode: isDriving(frame) && !!frame.activeLaneLine,
     pathPhase: phase(ui, 'path', isDriving(frame)),
+    tint: followTint(ui),
     leaving: lingering(ui, 'leaving', isLeavingLane(frame), LEAVE.hold, LEAVE.fade), // 스스로 차선을 옮기는 정도 0~1. 차선에 기대는 표시가 물러나고 길을 따른다
     yielding: !big && layoutNoticeCards(ui).isAbove, // C4 는 좁아서 큰 카드가 뜨면 도로 위 글자가 물러난다. 경로·차선·BSD·앞차는 남는다
     blindspots: ['left', 'right'].map((side) => stay(ui, `blindspot:${side}`, blindspotSeen(ui, side))),

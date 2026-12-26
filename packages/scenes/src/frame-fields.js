@@ -33,8 +33,9 @@ export const FRAME_FIELDS = [
  *   curve { travelled, lateral[80] }   달린 거리(m)와 앞으로 1 m 칸마다의 쏠림(m/s², 오른쪽 커브가 양수)
  *   cutIn { side, distance }           들어오는 쪽(-1 왼쪽, 1 오른쪽)과 내 길에 들어올 자리까지의 거리(m)
  *   laneChanging                       차선을 옮기고 있음. 기다리는 중이면 거짓
+ *   slowdownKph                        당근이 2.5초 안에 줄이려는 속도(km/h). 당근이 속도를 맡지 않으면 없음
  */
-export const SCENE_FIELDS = [...FRAME_FIELDS, 'laneShow', 'edgeShow', 'curve', 'cutIn', 'laneChanging'];
+export const SCENE_FIELDS = [...FRAME_FIELDS, 'laneShow', 'edgeShow', 'curve', 'cutIn', 'laneChanging', 'slowdownKph'];
 
 export const VEHICLE_FIELDS = ['deviceType', 'roadSensor', 'maxLateralAccel', 'openpilotLongitudinalControl'];
 export const PARAM_FIELDS = ['ShowDebugUI', 'IsMetric'];

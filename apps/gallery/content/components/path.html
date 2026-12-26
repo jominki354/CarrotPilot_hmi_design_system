@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>경로</h1>
-  <p class="doc-lead">당근이 가려는 길입니다. 색이 들어와 있으면 당근이 운전 중이고, 회색이면 운전자가 운전합니다. 숫자를 읽지 않아도 노면 색만으로 압니다.</p>
+  <p class="doc-lead">당근이 가려는 길입니다. 색이 들어와 있으면 당근이 운전 중이고, 회색이면 운전자가 운전합니다. 먼 곳이 붉어지면 당근이 곧 속도를 줄입니다. 숫자를 읽지 않아도 노면 색만으로 압니다.</p>
   {{component:path}}
 </header>
 
@@ -9,6 +9,9 @@
   <h2>예시</h2>
   <figure class="hmi-demo" data-device="c3" data-scene="onoff" data-only="path" data-crop="0 380 2160 700" data-play>
     <figcaption>켜지면 빛 한 덩어리가 내 차에서 앞으로 나아가고, 꺼지면 앞에서 돌아옵니다. 한 번 지나가고 멈춥니다.</figcaption>
+  </figure>
+  <figure class="hmi-demo" data-device="c3" data-scene="slowdown" data-only="path lane-line" data-crop="0 380 2160 700" data-play>
+    <figcaption>속도를 줄이기 전에 먼 곳부터 붉어지고, 운전자가 개입했다가 놓으면 당근색이 내 차에서 앞으로 차오릅니다.</figcaption>
   </figure>
 </section>
 
@@ -19,6 +22,8 @@
     <figure data-patch='{"state":"override","steeringPressed":true}'><figcaption>운전자 개입. 밝고 옅은 색입니다.</figcaption></figure>
     <figure data-patch='{"engaged":false,"state":"disengaged"}'><figcaption>꺼짐. 길 모양은 남습니다.</figcaption></figure>
     <figure data-patch='{"brakeLights":true}'><figcaption>브레이크등 켜짐. 가장자리 선만 붉어집니다.</figcaption></figure>
+    <figure data-patch='{"slowdownKph":5}'><figcaption>감속 예고. 곧 5km/h 줄입니다.</figcaption></figure>
+    <figure data-patch='{"slowdownKph":16}'><figcaption>감속 예고. 곧 16km/h 줄여 붉은색이 더 가까이 내려옵니다.</figcaption></figure>
     <figure data-patch='{"activeLaneLine":true}'><figcaption>lanemode. 채움이 양쪽 차선까지 닿고 가장자리 선이 없습니다.</figcaption></figure>
     <figure data-patch='{"activeLaneLine":true,"laneLineProbs":[0.06,0.1,0.99,0.92]}'><figcaption>lanemode지만 차선 하나를 놓침. laneless 모양으로 돌아갑니다.</figcaption></figure>
   </div>
@@ -38,6 +43,7 @@
         <tr><td>운전자 개입</td><td>{{swatch.path.common.override}}</td><td>{{value.path.common.fillHoldNear}} · {{value.path.common.fillHoldMid}} · {{value.path.common.fillHoldFar}}</td></tr>
         <tr><td>꺼짐</td><td>{{swatch.path.common.off}}</td><td>{{value.path.common.fillOffNear}} · {{value.path.common.fillOffMid}} · {{value.path.common.fillOffFar}}</td></tr>
         <tr><td>브레이크등</td><td>{{swatch.path.common.brake}}</td><td>채움은 그대로, 가장자리 선만</td></tr>
+        <tr><td>감속 예고</td><td>{{swatch.path.common.brake}}</td><td>붉어진 곳만 {{value.path.common.slowNear}} · {{value.path.common.slowFar}}</td></tr>
       </tbody>
     </table>
   </div>
@@ -52,13 +58,16 @@
   <h2>규칙</h2>
   <ul>
     <li>색은 크루즈가 켜졌는지로 정합니다. 크루즈만 켜져 있어도 물들고, 조향만 켜져 있으면 꺼진 색입니다. 조향과 크루즈를 나누어 보는 곳은 <a href="state-glow.html">조향·크루즈 빛</a>입니다.</li>
-    <li>켜질 때 빛은 {{value.motion.on}}ms, 꺼질 때는 {{value.motion.off}}ms 동안 한 번 지나갑니다. 운전자가 개입하거나 놓을 때는 빛 없이 색만 바뀝니다.</li>
+    <li>켜질 때 빛은 {{value.motion.on}}ms, 꺼질 때는 {{value.motion.off}}ms 동안 한 번 지나갑니다. 운전자가 개입하면 당근색이 앞에서부터 {{value.path.common.retakeDrain}}ms 동안 물러나고, 놓으면 같은 빛과 함께 {{value.path.common.retakeFill}}ms 동안 앞으로 차오릅니다.</li>
+    <li>핸들을 {{value.path.common.retakeTouch}}ms보다 짧게 스친 것은 길 색을 바꾸지 않습니다.</li>
+    <li>감속 예고는 당근이 2.5초 안에 줄이려는 속도가 {{value.path.common.slowOn}}km/h보다 클 때 {{value.path.common.slowWait}}ms 이어지면 켜지고, {{value.path.common.slowOff}}km/h보다 작아지면 물러납니다. 많이 줄일수록 내 차 가까이 내려오며 {{value.path.common.slowFull}}km/h에서 가장 가깝습니다. 붉은 끝은 거리를 뜻하지 않습니다.</li>
+    <li>감속 예고는 경고가 아닙니다. 실제로 줄기 바로 앞에 켜지고 계획이 바뀌면 줄이지 않기도 합니다. 당근이 속도를 맡지 않거나 운전자가 개입하면 켜지지 않습니다.</li>
     <li>lanemode에서 브레이크등은 경로가 아니라 <a href="lane-line.html">차선</a> 둘레의 띠가 알립니다.</li>
     <li>글자와 겹치는 곳은 C3 {{value.road-layer.c3.road}}, C4 {{value.road-layer.c4.road}}만큼 덜어냅니다. 앞차 박스 안은 거의 모두 비웁니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>꺼져도 길 모양을 남겨 모델이 보고 있음을 알리기</li><li>노면의 물체가 비쳐 보이는 진하기로 채우기</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>가속과 감속을 길 색의 무지개로 나타내기</li><li>길 위에서 무늬가 계속 흐르게 하기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>가속과 감속을 길 색의 무지개로 나타내기. 줄일 때 하나만 알립니다</li><li>길 위에서 무늬가 계속 흐르게 하기</li></ul></div>
   </div>
 </section>
 
