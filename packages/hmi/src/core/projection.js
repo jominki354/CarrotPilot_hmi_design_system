@@ -62,20 +62,16 @@ export class RoadProjection {
       offsetX = clipOffset((vanish[0] / vanish[2] - cx) * zoom, cx * zoom - w / 2 - margin);
       offsetY = clipOffset((vanish[1] / vanish[2] - cy) * zoom + (device === 'c4' ? 20 : 0), cy * zoom - h / 2 - margin);
     }
-    this.scale = { x: (zoom * 2 * cx) / w, y: (zoom * 2 * cy) / h, shiftX: (-offsetX / w) * 2, shiftY: (-offsetY / h) * 2 };
+    const left = w / 2 + x - offsetX - cx * zoom;
+    const top = h / 2 + y - offsetY - cy * zoom;
+    /** 카메라 영상을 놓을 자리. 도로 그림과 배율이 같아서 선이 영상 속 길에 그대로 얹힌다 */
+    this.video = { x: left, y: top, w: camera.width * zoom, h: camera.height * zoom };
     this.matrix = multiply([
-      [zoom, 0, w / 2 + x - offsetX - cx * zoom],
-      [0, zoom, h / 2 + y - offsetY - cy * zoom],
+      [zoom, 0, left],
+      [0, zoom, top],
       [0, 0, 1],
     ], transform);
     this.clip = { left: x - 500, top: y - 500, right: x + w + 500, bottom: y + h + 500 };
-  }
-
-  /** 카메라 영상을 놓을 자리 */
-  videoRect(rect) {
-    const w = rect.w * this.scale.x;
-    const h = rect.h * this.scale.y;
-    return { x: rect.x + (rect.w - w) / 2 + (this.scale.shiftX * rect.w) / 2, y: rect.y + (rect.h - h) / 2 + (this.scale.shiftY * rect.h) / 2, w, h };
   }
 
   _project(x, y, z) {

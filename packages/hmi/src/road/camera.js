@@ -41,7 +41,7 @@ export function drawCamera(ui, projection, area) {
   ctx.rect(area.x, area.y, area.w, area.h);
   ctx.clip();
   if (ready) {
-    const to = projection.videoRect(area);
+    const to = projection.video;
     ctx.filter = filterFor(ui, t);
     ctx.drawImage(video, 0, 0, width, height, to.x, to.y, to.w, to.h);
   } else {
