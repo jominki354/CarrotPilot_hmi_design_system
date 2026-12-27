@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>레이더 표시</h1>
-  <p class="doc-lead">옆 차로 차들이 얼마나 빠른지 그 차 지붕 위에 적습니다. 내 차보다 느린 차만 앰버라, 막히는 차로를 숫자를 읽기 전에 압니다.</p>
+  <p class="doc-lead">옆 차로 차들이 얼마나 빠른지 그 차 지붕 위에 적습니다. 느린 차는 앰버, 마주 오는 차는 빨강이라 숫자를 읽기 전에 압니다.</p>
   {{component:radar-target}}
 </header>
 
@@ -33,6 +33,7 @@
       <tbody>
         <tr><td>내 차와 비슷하거나 빠른 차</td><td>그 밖</td><td>{{swatch.radar-target.common.color}}</td></tr>
         <tr><td>느린 차</td><td>내 차보다 {{value.radar-target.common.closing}}m/s 넘게 느림</td><td>{{swatch.radar-target.common.caution}}</td></tr>
+        <tr><td>마주 오는 차</td><td>내 쪽으로 움직임. 숫자 앞에 <code>-</code>를 붙입니다.</td><td>{{swatch.radar-target.common.oncoming}}</td></tr>
         <tr><td>멈춘 물체</td><td>{{value.radar-target.common.stillSpeed}}m/s 이하</td><td>아이보리 <code>*</code>. 숫자를 적지 않습니다.</td></tr>
       </tbody>
     </table>
@@ -42,7 +43,7 @@
 <section class="doc-section">
   <h2>구성</h2>
   <ol class="doc-steps">
-    <li><strong>숫자</strong>: C3 {{value.radar-target.c3.size}}px, C4 {{value.radar-target.c4.size}}px. 차 높이 {{value.radar-target.common.carHeight}}m 위에 놓아 차체를 가리지 않습니다.</li>
+    <li><strong>숫자</strong>: C3 {{value.radar-target.c3.size}}px, C4 {{value.radar-target.c4.size}}px. 차 높이 {{value.radar-target.common.carHeight}}m 위에 놓아 차체를 가리지 않습니다. 여러 대에 함께 붙는 글자라 다른 글자보다 작습니다.</li>
     <li><strong>짧은 빛</strong>: 숫자 아래 양 끝이 사라지는 선입니다. 어느 차의 숫자인지 이어 줍니다.</li>
   </ol>
 </section>
@@ -52,13 +53,14 @@
   <ul>
     <li>2.5m보다 멀고 110m 안에 있는 것만 적습니다.</li>
     <li><a href="lead-box.html">앞차 박스</a>와 같은 차는 뺍니다. 앞차와 거리가 4.5m, 옆으로 1.5m 안쪽이면 같은 차로 봅니다.</li>
-    <li>가까운 차부터 자리를 잡습니다. 뒤에 온 숫자는 위로 비키고, 세 번 옮겨도 자리가 없으면 적지 않습니다.</li>
+    <li>숫자는 늘 그 차 위에 있습니다. 서로 겹쳐도 옮기지 않고, 가까운 차의 숫자가 위에 옵니다.</li>
     <li>C4는 왼쪽 속도 묶음과 오른쪽 표지판 자리에 걸리는 차의 숫자를 적지 않습니다. 그래서 C3보다 훨씬 적게 나옵니다.</li>
+    <li>앞차 박스와 화면 글자가 숫자보다 위에 그려집니다. 겹치면 숫자가 아래로 깔립니다.</li>
     <li>C4는 큰 <a href="alert.html">경고</a> 카드가 떠 있는 동안 숫자를 모두 숨깁니다.</li>
   </ul>
   <div class="doc-grid-2">
-    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>차 지붕 위에 숫자만 두기</li><li>먼 차의 숫자가 가까운 차의 숫자에 자리를 내주기</li></ul></div>
-    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차마다 상자를 둘러 앞차와 헷갈리게 하기</li><li>숫자 뒤에 판 깔기</li><li>옆 차에 위험 색 쓰기</li></ul></div>
+    <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>차 지붕 위에 숫자만 두기</li><li>겹쳐도 제자리에 두기</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>하지 않는 것</h3><ul><li>차마다 상자를 둘러 앞차와 헷갈리게 하기</li><li>숫자 뒤에 판 깔기</li><li>숫자를 위로 쌓아 어느 차의 것인지 모르게 하기</li></ul></div>
   </div>
 </section>
 

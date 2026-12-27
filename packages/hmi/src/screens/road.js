@@ -85,12 +85,12 @@ export function drawRoad(ui, scene, layer) {
     layer('stop-cone', () => drawStopCone(ui, scene));
     if (ui.big) layer('lane-mode', () => drawGuideLight(ui, scene));
     layer('cut-in', () => drawCutIn(ui, scene));
+    layer('radar-target', () => drawRadarTarget(ui, scene)); // 앞차 거리를 덮지 않게 먼저 그린다
   }
   layer('lead-box', () => drawLeadBox(ui, scene));
   if (scene.yielding) { ctx.restore(); return; }
   layer('phase-label', () => drawPhaseOnRoad(ui, scene));
   reserveHud(ui, scene);
-  layer('radar-target', () => drawRadarTarget(ui, scene));
   layer('follow-line', () => drawFollowLine(ui, scene));
   layer('second-lead', () => drawSecondLead(ui, scene));
   layer('tire-trajectory', () => drawDriftGauge(ui, scene));

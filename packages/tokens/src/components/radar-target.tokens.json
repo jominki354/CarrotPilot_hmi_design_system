@@ -11,6 +11,11 @@
         "$value": "{color.status.caution}",
         "$description": "내 차보다 느린 차"
       },
+      "oncoming": {
+        "$type": "color",
+        "$value": "{color.status.danger}",
+        "$description": "마주 오는 차"
+      },
       "stillSpeed": {
         "$type": "number",
         "$value": 3,
@@ -47,45 +52,49 @@
     "c3": {
       "size": {
         "$type": "dimension",
-        "$value": "{font.c3.sub}"
+        "$value": 36,
+        "$description": "다른 글자보다 작게 두어 도로를 덜 가린다"
       },
       "rowHeight": {
         "$type": "dimension",
-        "$value": 62
+        "$value": 38
       },
-      "gap": {
+      "above": {
         "$type": "dimension",
-        "$value": 10
+        "$value": 6,
+        "$description": "차 지붕과의 사이"
       },
       "bar": {
         "$type": "dimension",
-        "$value": 4
+        "$value": 3
       },
       "barMin": {
         "$type": "dimension",
-        "$value": 28
+        "$value": 16
       }
     },
     "c4": {
       "size": {
         "$type": "dimension",
-        "$value": "{font.c4.sub}"
+        "$value": 18,
+        "$description": "다른 글자보다 작게 두어 도로를 덜 가린다"
       },
       "rowHeight": {
         "$type": "dimension",
-        "$value": 22
+        "$value": 15
       },
-      "gap": {
+      "above": {
         "$type": "dimension",
-        "$value": 4
+        "$value": 2,
+        "$description": "차 지붕과의 사이"
       },
       "bar": {
         "$type": "dimension",
-        "$value": 2
+        "$value": 1.5
       },
       "barMin": {
         "$type": "dimension",
-        "$value": 10
+        "$value": 7
       }
     }
   }

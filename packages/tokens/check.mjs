@@ -5,6 +5,8 @@ import path from 'node:path';
 import { loadTokens, packageRoot } from './tokens-core.mjs';
 
 const MIN_TEXT = { c3: 44, c4: 18 };
+// 차마다 붙어 여럿이 함께 뜬다. 읽기보다 도로를 덜 가리는 쪽을 택했다
+const SMALL_TEXT = { 'radar-target.c3.size': 36 };
 const MIN_CONTRAST = 4.5;
 const MOTION_STEP = 50; // 20 Hz 한 프레임
 
@@ -32,7 +34,7 @@ for (const t of tokens) {
   expect(['common', 'c3', 'c4'].includes(scope), `${t.path}: common, c3, c4 가운데 하나여야 합니다`);
   // 레거시를 그대로 옮긴 열만 자기 색을 갖는다
   if (t.type === 'color' && id !== 'side-column') expect(t.alias, `${t.path}: 컴포넌트 색은 의미 토큰을 가리켜야 합니다`);
-  if (/(^size|Size)/.test(t.path.split('.').at(-1)) && MIN_TEXT[scope]) expect(t.value >= MIN_TEXT[scope], `${t.path}: ${t.value}px 는 최소 글자 ${MIN_TEXT[scope]}px 보다 작습니다`);
+  if (/(^size|Size)/.test(t.path.split('.').at(-1)) && MIN_TEXT[scope]) expect(t.value >= (SMALL_TEXT[t.path] ?? MIN_TEXT[scope]), `${t.path}: ${t.value}px 는 최소 글자 ${SMALL_TEXT[t.path] ?? MIN_TEXT[scope]}px 보다 작습니다`);
 }
 for (const t of tokens.filter((x) => x.tier === 'semantic')) {
   if (t.type === 'duration') expect(t.value % MOTION_STEP === 0, `${t.path}: 움직임 시간은 ${MOTION_STEP}ms 배수로 둡니다`);
