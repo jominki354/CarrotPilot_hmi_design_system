@@ -22,13 +22,8 @@ function drawBar(ctx, cx, cy, half, height, color, t) {
   ctx.restore();
 }
 
-/** C4 는 좁아서 속도 묶음과 표지판 자리에 걸리는 숫자를 적지 않는다 */
-const HALF = 18;
-const isClearOnC4 = ({ x, y }, view, top) => x >= HALF && x <= view.w - HALF && y >= top && y <= view.h - 74
-  && !(x < 150 + HALF && y < 138 + top) && !(x > view.w - 84 - HALF && y < 80 + top);
-
 function visibleTargets(ui, scene, t) {
-  const { frame, big } = ui;
+  const { frame } = ui;
   const { lanes, path, projection, view } = scene;
   const ground = lanes[2]?.length > 1 ? lanes[2] : path;
   const lift = ground === path ? 1.22 : 0; // 차선 점은 이미 도로 바닥 높이다
@@ -39,12 +34,9 @@ function visibleTargets(ui, scene, t) {
     if (!target || target.status === false || distance <= 2.5 || distance > 110) continue;
     if (lead && Math.abs(num(lead.dRel, -99) - distance) < 4.5 && Math.abs(num(lead.yRel, -99) - num(target.yRel)) < 1.5) continue; // 앞차 박스와 같은 차
     const still = Math.hypot(num(target.vLead), num(target.vLat)) <= t.stillSpeed;
-    const at = projection.mapToScreen(distance, -num(target.yRel), pointAt(ground, distance).z + lift - (still ? t.stillHeight : t.carHeight), big);
+    const at = projection.mapToScreen(distance, -num(target.yRel), pointAt(ground, distance).z + lift - (still ? t.stillHeight : t.carHeight));
     if (!at) continue;
-    const inside = big
-      ? at.x >= view.x + 56 && at.x <= view.x + view.w - 56 && at.y >= 190 && at.y <= view.h - 250
-      : isClearOnC4(at, view, t.rowHeight);
-    if (inside) out.push({ target, distance, still, at });
+    if (at.x >= view.x && at.x <= view.x + view.w && at.y >= view.y && at.y <= view.y + view.h) out.push({ target, distance, still, at });
   }
   return out.sort((a, b) => b.distance - a.distance); // 겹치면 가까운 차가 위에 온다
 }
