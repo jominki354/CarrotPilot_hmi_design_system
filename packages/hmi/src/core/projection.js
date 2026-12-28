@@ -26,6 +26,9 @@ const CAMERAS = {
   ar: { road: { width: 1928, height: 1208, focal: 2648 }, wide: { width: 1928, height: 1208, focal: 567 } },
   os: { road: { width: 1344, height: 760, focal: 1141.5 }, wide: { width: 1344, height: 760, focal: 425.25 } },
 };
+/** C3 앞 카메라의 배율. 폭이 좁은 센서는 그만큼 더 키워야 화면이 빈 곳 없이 찬다 */
+const C3_ROAD_ZOOM = 1.1;
+
 function cameraFor(device, vehicle) {
   const sensor = String(vehicle?.roadSensor || '').toLowerCase();
   if (sensor === 'os04c10') return CAMERAS.os;
@@ -51,7 +54,7 @@ export class RoadProjection {
     const transform = multiply([[camera.focal, 0, cx], [0, camera.focal, cy], [0, 0, 1]], calibrationMatrix);
     const zoom = device === 'c4'
       ? (wide ? 1.05 : clamp(0.8 + ((speed || 0) - 10) / 100, 0.8, 1))
-      : (wide ? 2 : 1.1);
+      : (wide ? 2 : C3_ROAD_ZOOM * CAMERAS.ar.road.width / camera.width);
 
     const { x, y, w, h } = content;
     const margin = 5;
