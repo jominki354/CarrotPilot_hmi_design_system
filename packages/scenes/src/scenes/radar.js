@@ -18,7 +18,7 @@ export const radarScenes = [
     ...base,
     id: 'radar2',
     title: '레이더 2 · 속도와 거리',
-    look: '속도 뒤에 거리(m)가 함께 붙습니다',
+    look: '속도 바로 아래 작은 회색 글자가 그 차까지의 거리(m)입니다',
     change: (frame) => ({ ...driving(frame), showRadarInfo: 2, radarLeads: trackedCars(frame) }),
   },
   {

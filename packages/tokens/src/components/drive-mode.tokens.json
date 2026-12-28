@@ -12,8 +12,8 @@
       },
       "carrot": {
         "$type": "color",
-        "$value": "{color.text.primary}",
-        "$description": "CARROT 크루즈"
+        "$value": "{color.status.carrot}",
+        "$description": "당근 크루즈"
       }
     },
     "c3": {

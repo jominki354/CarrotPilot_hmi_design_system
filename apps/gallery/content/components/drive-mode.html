@@ -19,12 +19,12 @@
     <figure data-patch='{"drivingMode":"safe"}'><figcaption>안전</figcaption></figure>
     <figure data-patch='{"drivingMode":"norm"}'><figcaption>일반</figcaption></figure>
     <figure data-patch='{"drivingMode":"high"}'><figcaption>고속</figcaption></figure>
-    <figure data-patch='{"carrotCruise":true}'><figcaption><code>CARROT</code>. 당근 크루즈가 속도를 맡는 동안 모드 자리를 씁니다.</figcaption></figure>
+    <figure data-patch='{"carrotCruise":true}'><figcaption><code>Carrot</code>. 당근 크루즈가 속도를 맡는 동안 모드 자리를 씁니다.</figcaption></figure>
     <figure data-patch='{"gear":"R","drivingMode":null}'><figcaption>모드를 받지 못하면 기어만 남습니다.</figcaption></figure>
   </div>
   <div class="hmi-states" data-device="c4" data-scene="base" data-only="drive-mode gap-bar" data-crop="0 160 240 80">
     <figure data-patch='{"drivingMode":"norm"}'><figcaption>C4. 같은 줄에 <a href="gap-bar.html">차간 막대</a>가 이어집니다.</figcaption></figure>
-    <figure data-patch='{"carrotCruise":true}'><figcaption>C4 <code>CARROT</code>. 글자가 길어진 만큼 막대가 물러납니다.</figcaption></figure>
+    <figure data-patch='{"carrotCruise":true}'><figcaption>C4 <code>Carrot</code>. 글자가 길어진 만큼 막대가 물러납니다.</figcaption></figure>
   </div>
 </section>
 
@@ -36,7 +36,7 @@
       <tbody>
         <tr><td>기어</td><td>{{swatch.drive-mode.common.gear}}</td><td>{{value.font.weight.value}}</td><td rowspan="3">C3 {{value.drive-mode.c3.size}}px, C4 {{value.drive-mode.c4.size}}px</td></tr>
         <tr><td>주행모드</td><td>{{swatch.drive-mode.common.mode}}</td><td>{{value.font.weight.text}}</td></tr>
-        <tr><td><code>CARROT</code></td><td>{{swatch.drive-mode.common.carrot}}</td><td>{{value.font.weight.text}}</td></tr>
+        <tr><td><code>Carrot</code></td><td>{{swatch.drive-mode.common.carrot}}</td><td>{{value.font.weight.text}}</td></tr>
       </tbody>
     </table>
   </div>
@@ -48,7 +48,7 @@
   <ul>
     <li>기어는 받은 글자를 그대로 적습니다. 받지 못하면 <code>D</code> 로 적습니다.</li>
     <li>주행모드는 네 가지뿐입니다. 모르는 값이 오면 적지 않습니다.</li>
-    <li>모드 이름은 화면 언어를 따라 바뀝니다. <code>CARROT</code> 은 어느 언어에서나 같습니다.</li>
+    <li>모드 이름은 화면 언어를 따라 바뀝니다. <code>Carrot</code> 은 어느 언어에서나 같습니다. 당근 크루즈가 조향까지 맡으면 <code>Carrot+</code> 로 적습니다.</li>
     <li>모드가 바뀌어도 빛이나 움직임 없이 글자만 교체합니다.</li>
     <li><code>AUTOHOLD</code> 와 <code>SOFTHOLD</code> 는 이 자리가 아니라 <a href="phase-label.html">주행 상태 문구</a>가 맡습니다.</li>
   </ul>

@@ -1,26 +1,11 @@
-import { alpha } from '../core/color.js';
 import { pointAt } from '../core/geometry.js';
 import { num } from '../core/number.js';
-import { linearFade } from '../core/shape.js';
-import { drawText, measureText, weight } from '../core/text.js';
+import { drawText, weight } from '../core/text.js';
 
 export const radarTargetMeta = {
   id: 'radar-target', name: '레이더 표시', group: 'road', devices: ['c3', 'c4'], tokens: ['radar-target'],
-  summary: '레이더가 잡은 주변 차의 속도를 차 지붕 위에 작게 적습니다. 서로 겹쳐도 옮기지 않아 어느 차의 숫자인지 바로 압니다.',
+  summary: '레이더가 잡은 주변 차의 속도와 거리를 차 지붕 위에 작게 적습니다. 서로 겹쳐도 옮기지 않아 어느 차의 숫자인지 바로 압니다.',
 };
-
-/** 숫자 밑의 짧은 빛. 양끝이 사라져 도로에 녹아든다 */
-function drawBar(ctx, cx, cy, half, height, color, t) {
-  const glow = height * 3.2;
-  ctx.save();
-  ctx.fillStyle = linearFade(ctx, cx - half, cy, cx + half, cy, [[0, 0], [0.22, t.barMid], [0.5, 1], [0.78, t.barMid], [1, 0]].map(([at, k]) => [at, alpha(color, t.barAlpha * k)]));
-  ctx.fillRect(cx - half, cy - height / 2, half * 2, height);
-  ctx.fillStyle = linearFade(ctx, cx, cy - glow, cx, cy + glow, [[0, alpha(color, 0)], [0.5, alpha(color, t.barAlpha * t.haloAlpha)], [1, alpha(color, 0)]]);
-  ctx.beginPath();
-  ctx.ellipse(cx, cy, half * 0.95, glow * 0.65, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
 
 function visibleTargets(ui, scene, t) {
   const { frame } = ui;
@@ -42,7 +27,7 @@ function visibleTargets(ui, scene, t) {
 }
 
 export function drawRadarTarget(ui, scene) {
-  const { ctx, frame, big } = ui;
+  const { frame, big } = ui;
   const mode = Math.round(num(frame.showRadarInfo));
   if (mode <= 0 || !frame.radarLeads?.length) return;
   const t = ui.tokens('radar-target');
@@ -52,10 +37,11 @@ export function drawRadarTarget(ui, scene) {
     const oncoming = !still && speed < 0;
     const color = oncoming ? t.oncoming : !still && speed < frame.vEgoMps - t.closing ? t.caution : t.color;
     const kph = `${oncoming ? '-' : ''}${Math.round(Math.abs(speed * 3.6))}`;
-    const text = still ? '*' : big && mode === 2 ? `${kph}·${Math.round(distance)}m` : kph;
-    const width = measureText(ctx, text, t.size, weight.value);
-    const bottom = at.y - t.above;
-    drawBar(ctx, at.x, bottom + t.bar, Math.max(t.barMin, width * 0.55), t.bar, color, t);
-    drawText(ui, text, at.x, bottom - t.rowHeight * 0.22, { size: t.size, weight: weight.value, color, align: 'center' });
+    let bottom = at.y - t.above;
+    if (big && !still && mode >= 2) {
+      drawText(ui, `${Math.round(distance)}m`, at.x, bottom, { size: t.distanceSize, weight: weight.value, color: t.distance, align: 'center' });
+      bottom -= t.line;
+    }
+    drawText(ui, still ? '*' : kph, at.x, bottom, { size: t.size, weight: weight.value, color, align: 'center' });
   }
 }

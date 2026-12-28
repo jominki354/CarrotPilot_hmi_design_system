@@ -6,7 +6,7 @@ import { loadTokens, packageRoot } from './tokens-core.mjs';
 
 const MIN_TEXT = { c3: 44, c4: 18 };
 // 차마다 붙어 여럿이 함께 뜬다. 읽기보다 도로를 덜 가리는 쪽을 택했다
-const SMALL_TEXT = { 'radar-target.c3.size': 36 };
+const SMALL_TEXT = { 'radar-target.c3.size': 30, 'radar-target.c3.distanceSize': 22, 'radar-target.c4.size': 16 };
 const MIN_CONTRAST = 4.5;
 const MOTION_STEP = 50; // 20 Hz 한 프레임
 

@@ -98,6 +98,11 @@
       }
     },
     "sage": {
+      "300": {
+        "$type": "color",
+        "$value": "#52F29A",
+        "$description": "당근 크루즈"
+      },
       "500": {
         "$type": "color",
         "$value": "#42C285",

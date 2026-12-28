@@ -1,7 +1,7 @@
 <header class="doc-head">
   <p class="doc-kicker">Component</p>
   <h1>레이더 표시</h1>
-  <p class="doc-lead">옆 차로 차들이 얼마나 빠른지 그 차 지붕 위에 적습니다. 느린 차는 앰버, 마주 오는 차는 빨강이라 숫자를 읽기 전에 압니다.</p>
+  <p class="doc-lead">옆 차로 차들이 얼마나 빠르고 얼마나 떨어져 있는지 그 차 지붕 위에 적습니다. 느린 차는 앰버, 마주 오는 차는 빨강이라 숫자를 읽기 전에 압니다.</p>
   {{component:radar-target}}
 </header>
 
@@ -17,8 +17,8 @@
   <p>무엇을 적을지는 기기 설정의 숫자로 고릅니다. 0이면 아무것도 나오지 않습니다.</p>
   <div class="hmi-states" data-device="c3" data-scene="radar3" data-at="2" data-only="radar-target lead-box" data-crop="430 250 1100 480">
     <figure data-patch='{"showRadarInfo":1}'><figcaption>1. 속도(km/h)만</figcaption></figure>
-    <figure data-patch='{"showRadarInfo":2}'><figcaption>2. 속도와 거리. <code>63·28m</code>처럼 가운뎃점으로 나눕니다.</figcaption></figure>
-    <figure data-patch='{"showRadarInfo":3}'><figcaption>3. 속도, 그리고 멈춘 물체의 <code>*</code></figcaption></figure>
+    <figure data-patch='{"showRadarInfo":2}'><figcaption>2. 속도와, 그 아래 작은 거리</figcaption></figure>
+    <figure data-patch='{"showRadarInfo":3}'><figcaption>3. 속도와 거리, 그리고 멈춘 물체의 <code>*</code></figcaption></figure>
   </div>
   <figure class="hmi-demo" data-device="c4" data-scene="radar3" data-at="0" data-only="radar-target lead-box" data-crop="0 0 476 240">
     <figcaption>C4. 어떤 설정이든 차는 속도만, 멈춘 물체는 <code>*</code>로 적습니다.</figcaption>
@@ -43,8 +43,8 @@
 <section class="doc-section">
   <h2>구성</h2>
   <ol class="doc-steps">
-    <li><strong>숫자</strong>: C3 {{value.radar-target.c3.size}}px, C4 {{value.radar-target.c4.size}}px. 차 높이 {{value.radar-target.common.carHeight}}m 위에 놓아 차체를 가리지 않습니다. 여러 대에 함께 붙는 글자라 다른 글자보다 작습니다.</li>
-    <li><strong>짧은 빛</strong>: 숫자 아래 양 끝이 사라지는 선입니다. 어느 차의 숫자인지 이어 줍니다.</li>
+    <li><strong>속도</strong>: C3 {{value.radar-target.c3.size}}px, C4 {{value.radar-target.c4.size}}px. 차 높이 {{value.radar-target.common.carHeight}}m 위에 놓아 차체를 가리지 않습니다. 여러 대에 함께 붙는 글자라 다른 글자보다 작습니다.</li>
+    <li><strong>거리</strong>: 속도 바로 아래 {{value.radar-target.c3.distanceSize}}px 회색 글자이고 <code>m</code>을 붙입니다. 큰 숫자는 늘 속도라 둘을 헷갈리지 않습니다. C3에만 있습니다.</li>
   </ol>
 </section>
 

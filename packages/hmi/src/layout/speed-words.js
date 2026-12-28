@@ -19,7 +19,7 @@ export function speedReason(ui) {
 export function driveMode(ui) {
   const { frame, words } = ui;
   const t = ui.tokens('drive-mode');
-  if (frame.carrotCruise) return { label: 'CARROT', color: t.carrot };
+  if (frame.carrotCruise) return { label: frame.carrotSteering ? 'Carrot+' : 'Carrot', color: t.carrot };
   const label = words.mode[frame.drivingMode];
   return label ? { label, color: t.mode } : null;
 }

@@ -35,66 +35,45 @@
         "$type": "number",
         "$value": 0.6,
         "$description": "멈춘 물체 높이 m"
-      },
-      "barAlpha": {
-        "$type": "number",
-        "$value": 0.78
-      },
-      "barMid": {
-        "$type": "number",
-        "$value": 0.55
-      },
-      "haloAlpha": {
-        "$type": "number",
-        "$value": 0.36
       }
     },
     "c3": {
       "size": {
         "$type": "dimension",
-        "$value": 36,
-        "$description": "다른 글자보다 작게 두어 도로를 덜 가린다"
+        "$value": 30,
+        "$description": "속도. 다른 글자보다 작게 두어 도로를 덜 가린다"
       },
-      "rowHeight": {
+      "distanceSize": {
         "$type": "dimension",
-        "$value": 38
+        "$value": 22,
+        "$description": "속도 아래 거리"
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": 23,
+        "$description": "거리 기준선에서 속도 기준선까지"
       },
       "above": {
         "$type": "dimension",
-        "$value": 6,
-        "$description": "차 지붕과의 사이"
+        "$value": 8,
+        "$description": "차 지붕에서 아래 글자 기준선까지"
       },
-      "bar": {
-        "$type": "dimension",
-        "$value": 3
-      },
-      "barMin": {
-        "$type": "dimension",
-        "$value": 16
+      "distance": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "거리"
       }
     },
     "c4": {
       "size": {
         "$type": "dimension",
-        "$value": 18,
-        "$description": "다른 글자보다 작게 두어 도로를 덜 가린다"
-      },
-      "rowHeight": {
-        "$type": "dimension",
-        "$value": 15
+        "$value": 16,
+        "$description": "속도. 다른 글자보다 작게 두어 도로를 덜 가린다"
       },
       "above": {
         "$type": "dimension",
-        "$value": 2,
-        "$description": "차 지붕과의 사이"
-      },
-      "bar": {
-        "$type": "dimension",
-        "$value": 1.5
-      },
-      "barMin": {
-        "$type": "dimension",
-        "$value": 7
+        "$value": 4,
+        "$description": "차 지붕에서 글자 기준선까지"
       }
     }
   }

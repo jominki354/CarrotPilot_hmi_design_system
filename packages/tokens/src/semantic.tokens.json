@@ -78,6 +78,11 @@
         "$type": "color",
         "$value": "{palette.sage.500}",
         "$description": "신호등 초록 · 방향지시등"
+      },
+      "carrot": {
+        "$type": "color",
+        "$value": "{palette.sage.300}",
+        "$description": "당근 크루즈가 속도를 맡음"
       }
     },
     "road": {
