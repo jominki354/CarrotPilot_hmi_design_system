@@ -42,6 +42,16 @@ export function measureNumber(ctx, value, size, fontWeight) {
   return [...String(value)].reduce((sum, ch) => sum + (/[0-9]/.test(ch) ? digitWidth(ctx, size, fontWeight) : measureText(ctx, ch, size, fontWeight)), 0);
 }
 
+/** 세 자리의 첫 1 은 제 폭만 쓴다. 100 에서 1 이 멀리 떨어져 보이지 않는다 */
+const isSnug = (text) => text.length === 3 && text[0] === '1';
+
+/** snug 로 적은 숫자의 폭 */
+export function measureSnug(ctx, value, size, fontWeight) {
+  const text = String(value);
+  const width = measureNumber(ctx, text, size, fontWeight);
+  return isSnug(text) ? width - digitWidth(ctx, size, fontWeight) + measureText(ctx, '1', size, fontWeight) : width;
+}
+
 /** 이어 쓴 글의 폭. 숫자만 한 칸씩 잡아 값이 바뀌어도 폭이 같다 */
 export function measureSteady(ctx, value, size, fontWeight) {
   const digits = String(value).match(/[0-9]/g) || [];
@@ -115,7 +125,8 @@ export function drawNumber(ui, value, x, y, style) {
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'center';
   if (style.alpha !== undefined) ctx.globalAlpha *= style.alpha;
-  const widths = [...text].map((ch) => (/[0-9]/.test(ch) ? cell : ctx.measureText(ch).width));
+  const snug = style.snug && isSnug(text);
+  const widths = [...text].map((ch, i) => (/[0-9]/.test(ch) && !(snug && i === 0) ? cell : ctx.measureText(ch).width));
   const total = widths.reduce((sum, w) => sum + w + tracking, 0) - (text.length ? tracking : 0);
   const left = style.align === 'right' ? x - total : style.align === 'center' ? x - total / 2 : x;
   const eachGlyph = (draw) => {

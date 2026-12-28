@@ -1,5 +1,6 @@
 import { drawGlow } from '../core/glow.js';
 import { easeIn, phase } from '../core/motion.js';
+import { num } from '../core/number.js';
 import { drawText, measureText, weight } from '../core/text.js';
 import { layoutCompactTop } from '../layout/compact-top.js';
 
@@ -23,15 +24,16 @@ function items(frame) {
 
 function drawWide(ui, t) {
   const { ctx } = ui;
+  const y = num(ui.frame.showDeviceState, 1) > 0 ? t.y : ui.tokens('device-status').y; // 기기 상태를 끄면 첫 줄로 올라온다
   const row = items(ui.frame).map((item) => ({ ...item, w: Math.max(...(item.forms || [item.text]).map((s) => measureText(ctx, s, t.size, weight.text))) }));
   let x = (ui.screen.width - row.reduce((sum, item) => sum + item.w, 0) - t.gap * (row.length - 1)) / 2;
   row.forEach((item, i) => {
     const center = x + item.w / 2;
     const state = phase(ui, `link:${i}`, item.on);
     const style = { size: t.size, align: 'center' };
-    if (state.p !== null && state.on) drawGlow(ctx, center, t.y - 17, item.w * 0.75 + t.glowPad, t.glowY, t.on, t.glowAlpha * (1 - easeIn(state.p)));
-    if (state.k < 0.99) drawText(ui, item.text, center, t.y, { ...style, color: t.off });
-    if (state.k > 0.01) drawText(ui, item.text, center, t.y, { ...style, color: t.on, alpha: state.k });
+    if (state.p !== null && state.on) drawGlow(ctx, center, y - 17, item.w * 0.75 + t.glowPad, t.glowY, t.on, t.glowAlpha * (1 - easeIn(state.p)));
+    if (state.k < 0.99) drawText(ui, item.text, center, y, { ...style, color: t.off });
+    if (state.k > 0.01) drawText(ui, item.text, center, y, { ...style, color: t.on, alpha: state.k });
     x += item.w + t.gap;
   });
 }

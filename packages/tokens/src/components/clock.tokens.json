@@ -68,10 +68,6 @@
         "$type": "dimension",
         "$value": "{layout.c3.row2}"
       },
-      "dateOnlyY": {
-        "$type": "dimension",
-        "$value": 118
-      },
       "recSize": {
         "$type": "dimension",
         "$value": "{font.c3.sub}",

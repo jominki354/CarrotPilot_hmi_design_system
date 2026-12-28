@@ -8,7 +8,7 @@
 <section class="doc-section">
   <h2>예시</h2>
   <figure class="hmi-demo" data-device="c3" data-scene="fast" data-only="speed set-speed gap-bar drive-mode" data-crop="0 480 1080 600" data-play>
-    <figcaption>96과 128 사이를 오갑니다. 세 자리가 되어도 왼쪽 끝은 그대로이고 옆의 설정속도와 차간 막대만 한 번 자리를 옮깁니다.</figcaption>
+    <figcaption>96과 128 사이를 오갑니다. 속도 묶음의 맨 오른쪽이라 세 자리가 되면 빈 오른쪽으로만 늘어납니다. 설정속도와 차간 막대는 움직이지 않습니다.</figcaption>
   </figure>
 </section>
 
@@ -29,7 +29,7 @@
   <h2>구성</h2>
   <ol class="doc-steps">
     <li><strong>숫자</strong>: C3 {{value.speed.c3.size}}px, C4 {{value.speed.c4.size}}px. 굵기는 가장 굵은 {{value.font.weight.value}}입니다.</li>
-    <li><strong>자리마다 같은 폭</strong>: 가장 넓은 숫자의 폭을 한 칸으로 씁니다. 1이 와도 옆 숫자가 밀리지 않습니다.</li>
+    <li><strong>자리마다 같은 폭</strong>: 가장 넓은 숫자의 폭을 한 칸으로 씁니다. 1이 와도 옆 숫자가 밀리지 않습니다. C3 세 자리의 첫 1만 제 폭으로 붙여 적습니다.</li>
     <li><strong>외곽선과 번지는 음영</strong>: 뒤에 판을 깔지 않고 <a href="../foundations/legibility.html">외곽선</a>으로 읽히게 합니다.</li>
   </ol>
 </section>
@@ -39,7 +39,7 @@
   <ul>
     <li>소수점 없이 반올림한 값만 적습니다. 단위는 적지 않습니다.</li>
     <li>색은 늘 아이보리입니다. 과속은 <a href="speed-limit.html">제한속도</a>가, 감속 이유는 <a href="speed-reason.html">속도 이유</a>가 알립니다.</li>
-    <li>차간 막대는 100 근처에서 오락가락하지 않도록 99.5에서 물러나고 94.5 아래로 내려와야 돌아옵니다.</li>
+    <li>C4의 크기는 100 근처에서 오락가락하지 않도록 99.5에서 줄고 94.5 아래로 내려와야 돌아옵니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>왼쪽 아래 같은 자리에 고정</li><li>값이 바뀌면 숫자만 교체</li></ul></div>

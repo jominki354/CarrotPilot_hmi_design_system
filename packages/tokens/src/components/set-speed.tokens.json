@@ -36,6 +36,11 @@
       "size": {
         "$type": "dimension",
         "$value": "{font.c4.set}"
+      },
+      "sizeWide": {
+        "$type": "dimension",
+        "$value": 42,
+        "$description": "세 자리일 때. 옆의 속도 이유가 밀리지 않게 줄인다"
       }
     }
   }

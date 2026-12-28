@@ -21,7 +21,7 @@
   <div class="hmi-states" data-device="c3" data-scene="base" data-only="clock" data-crop="0 0 640 240">
     <figure data-patch='{"showDateTime":1}'><figcaption>둘 다</figcaption></figure>
     <figure data-patch='{"showDateTime":2}'><figcaption>시각만</figcaption></figure>
-    <figure data-patch='{"showDateTime":3}'><figcaption>날짜만. 시각이 있던 줄로 올라갑니다.</figcaption></figure>
+    <figure data-patch='{"showDateTime":3}'><figcaption>날짜만. 첫 줄로 올라가 기기 상태와 밑줄을 맞춥니다.</figcaption></figure>
     <figure data-patch='{"showDateTime":1,"recording":true}'><figcaption>녹화 중</figcaption></figure>
   </div>
   <div class="hmi-states" data-device="c4" data-scene="base" data-only="clock" data-crop="60 0 200 72">
@@ -38,8 +38,8 @@
       <thead><tr><th>부분</th><th>C3</th><th>C4</th></tr></thead>
       <tbody>
         <tr><td>시각</td><td>{{value.clock.c3.size}}px</td><td>{{value.clock.c4.size}}px, 혼자면 {{value.clock.c4.sizeAlone}}px</td></tr>
-        <tr><td>날짜</td><td>시각과 폭이 같아지는 크기. {{value.clock.c3.dateMin}}~{{value.clock.c3.dateMax}}px, 혼자면 {{value.clock.c3.dateSize}}px</td><td>같은 방식으로 {{value.clock.c4.dateMin}}~{{value.clock.c4.dateMax}}px, 혼자면 {{value.clock.c4.dateSizeAlone}}px</td></tr>
-        <tr><td>녹화 표시</td><td>날짜 오른쪽. 점 반지름 {{value.clock.c3.dot}}px, 글자 {{value.clock.c3.recSize}}px</td><td>둘째 줄 오른쪽 끝, 제한속도 앞. 점 반지름 {{value.clock.c4.dot}}px, 글자 {{value.clock.c4.recSize}}px</td></tr>
+        <tr><td>날짜</td><td>시각과 폭이 같아지는 크기. {{value.clock.c3.dateMin}}~{{value.clock.c3.dateMax}}px. 혼자여도 같은 크기입니다</td><td>같은 방식으로 {{value.clock.c4.dateMin}}~{{value.clock.c4.dateMax}}px, 혼자면 {{value.clock.c4.dateSizeAlone}}px</td></tr>
+        <tr><td>녹화 표시</td><td>날짜 오른쪽. 하나만 보이면 둘째 줄, 모두 끄면 첫 줄. 점 반지름 {{value.clock.c3.dot}}px, 글자 {{value.clock.c3.recSize}}px</td><td>둘째 줄 오른쪽 끝, 제한속도 앞. 점 반지름 {{value.clock.c4.dot}}px, 글자 {{value.clock.c4.recSize}}px</td></tr>
       </tbody>
     </table>
   </div>
@@ -53,7 +53,8 @@
     <li>둘 다 보일 때는 왼쪽 끝과 오른쪽 끝을 맞춰 한 덩어리로 둡니다. 시각의 첫 숫자를 왼쪽 끝에 붙이고 날짜의 크기로 폭을 맞춥니다.</li>
     <li>날짜의 요일만 화면 언어를 따라 바뀝니다.</li>
     <li>녹화 점과 글자는 켜진 채로 가만히 있고, 둘레의 빛만 {{value.clock.common.glowPeriod}}ms에 한 번 천천히 숨 쉽니다. 꺼지는 때는 없습니다.</li>
-    <li>시각과 날짜를 모두 꺼도 녹화 표시는 같은 줄에 남습니다. 둘을 함께 보일 때만 날짜 옆으로 비켜 섭니다.</li>
+    <li>끈 것의 자리는 비워 두지 않습니다. C3에서 혼자 남은 것은 첫 줄로 올라오고, C4에서 둘 다 끄면 옆의 글자가 시각 자리에서 시작합니다.</li>
+    <li>자리는 설정으로만 정해집니다. 값이 들어오고 끊기는 것으로는 움직이지 않습니다.</li>
   </ul>
   <div class="doc-grid-2">
     <div class="doc-card doc-card--do"><h3>이렇게</h3><ul><li>시각을 날짜보다 먼저, 더 크게</li><li>녹화는 점과 <code>REC</code>로, 곁눈으로도 보이게</li></ul></div>

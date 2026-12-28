@@ -25,7 +25,8 @@ export function layoutCompactTop(ui) {
   const clock = ui.tokens('clock');
   const link = ui.tokens('link-status');
   const badgeT = ui.tokens('compute-badge');
-  const start = clock.x + clockWidth(ui, clock) + ui.tokens('device-status').clockGap;
+  const clockW = clockWidth(ui, clock);
+  const start = clock.x + (clockW ? clockW + ui.tokens('device-status').clockGap : 0); // 시각과 날짜를 모두 끄면 그 자리에서 시작한다
   const recordingX = ui.screen.contentWidth - link.rightInset - recordingWidth(ui);
   const limit = frame.recording ? recordingX - clock.recGap : ui.screen.contentWidth - link.rightInset;
 

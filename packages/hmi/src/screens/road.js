@@ -1,7 +1,7 @@
 /*
  * 도로 위 그림. 아래에서 위로 이 순서로만 쌓는다.
  *   도로 경계 · 차선 · 경로 · 커브 벽 · 타이어 궤적 → BSD → 정지 콘 → 주행 방식 빛 → 끼어들 차의 길 → 앞차
- *   → 주행 상태 문구 → 레이더 → TF → 앞앞차 → 쏠림 눈금
+ *   → 주행 상태 문구 → 레이더 → TF → 앞앞차
  * 글자끼리는 먼저 그린 쪽이 자리를 갖는다(taken).
  */
 import { drawThinned } from '../core/layer.js';
@@ -23,7 +23,7 @@ import { drawRadarTarget } from '../road/radar-target.js';
 import { drawRoadEdge } from '../road/road-edge.js';
 import { drawSecondLead } from '../road/second-lead.js';
 import { drawStopCone } from '../road/stop-cone.js';
-import { drawDriftGauge, drawTireTrajectory } from '../road/tire-trajectory.js';
+import { drawTireTrajectory } from '../road/tire-trajectory.js';
 
 const list = (value, count) => (Array.isArray(value) ? value : Array.from({ length: count }, () => []));
 
@@ -93,6 +93,5 @@ export function drawRoad(ui, scene, layer) {
   reserveHud(ui, scene);
   layer('follow-line', () => drawFollowLine(ui, scene));
   layer('second-lead', () => drawSecondLead(ui, scene));
-  layer('tire-trajectory', () => drawDriftGauge(ui, scene));
   ctx.restore();
 }

@@ -17,7 +17,7 @@
       "side": {
         "$type": "dimension",
         "$value": 22,
-        "$description": "현재속도에서 설정속도까지 옆으로 띄우는 폭"
+        "$description": "설정속도 칸에서 현재속도까지 옆으로 띄우는 폭"
       },
       "stack": {
         "$type": "dimension",
@@ -52,6 +52,11 @@
         "$type": "dimension",
         "$value": 100,
         "$description": "설정속도 높이를 정하는 기준 크기"
+      },
+      "setSlack": {
+        "$type": "dimension",
+        "$value": 9,
+        "$description": "설정속도 두 자리 폭에 더해 비워 두는 폭"
       }
     }
   }

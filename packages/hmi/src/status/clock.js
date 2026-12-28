@@ -15,11 +15,14 @@ const DATE_ONLY = 3;
 function drawWide(ui, t, showTime, showDate) {
   const { screen, frame } = ui;
   const { time, date } = clockText(ui);
-  const both = showTime && showDate ? fitClock(ui, t, weight.text) : null;
-  if (showTime) drawNumber(ui, time, screen.padX - (both ? both.slack : 0), t.y, { size: t.size, color: t.color, tracking: t.tracking });
-  if (showDate) drawText(ui, date, screen.padX + 2, both ? t.dateY : t.dateOnlyY, { size: both ? both.dateSize : t.dateSize, color: t.color });
+  const fit = fitClock(ui, t, weight.text);
+  const both = showTime && showDate;
+  if (showTime) drawNumber(ui, time, screen.padX - fit.slack, t.y, { size: t.size, color: t.color, tracking: t.tracking });
+  if (showDate) drawText(ui, date, screen.padX + 2, both ? t.dateY : t.y, { size: fit.dateSize, color: t.color }); // 혼자 남으면 첫 줄로 올라온다
   // 시각 줄은 기기 상태가 바로 이어지므로 비어 있는 아랫줄에 둔다
-  if (frame.recording) drawRecording(ui, screen.padX + (both ? both.width + t.recGap : 0), t.recY);
+  if (!frame.recording) return;
+  if (both) drawRecording(ui, screen.padX + fit.width + t.recGap, t.recY);
+  else drawRecording(ui, screen.padX, showTime || showDate ? t.dateY : t.y);
 }
 
 function drawCompact(ui, t, showTime, showDate) {

@@ -24,7 +24,7 @@ function follow(ui, text) {
   const before = memory['change:setSpeed']?.value ?? null;
   change(ui, 'setSpeed', text);
   if (before !== text) memory.setSpeedUp = before && text ? Math.sign(text - before) : 0;
-  return memory.setSpeedUp;
+  return memory.setSpeedUp ?? 0;
 }
 
 export function drawSetSpeed(ui) {
@@ -38,5 +38,5 @@ export function drawSetSpeed(ui) {
   const { size } = s;
   if (lit > 0) drawGlow(ctx, s.x + s.w / 2, s.y - size * 0.36, s.w * 0.55 + size * 0.4, size * 0.8, t.on, t.glowAlpha * lit);
   const left = age === null || !up ? 0 : 1 - easeOut((age + HEAD_START) / motion.roll);
-  drawNumber(ui, s.text, s.x, s.y + up * size * TRAVEL * left, { size, weight: weight.value, color: mixColor(s.color, t.flash, lit) });
+  drawNumber(ui, s.text, s.x, s.y + up * size * TRAVEL * left, { size, weight: weight.value, color: mixColor(s.color, t.flash, lit), snug: !ui.big });
 }
